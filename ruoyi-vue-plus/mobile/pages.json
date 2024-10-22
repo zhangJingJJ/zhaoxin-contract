@@ -1,0 +1,148 @@
+{
+	"easycom": {
+			"^u-(.*)": "uview-ui/components/u-$1/u-$1.vue"
+		},
+	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "登录合同管理系统",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path" : "pages/index/dashboard",
+			"style" : 
+			{
+				"navigationBarTitleText" : "合同管理系统",
+				"enablePullDownRefresh" : false,
+				"navigationStyle": "custom"
+			}
+		},
+		{
+            "path" : "pages/workflow/index",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "合同审批",
+                "enablePullDownRefresh": false,
+				"navigationStyle": "custom"
+            }
+        },
+		{
+		    "path" : "pages/workflow/auditDetail",
+		    "style" :                                                                                    
+		    {
+		        "navigationBarTitleText": "合同审批单",
+		        "enablePullDownRefresh": false,
+				"navigationStyle": "custom"
+		    }
+		},
+		{
+		    "path" : "pages/workflow/changeDetail",
+		    "style" :                                                                                    
+		    {
+		        "navigationBarTitleText": "合同变更单",
+		        "enablePullDownRefresh": false,
+				"navigationStyle": "custom"
+		    }
+		},
+		{
+		    "path" : "pages/qywx/auth",
+		    "style" :                                                                                    
+		    {
+		        "navigationBarTitleText": "企业微信登录",
+		        "enablePullDownRefresh": false,
+				"navigationStyle": "custom"
+		    }
+		},
+		{
+		    "path" : "pages/qywx/authCallback",
+		    "style" :                                                                                    
+		    {
+		        "navigationBarTitleText": "企业微信登录",
+		        "enablePullDownRefresh": false,
+				"navigationStyle": "custom"
+		    }
+		},
+		{
+		    "path" : "pages/third/auth",
+		    "style" :                                                                                    
+		    {
+		        "navigationBarTitleText": "登录",
+		        "enablePullDownRefresh": false,
+				"navigationStyle": "custom"
+		    }
+		},
+		{
+			"path" : "pages/preview/preview",
+			"style" : 
+			{
+				"navigationBarTitleText" : "文档预览",
+				"enablePullDownRefresh" : false,
+				"navigationStyle": "custom"
+				
+			}
+		},
+		{
+			"path" : "pages/preview/previewH5",
+			"style" : 
+			{
+				"navigationBarTitleText" : "文档预览",
+				"enablePullDownRefresh" : false,
+				"navigationStyle": "custom"
+				
+			}
+		},
+		{
+			"path" : "pages/contract/contract",
+			"style" : 
+			{
+				"navigationBarTitleText" : "合同详情",
+				"enablePullDownRefresh" : false,
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path" : "pages/stat/index",
+			"style" : 
+			{
+				"navigationBarTitleText" : "合同台账",
+				"enablePullDownRefresh" : false,
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path" : "pages/seal/index",
+			"style" : 
+			{
+				"navigationBarTitleText" : "用印申请",
+				"enablePullDownRefresh" : false,
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path" : "pages/review/index",
+			"style" : 
+			{
+				"navigationBarTitleText" : "复核申请",
+				"enablePullDownRefresh" : false,
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path" : "pages/contract/changeDetail",
+			"style" : 
+			{
+				"navigationBarTitleText" : "变更单详情",
+				"enablePullDownRefresh" : false,
+				"navigationStyle": "custom"
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "white",
+		"navigationBarTitleText": "",
+		"navigationBarBackgroundColor": "rgb(69,160,215)",
+		"backgroundColor": "#F8F8F8"
+	}
+}

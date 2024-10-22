@@ -1,0 +1,298 @@
+(window["webpackJsonp"] = window["webpackJsonp"] || []).push([["chunk-79d90db0"], {
+    4356: function(e, t, n) {
+        "use strict";
+        n.r(t);
+        var r = function() {
+            var e = this
+              , t = e.$createElement
+              , n = e._self._c || t;
+            return n("div", {
+                staticClass: "app-wrapper"
+            }, [n("wps-mount", {
+                staticClass: "wps-mount",
+                attrs: {
+                    data: e.wpsData,
+                    "command-bars": e.commandBars
+                },
+                on: {
+                    ready: e.wpsReady,
+                    error: e.wpsError
+                }
+            })], 1)
+        }
+          , i = []
+          , a = (n("96cf"),
+        n("3b8d"))
+          , s = n("5e0c")
+          , c = n("ed08")
+          , o = n("c1c4")
+          , u = {
+            name: "WpsFile",
+            props: {
+                id: {
+                    type: String,
+                    default: ""
+                },
+                fileId: {
+                    type: String,
+                    default: ""
+                },
+                isFormat: {
+                    type: Boolean,
+                    default: !0
+                }
+            },
+            data: function() {
+                return {
+                    wpsData: null,
+                    instances: null
+                }
+            },
+            computed: {
+                commandBars: function() {
+                    return this.isFormat ? [{
+                        cmbId: "TabInsertTab",
+                        attributes: {
+                            visible: !1,
+                            enable: !1
+                        }
+                    }, {
+                        cmbId: "TabReviewWord",
+                        attributes: {
+                            visible: !1,
+                            enable: !1
+                        }
+                    }, {
+                        cmbId: "TabPageTab",
+                        attributes: {
+                            visible: !1,
+                            enable: !1
+                        }
+                    }, {
+                        cmbId: "TabPageTab",
+                        attributes: {
+                            visible: !1,
+                            enable: !1
+                        }
+                    }] : []
+                }
+            },
+            watch: {
+                fileId: function() {
+                    this.init()
+                }
+            },
+            mounted: function() {},
+            destroyed: function() {
+                var e = Object(a["a"])(regeneratorRuntime.mark((function e() {
+                    return regeneratorRuntime.wrap((function(e) {
+                        while (1)
+                            switch (e.prev = e.next) {
+                            case 0:
+                                return this.tableBus.$off("_focus_marks"),
+                                e.next = 3,
+                                this.instances.destroy();
+                            case 3:
+                            case "end":
+                                return e.stop()
+                            }
+                    }
+                    ), e, this)
+                }
+                )));
+                function t() {
+                    return e.apply(this, arguments)
+                }
+                return t
+            }(),
+            methods: {
+                init: function() {
+                    this.$route.query.noEdit ? this.getOnlyReadWpsData() : this.getEditCon()
+                },
+                getEditCon: function() {
+                    var e = this;
+                    Object(s["b"])(this.fileId).then((function(t) {
+                        t.success && (e.refreshUrl = t.data.refreshUrl,
+                        e.wpsData = t.data)
+                    }
+                    ))
+                },
+                getOnlyReadWpsData: function() {
+                    var e = this;
+                    Object(s["c"])(this.fileId).then((function(t) {
+                        t.success ? (e.refreshUrl = t.data.refreshUrl,
+                        e.wpsData = t.data) : Object(c["t"])(t, e)
+                    }
+                    ))
+                },
+                wpsReady: function() {
+                    var e = Object(a["a"])(regeneratorRuntime.mark((function e(t) {
+                        return regeneratorRuntime.wrap((function(e) {
+                            while (1)
+                                switch (e.prev = e.next) {
+                                case 0:
+                                    return this.instances = t,
+                                    e.next = 3,
+                                    t.ready();
+                                case 3:
+                                    this.$emit("ready", t),
+                                    this.listenFocusMarks(),
+                                    this.tableBus.$emit(o["a"].openFileDone);
+                                case 6:
+                                case "end":
+                                    return e.stop()
+                                }
+                        }
+                        ), e, this)
+                    }
+                    )));
+                    function t(t) {
+                        return e.apply(this, arguments)
+                    }
+                    return t
+                }(),
+                wpsError: function() {},
+                handleSaveFile: function() {
+                    var e = Object(a["a"])(regeneratorRuntime.mark((function e() {
+                        var t;
+                        return regeneratorRuntime.wrap((function(e) {
+                            while (1)
+                                switch (e.prev = e.next) {
+                                case 0:
+                                    return e.next = 2,
+                                    this.instances.save();
+                                case 2:
+                                    return t = e.sent,
+                                    e.abrupt("return", t);
+                                case 4:
+                                case "end":
+                                    return e.stop()
+                                }
+                        }
+                        ), e, this)
+                    }
+                    )));
+                    function t() {
+                        return e.apply(this, arguments)
+                    }
+                    return t
+                }(),
+                listenFocusMarks: function() {
+                    var e = this;
+                    this.tableBus.$on("_focus_marks", (function(t) {
+                        e.gotoBookmark({
+                            Name: t
+                        })
+                    }
+                    ))
+                },
+                gotoBookmark: function() {
+                    var e = Object(a["a"])(regeneratorRuntime.mark((function e(t) {
+                        var n, r, i, a, s;
+                        return regeneratorRuntime.wrap((function(e) {
+                            while (1)
+                                switch (e.prev = e.next) {
+                                case 0:
+                                    return n = t.Name,
+                                    r = t.What,
+                                    i = void 0 === r ? -1 : r,
+                                    a = t.Which,
+                                    s = void 0 === a ? 1 : a,
+                                    e.next = 3,
+                                    this.instances.WordApplication().ActiveDocument.Bookmarks.Json();
+                                case 3:
+                                    return e.next = 5,
+                                    this.instances.WordApplication().ActiveDocument.Selection.GoTo({
+                                        What: i,
+                                        Which: s,
+                                        Name: n
+                                    });
+                                case 5:
+                                    return e.abrupt("return", e.sent);
+                                case 6:
+                                case "end":
+                                    return e.stop()
+                                }
+                        }
+                        ), e, this)
+                    }
+                    )));
+                    function t(t) {
+                        return e.apply(this, arguments)
+                    }
+                    return t
+                }(),
+                clearFile: function() {
+                    var e = this;
+                    this.deleteFile(),
+                    setTimeout((function() {
+                        e.acceptFile()
+                    }
+                    ), 100)
+                },
+                deleteFile: function() {
+                    var e = Object(a["a"])(regeneratorRuntime.mark((function e() {
+                        return regeneratorRuntime.wrap((function(e) {
+                            while (1)
+                                switch (e.prev = e.next) {
+                                case 0:
+                                    return e.next = 2,
+                                    this.instances.Application.ActiveDocument.Save();
+                                case 2:
+                                    return e.next = 4,
+                                    this.instances.Application.ActiveDocument.DeleteAllComments();
+                                case 4:
+                                case "end":
+                                    return e.stop()
+                                }
+                        }
+                        ), e, this)
+                    }
+                    )));
+                    function t() {
+                        return e.apply(this, arguments)
+                    }
+                    return t
+                }(),
+                acceptFile: function() {
+                    var e = Object(a["a"])(regeneratorRuntime.mark((function e() {
+                        return regeneratorRuntime.wrap((function(e) {
+                            while (1)
+                                switch (e.prev = e.next) {
+                                case 0:
+                                    return e.next = 2,
+                                    this.instances.Application.ActiveDocument.AcceptAllRevisionsShown();
+                                case 2:
+                                    return e.next = 4,
+                                    this.instances.Application.ActiveDocument.AcceptAllRevisions();
+                                case 4:
+                                case "end":
+                                    return e.stop()
+                                }
+                        }
+                        ), e, this)
+                    }
+                    )));
+                    function t() {
+                        return e.apply(this, arguments)
+                    }
+                    return t
+                }()
+            }
+        }
+          , l = u
+          , p = n("2877")
+          , h = Object(p["a"])(l, r, i, !1, null, null, null);
+        t["default"] = h.exports
+    },
+    c1c4: function(e, t, n) {
+        "use strict";
+        t["a"] = {
+            fileDone: "_file_done",
+            openFileDone: "_open_file_done",
+            nosenseFileDone: "_nosense_file_done",
+            editMarkFileDone: "_edit_mark_file_done",
+            clear: "_clear_file"
+        }
+    }
+}]);

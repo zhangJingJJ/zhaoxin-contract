@@ -1,0 +1,6 @@
+license:
+  verify:
+    subject: zxcm-license
+    publicAlias: publiccert
+    publicKeysStorePath: /publicCerts.store
+    storePass: zxkj001

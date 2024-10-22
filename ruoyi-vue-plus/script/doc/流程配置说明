@@ -1,0 +1,13 @@
+<sequenceFlow id="flow" sourceRef="theStart" targetRef="theTask">
+  <conditionExpression xsi:type="tFormalExpression">
+    <![CDATA[${order.price > 100 && order.price < 250}]]>
+  </conditionExpression>
+</sequenceFlow>
+
+以上是流程配置的demo, 流程中可使用或、且表达式。具体规则参考
+网址： https://www.activiti.org/userguide/#bpmnConditionalSequenceFlow
+https://wenku.baidu.com/view/9f1c571ea76e58fafab003e1.html?_wkts_=1676172115891
+activiti的流程判断支持 java bean,
+
+排他网关判断条件规则：大于等于（>=）、小于等于（<=）、逻辑与（and）、逻辑或（or）、逻辑非（！）、contains()
+以下是我的关系表达式：${“1,2,3”.contains(value) and “1,2,3”.contains(value2)}。value和value2传入的值分别为1和2。task complete！！

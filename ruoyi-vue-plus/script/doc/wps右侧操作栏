@@ -1,0 +1,4044 @@
+(window["webpackJsonp"] = window["webpackJsonp"] || []).push([["chunk-62370322"], {
+    "0ee7": function(t, e, n) {},
+    "0ff3": function(t, e, n) {},
+    "2cc4": function(t, e, n) {
+        "use strict";
+        e["a"] = {
+            data: function() {
+                return {
+                    mixinCount: 0,
+                    mixinPageSize: 10,
+                    mixinCurrentPage: 1
+                }
+            },
+            methods: {
+                getList: function() {},
+                mixinGetPageParams: function() {
+                    return {
+                        size: this.mixinPageSize,
+                        page: this.mixinCurrentPage
+                    }
+                },
+                mixinHandleSearchSubmit: function() {
+                    this.mixinCurrentPage = 1,
+                    this.getList()
+                },
+                mixinHandleSearchReset: function() {
+                    this.mixinCurrentPage = 1,
+                    this.getList()
+                },
+                mixinHandleSizeChange: function(t) {
+                    this.mixinPageSize = t,
+                    this.mixinCurrentPage = 1,
+                    this.getList()
+                },
+                mixinHandleCurrentChange: function(t) {
+                    this.mixinCurrentPage = t,
+                    this.getList()
+                }
+            }
+        }
+    },
+    31451: function(t, e, n) {},
+    "3ac0": function(t, e, n) {},
+    4484: function(t, e, n) {
+        "use strict";
+        n("31451")
+    },
+    6888: function(t, e, n) {
+        "use strict";
+        n.d(e, "a", (function() {
+            return l
+        }
+        ));
+        n("8e6e"),
+        n("ac6a"),
+        n("456d");
+        var a = n("bd86")
+          , i = (n("7f7f"),
+        n("7514"),
+        n("96cf"),
+        n("3b8d"))
+          , r = n("d225")
+          , s = n("b0b4");
+        function c(t, e) {
+            var n = Object.keys(t);
+            if (Object.getOwnPropertySymbols) {
+                var a = Object.getOwnPropertySymbols(t);
+                e && (a = a.filter((function(e) {
+                    return Object.getOwnPropertyDescriptor(t, e).enumerable
+                }
+                ))),
+                n.push.apply(n, a)
+            }
+            return n
+        }
+        function o(t) {
+            for (var e = 1; e < arguments.length; e++) {
+                var n = null != arguments[e] ? arguments[e] : {};
+                e % 2 ? c(Object(n), !0).forEach((function(e) {
+                    Object(a["a"])(t, e, n[e])
+                }
+                )) : Object.getOwnPropertyDescriptors ? Object.defineProperties(t, Object.getOwnPropertyDescriptors(n)) : c(Object(n)).forEach((function(e) {
+                    Object.defineProperty(t, e, Object.getOwnPropertyDescriptor(n, e))
+                }
+                ))
+            }
+            return t
+        }
+        var l = function() {
+            function t(e) {
+                Object(r["a"])(this, t),
+                this.instance = e
+            }
+            return Object(s["a"])(t, [{
+                key: "setHighLight",
+                value: function() {
+                    var t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "#fff566";
+                    this.instance.Application.ActiveDocument.Selection.Font.HighLight = t
+                }
+            }, {
+                key: "setRange",
+                value: function() {
+                    var t = Object(i["a"])(regeneratorRuntime.mark((function t(e) {
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    if (!e) {
+                                        t.next = 3;
+                                        break
+                                    }
+                                    return t.next = 3,
+                                    this.instance.Application.ActiveDocument.Range.SetRange(e.start, e.end);
+                                case 3:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e(e) {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }()
+            }, {
+                key: "getRange",
+                value: function() {
+                    var t = Object(i["a"])(regeneratorRuntime.mark((function t() {
+                        var e;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return t.next = 2,
+                                    this.instance.Application.ActiveDocument.Selection.Range;
+                                case 2:
+                                    return e = t.sent,
+                                    t.next = 5,
+                                    e.Start;
+                                case 5:
+                                    return t.t0 = t.sent,
+                                    t.next = 8,
+                                    e.End;
+                                case 8:
+                                    return t.t1 = t.sent,
+                                    t.next = 11,
+                                    e.Text;
+                                case 11:
+                                    return t.t2 = t.sent,
+                                    t.abrupt("return", {
+                                        start: t.t0,
+                                        end: t.t1,
+                                        text: t.t2
+                                    });
+                                case 13:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e() {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }()
+            }, {
+                key: "setMarkHighLight",
+                value: function() {
+                    var t = Object(i["a"])(regeneratorRuntime.mark((function t(e) {
+                        var n, a, i = arguments;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return n = i.length > 1 && void 0 !== i[1] ? i[1] : "#fff566",
+                                    t.next = 3,
+                                    this.getBookmark(e);
+                                case 3:
+                                    a = t.sent,
+                                    this.setRange(a),
+                                    this.setHighLight(n);
+                                case 6:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e(e) {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }()
+            }, {
+                key: "setMarkRange",
+                value: function() {
+                    var t = Object(i["a"])(regeneratorRuntime.mark((function t(e) {
+                        var n;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return t.next = 2,
+                                    this.getBookmark(e);
+                                case 2:
+                                    n = t.sent,
+                                    this.setRange(n);
+                                case 4:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e(e) {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }()
+            }, {
+                key: "getBookmark",
+                value: function() {
+                    var t = Object(i["a"])(regeneratorRuntime.mark((function t(e) {
+                        var n;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return t.next = 2,
+                                    this.getAllBookmarks();
+                                case 2:
+                                    return n = t.sent,
+                                    t.abrupt("return", n.find((function(t) {
+                                        return t.name === e
+                                    }
+                                    )));
+                                case 4:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e(e) {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }()
+            }, {
+                key: "getBookmarkText",
+                value: function() {
+                    var t = Object(i["a"])(regeneratorRuntime.mark((function t(e) {
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return t.next = 2,
+                                    this.instance.Application.ActiveDocument.GetBookmarkText(e);
+                                case 2:
+                                    return t.abrupt("return", t.sent);
+                                case 3:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e(e) {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }()
+            }, {
+                key: "getBookmarkTextAsync",
+                value: function(t) {
+                    var e = this;
+                    return new Promise((function(n, a) {
+                        var i = e.instance.Application.ActiveDocument.GetBookmarkText(t);
+                        n(i)
+                    }
+                    ))
+                }
+            }, {
+                key: "addBookmark",
+                value: function() {
+                    var t = Object(i["a"])(regeneratorRuntime.mark((function t(e) {
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return t.next = 2,
+                                    this.instance.Application.ActiveDocument.Bookmarks.Add({
+                                        Name: e.name,
+                                        Range: {
+                                            Start: e.start,
+                                            End: e.end
+                                        }
+                                    });
+                                case 2:
+                                    return t.abrupt("return", t.sent);
+                                case 3:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e(e) {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }()
+            }, {
+                key: "deleteBookmark",
+                value: function() {
+                    var t = Object(i["a"])(regeneratorRuntime.mark((function t(e) {
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return t.next = 2,
+                                    this.instance.Application.ActiveDocument.Bookmarks.Item({
+                                        Index: e
+                                    }).Delete();
+                                case 2:
+                                    return t.abrupt("return", t.sent);
+                                case 3:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e(e) {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }()
+            }, {
+                key: "replaceBookmarkName",
+                value: function() {
+                    var t = Object(i["a"])(regeneratorRuntime.mark((function t(e, n) {
+                        var a;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return t.next = 2,
+                                    this.getBookmark(e);
+                                case 2:
+                                    return a = t.sent,
+                                    t.next = 5,
+                                    this.deleteBookmark(e);
+                                case 5:
+                                    return t.next = 7,
+                                    this.addBookmark(o(o({}, a), {}, {
+                                        name: n
+                                    }));
+                                case 7:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e(e, n) {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }()
+            }, {
+                key: "getAllBookmarks",
+                value: function() {
+                    var t = Object(i["a"])(regeneratorRuntime.mark((function t() {
+                        var e;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return t.next = 2,
+                                    this.instance.Application.ActiveDocument.Bookmarks.Json();
+                                case 2:
+                                    return e = t.sent,
+                                    t.abrupt("return", e.map((function(t) {
+                                        return {
+                                            name: t.name,
+                                            start: t.begin,
+                                            end: t.end
+                                        }
+                                    }
+                                    )));
+                                case 4:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e() {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }()
+            }, {
+                key: "gotoBookmark",
+                value: function() {
+                    var t = Object(i["a"])(regeneratorRuntime.mark((function t(e) {
+                        var n, a, i = arguments;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return n = i.length > 1 && void 0 !== i[1] ? i[1] : -1,
+                                    a = i.length > 2 && void 0 !== i[2] ? i[2] : 1,
+                                    t.next = 4,
+                                    this.instance.Application.ActiveDocument.Selection.GoTo({
+                                        What: n,
+                                        Which: a,
+                                        Name: e
+                                    });
+                                case 4:
+                                    return t.abrupt("return", t.sent);
+                                case 5:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e(e) {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }()
+            }, {
+                key: "handleSaveFile",
+                value: function() {
+                    var t = Object(i["a"])(regeneratorRuntime.mark((function t() {
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return t.next = 2,
+                                    this.instance.save();
+                                case 2:
+                                    return t.abrupt("return", t.sent);
+                                case 3:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e() {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }()
+            }, {
+                key: "clearFile",
+                value: function() {
+                    var t = Object(i["a"])(regeneratorRuntime.mark((function t() {
+                        var e = this;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    this.deleteFile(),
+                                    setTimeout((function() {
+                                        e.acceptFile()
+                                    }
+                                    ), 100);
+                                case 2:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e() {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }()
+            }, {
+                key: "deleteFile",
+                value: function() {
+                    var t = Object(i["a"])(regeneratorRuntime.mark((function t() {
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return t.next = 2,
+                                    this.instance.Application.ActiveDocument.DeleteAllComments();
+                                case 2:
+                                    return t.abrupt("return", t.sent);
+                                case 3:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e() {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }()
+            }, {
+                key: "acceptFile",
+                value: function() {
+                    var t = Object(i["a"])(regeneratorRuntime.mark((function t() {
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return t.next = 2,
+                                    this.instance.Application.ActiveDocument.AcceptAllRevisions();
+                                case 2:
+                                    return t.abrupt("return", t.sent);
+                                case 3:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e() {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }()
+            }, {
+                key: "getAllRevisions",
+                value: function() {
+                    var t = Object(i["a"])(regeneratorRuntime.mark((function t() {
+                        var e, n;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return e = this.instance.Application,
+                                    t.next = 3,
+                                    e.ActiveDocument.Revisions.Json();
+                                case 3:
+                                    return n = t.sent,
+                                    t.abrupt("return", n.map((function(t) {
+                                        return {
+                                            begin: t.begin,
+                                            content: t.content,
+                                            date: t.date,
+                                            end: t.end,
+                                            leader: t.leader,
+                                            type: t.type,
+                                            user: t.user
+                                        }
+                                    }
+                                    )));
+                                case 5:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e() {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }()
+            }, {
+                key: "getBookItem",
+                value: function() {
+                    var t = Object(i["a"])(regeneratorRuntime.mark((function t(e) {
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return t.next = 2,
+                                    this.instance.Application.ActiveDocument.Bookmarks.Item(e);
+                                case 2:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e(e) {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }()
+            }, {
+                key: "searchPositioning",
+                value: function() {
+                    var t = Object(i["a"])(regeneratorRuntime.mark((function t(e) {
+                        var n, a, i;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return t.next = 2,
+                                    this.instance.Application.ActiveDocument.Find.Execute(e, !0);
+                                case 2:
+                                    if (n = t.sent,
+                                    !(n && n.length > 0)) {
+                                        t.next = 14;
+                                        break
+                                    }
+                                    a = 0;
+                                case 5:
+                                    if (!(a < n.length)) {
+                                        t.next = 14;
+                                        break
+                                    }
+                                    return t.next = 8,
+                                    this.instance.Application.ActiveDocument.ActiveWindow.Selection.Range(n[a].pos, n[a].pos + n[a].len);
+                                case 8:
+                                    return i = t.sent,
+                                    t.next = 11,
+                                    this.instance.Application.ActiveDocument.ActiveWindow.ScrollIntoView(i);
+                                case 11:
+                                    a++,
+                                    t.next = 5;
+                                    break;
+                                case 14:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e(e) {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }()
+            }]),
+            t
+        }()
+    },
+    7713: function(t, e, n) {
+        "use strict";
+        n.r(e);
+        var a = function() {
+            var t = this
+              , e = t.$createElement
+              , n = t._self._c || e;
+            return n("wps-view", {
+                directives: [{
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: t.fileLoading,
+                    expression: "fileLoading"
+                }]
+            }, [n("wps-header", {
+                attrs: {
+                    slot: "header",
+                    closable: ""
+                },
+                slot: "header"
+            }, [n("wps-file-title", {
+                attrs: {
+                    "file-name": t.file.fileName,
+                    "file-type": t.file.fileType,
+                    "is-format": t.file.isFormat
+                }
+            }), t._v(" "), n("wps-file-switch", {
+                on: {
+                    change: t.handleFileChange
+                },
+                model: {
+                    value: t.file.fileId,
+                    callback: function(e) {
+                        t.$set(t.file, "fileId", e)
+                    },
+                    expression: "file.fileId"
+                }
+            }), t._v(" "), n("wps-save-button", {
+                attrs: {
+                    slot: "action"
+                },
+                slot: "action"
+            })], 1), t._v(" "), n("wps-mount", {
+                staticClass: "wps-mount",
+                attrs: {
+                    data: t.wpsData,
+                    "command-bars": t.commandBars
+                },
+                on: {
+                    ready: t.wpsReady,
+                    error: t.wpsError
+                }
+            }), t._v(" "), t.file.isFormat ? n("side-bar", {
+                ref: "sidebar",
+                attrs: {
+                    slot: "sidebar",
+                    readonly: t.readonly,
+                    "contract-type": t.contractType,
+                    "contract-type-name": t.contractTypeName,
+                    "template-name": t.templateName
+                },
+                slot: "sidebar"
+            }) : t._e()], 1)
+        }
+          , i = []
+          , r = (n("96cf"),
+        n("3b8d"))
+          , s = (n("7f7f"),
+        n("5e0c"))
+          , c = n("c621")
+          , o = function() {
+            var t = this
+              , e = t.$createElement
+              , n = t._self._c || e;
+            return n("side-bar-tabs", {
+                attrs: {
+                    value: t.tabValue,
+                    closable: !1
+                },
+                on: {
+                    change: t.handleTabChange
+                }
+            }, [n("side-bar-tab", {
+                attrs: {
+                    index: 1,
+                    icon: "el-icon-collection-tag"
+                }
+            }, [n("template-mark", t._b({
+                ref: "mark"
+            }, "template-mark", t.$attrs, !1))], 1)], 1)
+        }
+          , l = []
+          , u = function() {
+            var t = this
+              , e = t.$createElement
+              , n = t._self._c || e;
+            return n("div", {
+                staticClass: "wps-workspace"
+            }, [n("div", {
+                staticClass: "wps-workspace-title"
+            }, [n("span", {
+                staticClass: "text"
+            }, [t._v("合同要素")]), t._v(" "), t.readonly ? t._e() : n("el-button", {
+                staticClass: "add-icon",
+                attrs: {
+                    type: "primary",
+                    size: "mini"
+                },
+                on: {
+                    click: t.handleAddBatch
+                }
+            }, [t._v("批量关联表单")]), t._v(" "), t.readonly ? t._e() : n("el-button", {
+                staticClass: "add-icon",
+                attrs: {
+                    type: "primary",
+                    size: "mini"
+                },
+                on: {
+                    click: t.handleAdd
+                }
+            }, [t._v("创建合同要素")])], 1), t._v(" "), n("div", {
+                staticClass: "wps-workspace-content"
+            }, [n("el-scrollbar", {
+                staticClass: "normal-scrollbar"
+            }, [n("div", {
+                staticClass: "content"
+            }, [n("el-table", {
+                staticStyle: {
+                    width: "100%"
+                },
+                attrs: {
+                    data: t.templateMarkList,
+                    size: "mini",
+                    "highlight-current-row": ""
+                },
+                on: {
+                    "row-click": t.handleAnchor
+                }
+            }, [n("el-table-column", {
+                attrs: {
+                    prop: "name",
+                    align: "center",
+                    label: "合同要素名称",
+                    "min-width": "80"
+                }
+            }), t._v(" "), n("el-table-column", {
+                attrs: {
+                    prop: "typeText",
+                    align: "center",
+                    label: "合同要素类型",
+                    "min-width": "80"
+                }
+            }), t._v(" "), n("el-table-column", {
+                attrs: {
+                    prop: "fieldText",
+                    align: "name",
+                    label: "关联字段",
+                    "min-width": "80"
+                }
+            }), t._v(" "), t.readonly ? t._e() : n("el-table-column", {
+                attrs: {
+                    label: "操作",
+                    align: "center",
+                    width: "100"
+                },
+                scopedSlots: t._u([{
+                    key: "default",
+                    fn: function(e) {
+                        return [n("el-button", {
+                            attrs: {
+                                type: "text",
+                                size: "mini"
+                            },
+                            on: {
+                                click: function(n) {
+                                    return n.stopPropagation(),
+                                    t.handleEdit(e.row)
+                                }
+                            }
+                        }, [t._v("编辑")]), t._v(" "), n("el-button", {
+                            attrs: {
+                                type: "text",
+                                size: "mini"
+                            },
+                            on: {
+                                click: function(n) {
+                                    return n.stopPropagation(),
+                                    t.handleDelete(e.row)
+                                }
+                            }
+                        }, [t._v("删除")])]
+                    }
+                }], null, !1, 646174198)
+            })], 1)], 1)]), t._v(" "), n("mark-dialog", {
+                attrs: {
+                    visible: t.markVisible,
+                    title: t.markDialogTitle,
+                    status: t.changeStatus,
+                    "contract-type": t.contractType,
+                    "contract-type-name": t.contractTypeName,
+                    "template-name": t.templateName,
+                    "is-cross-paragraph": t.isCrossParagraph
+                },
+                on: {
+                    "update:visible": function(e) {
+                        t.markVisible = e
+                    },
+                    close: t.handleClose,
+                    handleSubmit: t.handleSubmit
+                },
+                model: {
+                    value: t.markModel,
+                    callback: function(e) {
+                        t.markModel = e
+                    },
+                    expression: "markModel"
+                }
+            }), t._v(" "), t.batchVisible ? n("batch-dialog", {
+                attrs: {
+                    "batch-visible": t.batchVisible,
+                    "template-id": t.templateId
+                },
+                on: {
+                    close: t.handleBatchClose,
+                    handleSubmit: t.handleBatchSubmit
+                }
+            }) : t._e()], 1)])
+        }
+          , d = []
+          , m = (n("ac4d"),
+        n("8a81"),
+        n("5df3"),
+        n("1c4c"),
+        n("6b54"),
+        n("8e6e"),
+        n("456d"),
+        n("6762"),
+        n("2fdb"),
+        n("ac6a"),
+        n("28a5"),
+        n("aef6"),
+        n("20d6"),
+        n("bd86"))
+          , p = n("ed08")
+          , f = function() {
+            var t = this
+              , e = t.$createElement
+              , n = t._self._c || e;
+            return n("div", [n("base-dialog", {
+                attrs: {
+                    visible: t.markVisible,
+                    title: t.title,
+                    "success-disabled": t.newClauseStatus,
+                    width: "800px",
+                    "append-to-body": "",
+                    "reject-text": "取消",
+                    "success-text": "保存"
+                },
+                on: {
+                    close: t.handleClose,
+                    handleDialogCancle: t.markDialogCancel,
+                    handleDialogSubmit: t.handleSubmit
+                }
+            }, [n("el-form", {
+                ref: "formModel",
+                attrs: {
+                    model: t.formModel,
+                    rules: t.rules,
+                    "label-width": "8em"
+                }
+            }, [n("el-row", {
+                attrs: {
+                    gutter: 30
+                }
+            }, [n("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [n("el-form-item", {
+                attrs: {
+                    label: "合同要素名称",
+                    prop: "name"
+                }
+            }, [n("el-input", {
+                attrs: {
+                    placeholder: "请输入合同要素名称",
+                    maxlength: "40",
+                    "show-word-limit": ""
+                },
+                model: {
+                    value: t.formModel.name,
+                    callback: function(e) {
+                        t.$set(t.formModel, "name", e)
+                    },
+                    expression: "formModel.name"
+                }
+            })], 1)], 1), t._v(" "), n("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [n("el-form-item", {
+                attrs: {
+                    label: "合同要素类型",
+                    prop: "type"
+                }
+            }, [n("el-radio-group", {
+                on: {
+                    change: t.handleTypeChange
+                },
+                model: {
+                    value: t.formModel.type,
+                    callback: function(e) {
+                        t.$set(t.formModel, "type", e)
+                    },
+                    expression: "formModel.type"
+                }
+            }, t._l(t.TEMPLATE_MARK_TYPE, (function(e) {
+                return n("el-radio", {
+                    key: e.value,
+                    attrs: {
+                        label: e.value
+                    }
+                }, [t._v(t._s(e.text))])
+            }
+            )), 1)], 1)], 1)], 1), t._v(" "), "0" === t.formModel.type ? n("el-row", {
+                attrs: {
+                    gutter: 30
+                }
+            }, [n("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [n("el-form-item", {
+                attrs: {
+                    label: "关联字段",
+                    prop: "category"
+                }
+            }, [n("el-cascader", {
+                ref: "fieldCascader",
+                staticClass: "w100",
+                attrs: {
+                    options: t.contractTypeFields,
+                    props: t.fieldProps,
+                    clearable: "",
+                    filterable: "",
+                    placeholder: "请选择"
+                },
+                on: {
+                    change: t.fieldChange
+                },
+                model: {
+                    value: t.formModel.fieldName,
+                    callback: function(e) {
+                        t.$set(t.formModel, "fieldName", e)
+                    },
+                    expression: "formModel.fieldName"
+                }
+            })], 1)], 1)], 1) : n("el-row", [n("el-col", {
+                attrs: {
+                    span: 24
+                }
+            }, [n("div", {
+                staticClass: "divider"
+            })]), t._v(" "), n("el-col", {
+                staticClass: "text-right",
+                attrs: {
+                    span: 24
+                }
+            }, [n("el-button", {
+                attrs: {
+                    size: "mini",
+                    type: "primary",
+                    disabled: t.newClauseStatus
+                },
+                on: {
+                    click: t.viewClauseList
+                }
+            }, [t._v("从条款库选择")]), t._v(" "), n("el-button", {
+                attrs: {
+                    size: "mini",
+                    type: "primary",
+                    disabled: t.newClauseStatus
+                },
+                on: {
+                    click: t.addClause
+                }
+            }, [t._v("+新增条款")])], 1), t._v(" "), n("el-col", {
+                attrs: {
+                    span: 24
+                }
+            }, [n("div", {
+                staticClass: "clause-list"
+            }, [n("el-scrollbar", {
+                staticClass: "normal-scrollbar",
+                attrs: {
+                    id: "selected-group"
+                }
+            }, [t.newClauseStatus ? n("div", {
+                staticClass: "clause-item clause-form"
+            }, [n("el-form", {
+                ref: "newClauseRef",
+                attrs: {
+                    model: t.newClause,
+                    rules: t.clauseRules,
+                    "label-width": "70px"
+                }
+            }, [n("el-form-item", {
+                attrs: {
+                    label: "使用说明",
+                    prop: "remark"
+                }
+            }, [n("el-input", {
+                attrs: {
+                    placeholder: "请输入使用说明",
+                    maxlength: "200",
+                    "show-word-limit": ""
+                },
+                model: {
+                    value: t.newClause.remark,
+                    callback: function(e) {
+                        t.$set(t.newClause, "remark", e)
+                    },
+                    expression: "newClause.remark"
+                }
+            })], 1), t._v(" "), n("el-form-item", {
+                attrs: {
+                    label: "内容",
+                    prop: "content"
+                }
+            }, [n("textarea", {
+                directives: [{
+                    name: "model",
+                    rawName: "v-model",
+                    value: t.newClause.content,
+                    expression: "newClause.content"
+                }],
+                staticClass: "textarea-label",
+                class: {
+                    "textarea-warning": t.newClauseContentStatus
+                },
+                attrs: {
+                    placeholder: "请输入内容",
+                    maxlength: "1000",
+                    rows: "3"
+                },
+                domProps: {
+                    value: t.newClause.content
+                },
+                on: {
+                    blur: function(e) {
+                        return t.checkTextareaVal(t.newClause.content)
+                    },
+                    input: function(e) {
+                        e.target.composing || t.$set(t.newClause, "content", e.target.value)
+                    }
+                }
+            })]), t._v(" "), n("div", {
+                staticClass: "text-right"
+            }, [n("el-button", {
+                attrs: {
+                    plain: "",
+                    size: "mini"
+                },
+                on: {
+                    click: function(e) {
+                        t.newClauseStatus = !1
+                    }
+                }
+            }, [t._v("取消")]), t._v(" "), n("el-button", {
+                attrs: {
+                    plain: "",
+                    size: "mini",
+                    type: "primary"
+                },
+                on: {
+                    click: t.submitNewClause
+                }
+            }, [t._v("保存")])], 1)], 1)], 1) : t._e(), t._v(" "), n("div", {
+                staticClass: "clause-item"
+            }, [n("p", {
+                staticClass: "clause-title"
+            }, [t._v("默认条款")]), t._v(" "), n("div", {
+                staticClass: "clause-content"
+            }, [n("div", {
+                staticClass: "con-row"
+            }, [n("span", [t._v("使用说明")]), t._v(" "), n("el-input", {
+                attrs: {
+                    maxlength: "200",
+                    "show-word-limit": ""
+                },
+                model: {
+                    value: t.formModel.remark,
+                    callback: function(e) {
+                        t.$set(t.formModel, "remark", e)
+                    },
+                    expression: "formModel.remark"
+                }
+            })], 1), t._v(" "), n("div", {
+                staticClass: "con-row"
+            }, [n("span", [t._v("内容")]), t._v(" "), n("el-input", {
+                attrs: {
+                    type: "textarea",
+                    rows: 3,
+                    value: t.formModel.defaultContent,
+                    maxlength: "1000",
+                    "show-word-limit": ""
+                }
+            })], 1)])]), t._v(" "), t._l(t.selectedClause, (function(e, a) {
+                return n("div", {
+                    key: e.id,
+                    staticClass: "clause-item"
+                }, [n("div", {
+                    staticClass: "clause-content"
+                }, [n("i", {
+                    staticClass: "el-icon-error",
+                    on: {
+                        click: function(e) {
+                            return t.delSelectedClause(a)
+                        }
+                    }
+                }), t._v(" "), n("div", {
+                    staticClass: "con-row"
+                }, [n("span", [t._v("使用说明")]), t._v(" "), n("el-input", {
+                    attrs: {
+                        disabled: null !== e.id,
+                        maxlength: "200",
+                        "show-word-limit": ""
+                    },
+                    model: {
+                        value: e.remark,
+                        callback: function(n) {
+                            t.$set(e, "remark", n)
+                        },
+                        expression: "item.remark"
+                    }
+                })], 1), t._v(" "), n("div", {
+                    staticClass: "con-row"
+                }, [n("span", [t._v("内容")]), t._v(" "), n("textarea", {
+                    directives: [{
+                        name: "model",
+                        rawName: "v-model",
+                        value: e.content,
+                        expression: "item.content"
+                    }],
+                    staticClass: "textarea-label",
+                    attrs: {
+                        placeholder: "",
+                        disabled: null !== e.id,
+                        maxlength: "1000",
+                        rows: "3"
+                    },
+                    domProps: {
+                        value: e.content
+                    },
+                    on: {
+                        focus: function(n) {
+                            return t.contentFocus(e.content)
+                        },
+                        blur: function(n) {
+                            return t.contentBlur(e.content, a)
+                        },
+                        input: function(n) {
+                            n.target.composing || t.$set(e, "content", n.target.value)
+                        }
+                    }
+                })])])])
+            }
+            ))], 2)], 1)])], 1)], 1)], 1), t._v(" "), n("base-dialog", {
+                attrs: {
+                    visible: t.termsVisible,
+                    title: "查看条款内容",
+                    width: "800px",
+                    "append-to-body": "",
+                    "hide-esc": "",
+                    "success-text": "返回"
+                },
+                on: {
+                    handleDialogCancle: function(e) {
+                        t.termsVisible = !1
+                    },
+                    handleDialogSubmit: function(e) {
+                        t.termsVisible = !1
+                    }
+                }
+            }, [n("terms-detail", {
+                attrs: {
+                    data: t.termsDetail
+                }
+            })], 1), t._v(" "), n("base-dialog", {
+                attrs: {
+                    visible: t.clauseLibVisible,
+                    title: "从条款库中选择",
+                    width: "50%",
+                    "append-to-body": ""
+                },
+                on: {
+                    handleDialogCancle: function(e) {
+                        t.clauseLibVisible = !1
+                    },
+                    handleDialogSubmit: t.handleClauseSubmit
+                }
+            }, [n("ClauseLib", {
+                key: t.randomKey,
+                ref: "clauseLib",
+                attrs: {
+                    "contract-type": t.contractType,
+                    "form-model-id": t.formModel.id,
+                    "term-id-list": t.formModel.termIdList
+                },
+                on: {
+                    changeSelection: t.changeSelection
+                }
+            })], 1)], 1)
+        }
+          , h = []
+          , v = n("75fc")
+          , g = n("e480")
+          , b = n("2cc4")
+          , y = function() {
+            var t = this
+              , e = t.$createElement
+              , n = t._self._c || e;
+            return n("div", {
+                staticClass: "terms-detail"
+            }, [n("el-form", {
+                staticClass: "readonly",
+                attrs: {
+                    "label-width": "7em"
+                }
+            }, [n("el-row", {
+                attrs: {
+                    gutter: 10
+                }
+            }, [n("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [n("el-form-item", {
+                attrs: {
+                    prop: "code",
+                    label: "条款编号"
+                }
+            }, [n("el-input", {
+                attrs: {
+                    value: t.data.code,
+                    readonly: ""
+                }
+            })], 1)], 1), t._v(" "), n("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [n("el-form-item", {
+                attrs: {
+                    prop: "name",
+                    label: "条款名称"
+                }
+            }, [n("el-input", {
+                attrs: {
+                    value: t.data.name,
+                    readonly: ""
+                }
+            })], 1)], 1), t._v(" "), n("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [n("el-form-item", {
+                attrs: {
+                    prop: "contractTypeName",
+                    label: "适用合同类型"
+                }
+            }, [n("el-tooltip", {
+                attrs: {
+                    effect: "dark",
+                    content: t.data.contractTypeName,
+                    placement: "top"
+                }
+            }, [n("el-input", {
+                attrs: {
+                    value: t.data.contractTypeName,
+                    readonly: ""
+                }
+            })], 1)], 1)], 1), t._v(" "), n("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [n("el-form-item", {
+                attrs: {
+                    prop: "type",
+                    label: "条款类型"
+                }
+            }, [n("el-input", {
+                attrs: {
+                    value: t.data.type,
+                    readonly: ""
+                }
+            })], 1)], 1), t._v(" "), n("el-col", {
+                attrs: {
+                    span: 24
+                }
+            }, [n("el-form-item", {
+                attrs: {
+                    prop: "reamrk",
+                    label: "备注"
+                }
+            }, [n("el-input", {
+                attrs: {
+                    value: t.data.remark,
+                    type: "textarea",
+                    rows: 3,
+                    resize: "none",
+                    "show-word-limit": "",
+                    maxlength: 200,
+                    readonly: ""
+                }
+            })], 1)], 1), t._v(" "), n("el-col", {
+                attrs: {
+                    span: 24
+                }
+            }, [n("el-form-item", {
+                attrs: {
+                    prop: "content",
+                    label: "条款内容"
+                }
+            }, [n("el-input", {
+                attrs: {
+                    value: t.data.content,
+                    type: "textarea",
+                    rows: 9,
+                    resize: "none",
+                    "show-word-limit": "",
+                    maxlength: 1e3,
+                    readonly: ""
+                }
+            })], 1)], 1)], 1)], 1)], 1)
+        }
+          , k = []
+          , w = {
+            props: {
+                data: {
+                    type: Object,
+                    required: !0
+                }
+            },
+            data: function() {
+                return {
+                    form: {}
+                }
+            },
+            watch: {
+                data: function(t, e) {
+                    this.form = t
+                }
+            }
+        }
+          , x = w
+          , T = (n("c7b6"),
+        n("2877"))
+          , C = Object(T["a"])(x, y, k, !1, null, "3d6efa5b", null)
+          , O = C.exports
+          , j = function() {
+            var t = this
+              , e = t.$createElement
+              , n = t._self._c || e;
+            return n("div", {
+                staticClass: "container"
+            }, [n("div", {
+                staticClass: "term-type"
+            }, [n("p", {
+                staticClass: "label-text"
+            }, [t._v("条款类型")]), t._v(" "), n("el-select", {
+                on: {
+                    change: t.handleTermsTypeChange
+                },
+                model: {
+                    value: t.termTypeId,
+                    callback: function(e) {
+                        t.termTypeId = e
+                    },
+                    expression: "termTypeId"
+                }
+            }, t._l(t.termsTypeList, (function(t) {
+                return n("el-option", {
+                    key: t.id,
+                    attrs: {
+                        value: t.id,
+                        label: t.termTypeName
+                    }
+                })
+            }
+            )), 1)], 1), t._v(" "), n("p", {
+                staticClass: "terms-tip"
+            }, [t._v("\n    选择可替换的条款，已选中\n    "), n("span", {
+                staticClass: "terms-num"
+            }, [t._v(t._s(t.checkedList.length || 0))]), t._v("\n    条\n  ")]), t._v(" "), n("el-table", {
+                ref: "table",
+                attrs: {
+                    data: t.tableData,
+                    height: "50vh",
+                    size: "small",
+                    stripe: ""
+                },
+                on: {
+                    select: t.handleSelect
+                }
+            }, [n("el-table-column", {
+                attrs: {
+                    type: "selection",
+                    width: "50",
+                    "class-name": "selection-class",
+                    "label-class-name": "selection-class-all"
+                }
+            }), t._v(" "), n("el-table-column", {
+                attrs: {
+                    prop: "code",
+                    label: "条款编号",
+                    "show-overflow-tooltip": ""
+                }
+            }), t._v(" "), n("el-table-column", {
+                attrs: {
+                    prop: "name",
+                    label: "条款名称",
+                    "show-overflow-tooltip": ""
+                }
+            }), t._v(" "), n("el-table-column", {
+                attrs: {
+                    prop: "type",
+                    label: "条款类型",
+                    "show-overflow-tooltip": ""
+                }
+            }), t._v(" "), n("el-table-column", {
+                attrs: {
+                    label: "操作"
+                },
+                scopedSlots: t._u([{
+                    key: "default",
+                    fn: function(e) {
+                        return [n("el-button", {
+                            attrs: {
+                                type: "text",
+                                size: "mini"
+                            },
+                            on: {
+                                click: function(n) {
+                                    return t.handleDetail(e.row)
+                                }
+                            }
+                        }, [t._v("查看条款内容")])]
+                    }
+                }])
+            })], 1), t._v(" "), n("div", {
+                staticClass: "mark-pagination"
+            }, [n("el-pagination", {
+                attrs: {
+                    small: "",
+                    background: "",
+                    "current-page": t.mixinCurrentPage,
+                    "page-size": t.mixinPageSize,
+                    total: t.count,
+                    "pager-count": 5,
+                    layout: "total, prev, pager, next, jumper"
+                },
+                on: {
+                    "current-change": t.mixinHandleCurrentChange
+                }
+            })], 1), t._v(" "), n("base-dialog", {
+                attrs: {
+                    visible: t.termsVisible,
+                    title: "查看条款内容",
+                    width: "800px",
+                    "append-to-body": "",
+                    "hide-esc": "",
+                    "success-text": "返回"
+                },
+                on: {
+                    handleDialogCancle: function(e) {
+                        t.termsVisible = !1
+                    },
+                    handleDialogSubmit: function(e) {
+                        t.termsVisible = !1
+                    }
+                }
+            }, [n("terms-detail", {
+                attrs: {
+                    data: t.termsDetail
+                }
+            })], 1)], 1)
+        }
+          , L = [];
+        n("c5f6");
+        function M(t, e) {
+            var n = Object.keys(t);
+            if (Object.getOwnPropertySymbols) {
+                var a = Object.getOwnPropertySymbols(t);
+                e && (a = a.filter((function(e) {
+                    return Object.getOwnPropertyDescriptor(t, e).enumerable
+                }
+                ))),
+                n.push.apply(n, a)
+            }
+            return n
+        }
+        function _(t) {
+            for (var e = 1; e < arguments.length; e++) {
+                var n = null != arguments[e] ? arguments[e] : {};
+                e % 2 ? M(Object(n), !0).forEach((function(e) {
+                    Object(m["a"])(t, e, n[e])
+                }
+                )) : Object.getOwnPropertyDescriptors ? Object.defineProperties(t, Object.getOwnPropertyDescriptors(n)) : M(Object(n)).forEach((function(e) {
+                    Object.defineProperty(t, e, Object.getOwnPropertyDescriptor(n, e))
+                }
+                ))
+            }
+            return t
+        }
+        var A = {
+            name: "ClauseLib",
+            components: {
+                TermsDetail: O
+            },
+            mixins: [g["a"], b["a"]],
+            props: {
+                contractType: {
+                    type: String,
+                    default: ""
+                },
+                formModelId: {
+                    type: [Number, String],
+                    default: ""
+                },
+                termIdList: {
+                    type: Array,
+                    default: function() {
+                        return []
+                    }
+                }
+            },
+            data: function() {
+                return {
+                    name: "",
+                    checkedList: [],
+                    termsTypeList: [],
+                    termTypeId: void 0,
+                    tableData: [],
+                    count: 0,
+                    termsVisible: !1,
+                    termsDetail: {}
+                }
+            },
+            created: function() {
+                this.getTermsTypeAll()
+            },
+            mounted: function() {
+                this.checkedList = Object(v["a"])(this.termIdList)
+            },
+            methods: {
+                getTermsTypeAll: function() {
+                    var t = this;
+                    Object(c["v"])().then((function(e) {
+                        e.success && (t.termsTypeList = e.data,
+                        t.termsTypeList && t.termsTypeList.length > 0 && (t.termTypeId = t.termsTypeList[0].id),
+                        t.getList())
+                    }
+                    ))
+                },
+                getList: function() {
+                    var t = this
+                      , e = _(_({}, this.mixinGetPageParams()), {}, {
+                        termTypeId: this.termTypeId,
+                        contractType: this.contractType,
+                        markId: this.formModelId || void 0
+                    });
+                    Object(c["u"])(e).then((function(e) {
+                        if (e.data && e.data.list) {
+                            var n = e.data.list || [];
+                            n = n.map((function(t) {
+                                return t.extend = !1,
+                                t
+                            }
+                            )),
+                            t.tableData = n,
+                            t.count = e.data.total,
+                            t.setSelection()
+                        } else
+                            t.tableData = [],
+                            t.count = 0
+                    }
+                    ))
+                },
+                setSelection: function() {
+                    var t = this;
+                    this.$nextTick((function() {
+                        t.$refs.table && t.tableData.forEach((function(e) {
+                            t.checkedList.indexOf(e.id) > -1 && t.$refs.table.toggleRowSelection(e, !0)
+                        }
+                        ))
+                    }
+                    ))
+                },
+                infiniteLoad: function() {
+                    this.mixinCurrentPage < 1 || this.tableData.length >= this.count || (this.mixinCurrentPage++,
+                    this.getList())
+                },
+                expandContent: function(t) {
+                    this.tableData[t].extend = !this.tableData[t].extend
+                },
+                handleTermsTypeChange: function() {
+                    this.mixinCurrentPage = 1,
+                    this.getList()
+                },
+                handleDetail: function(t) {
+                    var e = this;
+                    Object(c["r"])(t.id).then((function(t) {
+                        t.success && (e.termsVisible = !0,
+                        e.termsDetail = _(_({}, t.data), {}, {
+                            typeText: Object(p["i"])(t.data.type, e.TEMPLATE_TERM_TYPE)
+                        }))
+                    }
+                    ))
+                },
+                handleSelect: function(t, e) {
+                    var n = this.checkedList.indexOf(e.id);
+                    n > -1 ? (this.checkedList.splice(n, 1),
+                    this.$emit("changeSelection", {
+                        row: e,
+                        status: !1
+                    })) : (this.checkedList.push(e.id),
+                    this.$emit("changeSelection", {
+                        row: e,
+                        status: !0
+                    }))
+                }
+            }
+        }
+          , S = A
+          , F = (n("cfca"),
+        Object(T["a"])(S, j, L, !1, null, "2601ee81", null))
+          , R = F.exports;
+        function P(t, e) {
+            var n = Object.keys(t);
+            if (Object.getOwnPropertySymbols) {
+                var a = Object.getOwnPropertySymbols(t);
+                e && (a = a.filter((function(e) {
+                    return Object.getOwnPropertyDescriptor(t, e).enumerable
+                }
+                ))),
+                n.push.apply(n, a)
+            }
+            return n
+        }
+        function I(t) {
+            for (var e = 1; e < arguments.length; e++) {
+                var n = null != arguments[e] ? arguments[e] : {};
+                e % 2 ? P(Object(n), !0).forEach((function(e) {
+                    Object(m["a"])(t, e, n[e])
+                }
+                )) : Object.getOwnPropertyDescriptors ? Object.defineProperties(t, Object.getOwnPropertyDescriptors(n)) : P(Object(n)).forEach((function(e) {
+                    Object.defineProperty(t, e, Object.getOwnPropertyDescriptor(n, e))
+                }
+                ))
+            }
+            return t
+        }
+        var D = {
+            name: "MarkDialog",
+            components: {
+                TermsDetail: O,
+                ClauseLib: R
+            },
+            mixins: [g["a"], b["a"]],
+            inject: ["contractTypeFieldsAll"],
+            props: {
+                title: {
+                    type: String,
+                    default: "创建要素"
+                },
+                visible: {
+                    type: Boolean,
+                    default: !1
+                },
+                status: {
+                    type: String,
+                    default: ""
+                },
+                contractType: {
+                    type: String,
+                    default: ""
+                },
+                contractTypeName: {
+                    type: String,
+                    default: ""
+                },
+                templateName: {
+                    type: String,
+                    default: ""
+                },
+                isCrossParagraph: {
+                    type: Boolean,
+                    default: !1
+                }
+            },
+            data: function() {
+                var t = this
+                  , e = function(e, n, a) {
+                    var i = /[_"'`<>%;)(&@#$~+\\\/\-!*^?.,\[\]\{\}\s]/;
+                    "" === n ? a(new Error("请输入要素名称")) : /^[0-9]/.test(n) ? a(new Error("首字母不能是数字")) : i.test(n) ? a(new Error("不能存在空格或英文字符")) : n === t.formModel.name ? a() : t.$parent.templateMarkList.findIndex((function(t) {
+                        return t.name === n
+                    }
+                    )) > -1 ? a(new Error("要素名称已存在")) : a()
+                }
+                  , n = function(e, n, a) {
+                    "1" === t.formModel.type && t.formModel.termIdList.length < 1 ? a(new Error("请选择至少一条条款")) : a()
+                }
+                  , a = function(e, n, a) {
+                    t.isCrossParagraph && "1" === n ? a(new Error("选择条款类型，文本划选不能跨段落")) : a()
+                };
+                return {
+                    TEMPLATE_MARK_TYPE: [],
+                    termsTypeList: [],
+                    fieldProps: {
+                        value: "name",
+                        label: "text",
+                        emitPath: !1
+                    },
+                    markVisible: !1,
+                    formModel: {},
+                    termTypeId: void 0,
+                    rules: {
+                        name: [{
+                            required: !0,
+                            trigger: "blur",
+                            validator: e
+                        }],
+                        type: [{
+                            required: !0,
+                            trigger: "change",
+                            validator: a
+                        }],
+                        termIdList: [{
+                            validator: n
+                        }]
+                    },
+                    count: 0,
+                    tableData: [],
+                    termsVisible: !1,
+                    termsDetail: {},
+                    newClause: {
+                        remark: "",
+                        content: ""
+                    },
+                    clauseRules: {
+                        content: [{
+                            required: !0,
+                            trigger: "blur",
+                            message: "请输入内容"
+                        }]
+                    },
+                    newClauseStatus: !1,
+                    clauseLibVisible: !1,
+                    randomKey: "",
+                    selectedClause: [],
+                    newClauseContentStatus: !1
+                }
+            },
+            computed: {
+                contractTypeFields: function() {
+                    return this.contractTypeFieldsAll()
+                }
+            },
+            watch: {
+                visible: {
+                    handler: function(t) {
+                        this.markVisible = t,
+                        t && this.getList()
+                    },
+                    immediate: !0
+                }
+            },
+            created: function() {
+                this.getDict()
+            },
+            methods: {
+                getDict: function() {
+                    var t = Object(r["a"])(regeneratorRuntime.mark((function t() {
+                        var e, n;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return t.next = 2,
+                                    this.$store.dispatch("dict/getAllDict");
+                                case 2:
+                                    e = t.sent,
+                                    n = e.TEMPLATE_MARK_TYPE,
+                                    this.TEMPLATE_MARK_TYPE = n,
+                                    this.getTermsTypeAll();
+                                case 6:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e() {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }(),
+                getTermsTypeAll: function() {
+                    var t = this;
+                    Object(c["v"])().then((function(e) {
+                        e.success && (t.termsTypeList = e.data,
+                        t.termsTypeList.unshift({
+                            id: void 0,
+                            termTypeName: "全部"
+                        }))
+                    }
+                    ))
+                },
+                fieldChange: function(t) {
+                    if (t) {
+                        var e = this.contractTypeFields.filter((function(e) {
+                            return e.name === t
+                        }
+                        ))
+                          , n = e && e[0];
+                        this.formModel.category = n.category,
+                        this.formModel.fieldText = n.text,
+                        this.formModel.inputType = n.inputType
+                    } else
+                        this.formModel.category = void 0,
+                        this.formModel.fieldText = void 0,
+                        this.formModel.inputType = void 0
+                },
+                handleDetail: function(t) {
+                    var e = this;
+                    Object(c["r"])(t.id).then((function(t) {
+                        t.success && (e.termsVisible = !0,
+                        e.termsDetail = I(I({}, t.data), {}, {
+                            typeText: Object(p["i"])(t.data.type, e.TEMPLATE_TERM_TYPE)
+                        }))
+                    }
+                    ))
+                },
+                getList: function() {
+                    var t = this;
+                    this.selectedClause = this.formModel.contractTemplateTermList || [];
+                    var e = I(I({}, this.mixinGetPageParams()), {}, {
+                        termTypeId: this.termTypeId,
+                        contractType: this.contractType,
+                        markId: this.formModel.id || void 0
+                    });
+                    Object(c["u"])(e).then((function(e) {
+                        e.data && e.data.list ? (t.tableData = e.data.list,
+                        t.count = e.data.total,
+                        t.setSelection()) : (t.tableData = [],
+                        t.count = 0)
+                    }
+                    ))
+                },
+                handleSubmit: function() {
+                    var t = this;
+                    this.formModel.defaultContent.length > 1e3 ? this.$message({
+                        message: "默认条款内容字数超过1000，无法保存",
+                        type: "error"
+                    }) : this.$refs.formModel.validate((function(e) {
+                        e && t.saveBatchList()
+                    }
+                    ))
+                },
+                markDialogCancel: function() {
+                    this.markVisible = !1,
+                    this.newClauseStatus = !1,
+                    this.newClause = Object.assign(this.newClause, {
+                        remark: "",
+                        content: ""
+                    })
+                },
+                handleSelect: function(t, e) {
+                    var n = this.formModel.termIdList
+                      , a = n.indexOf(e.id);
+                    a > -1 ? n.splice(a, 1) : n.push(e.id)
+                },
+                handleTypeChange: function() {
+                    this.formModel.termIdList = [],
+                    this.formModel.category = void 0,
+                    this.formModel.fieldName = void 0,
+                    this.formModel.fieldText = void 0,
+                    this.formModel.inputType = void 0
+                },
+                handleTermsTypeChange: function() {
+                    this.formModel.termIdList = [],
+                    this.mixinCurrentPage = 1,
+                    this.getList()
+                },
+                setSelection: function() {
+                    var t = this;
+                    this.$nextTick((function() {
+                        t.$refs.table && t.tableData.forEach((function(e) {
+                            t.formModel.termIdList.indexOf(e.id) > -1 && t.$refs.table.toggleRowSelection(e, !0)
+                        }
+                        ))
+                    }
+                    ))
+                },
+                handleClose: function() {
+                    this.$refs.formModel.clearValidate(),
+                    this.termTypeId = void 0,
+                    this.mixinCurrentPage = 1,
+                    this.tableData = [],
+                    this.$emit("update:visible", !1),
+                    this.$emit("close")
+                },
+                addClause: function() {
+                    this.newClauseStatus = !0,
+                    this.$nextTick((function() {
+                        var t = document.querySelector("#selected-group .el-scrollbar__wrap")
+                          , e = t.scrollHeight
+                          , n = t.clientHeight;
+                        e > n && (t.scrollTop = 0)
+                    }
+                    ))
+                },
+                checkTextareaVal: function(t) {
+                    this.newClauseContentStatus = !t,
+                    this.$refs["newClauseRef"].validateField("content")
+                },
+                submitNewClause: function() {
+                    var t = this
+                      , e = this.newClause
+                      , n = e.remark
+                      , a = e.content;
+                    n = n.trim(),
+                    a = a.trim(),
+                    this.newClause = Object.assign(this.newClause, {
+                        remark: n,
+                        content: a
+                    }),
+                    this.$refs.newClauseRef.validate((function(e) {
+                        e && (t.selectedClause.unshift({
+                            id: null,
+                            remark: n,
+                            content: a
+                        }),
+                        t.newClause = Object.assign({}, t.newClause, {
+                            remark: "",
+                            content: ""
+                        }),
+                        t.newClauseStatus = !1)
+                    }
+                    ))
+                },
+                changeSelection: function(t) {
+                    var e = t.row
+                      , n = t.status;
+                    if (n)
+                        this.selectedClause.unshift(e);
+                    else {
+                        var a = Object(v["a"])(this.selectedClause);
+                        this.selectedClause = a.filter((function(t) {
+                            return t.id !== e.id
+                        }
+                        ))
+                    }
+                },
+                viewClauseList: function() {
+                    this.randomKey = Math.random(),
+                    this.clauseLibVisible = !0
+                },
+                handleClauseSubmit: function() {
+                    var t = this.$refs["clauseLib"].checkedList;
+                    this.formModel.termIdList = Object(v["a"])(t),
+                    this.clauseLibVisible = !1
+                },
+                delSelectedClause: function(t) {
+                    this.selectedClause.splice(t, 1),
+                    this.formModel.termIdList = this.selectedClause.filter((function(t) {
+                        return t.id
+                    }
+                    )).map((function(t) {
+                        return t.id
+                    }
+                    ))
+                },
+                saveBatchList: function() {
+                    var t = this
+                      , e = this.selectedClause.filter((function(t) {
+                        return !t.id
+                    }
+                    )).map((function(t) {
+                        return {
+                            content: t.content,
+                            remark: t.remark
+                        }
+                    }
+                    ));
+                    if (e && e.length > 0) {
+                        var n = {
+                            batchTermReqs: e,
+                            contractType: this.contractType,
+                            contractTypeName: this.contractTypeName,
+                            templateName: this.templateName
+                        };
+                        Object(c["A"])(n).then((function(e) {
+                            if (e.success) {
+                                var n = e.data.map((function(t) {
+                                    return t.id
+                                }
+                                ));
+                                t.formModel.termIdList = [].concat(Object(v["a"])(t.formModel.termIdList), Object(v["a"])(n)),
+                                t.$emit("handleSubmit")
+                            } else
+                                Object(p["t"])(e, t)
+                        }
+                        ))
+                    } else {
+                        var a = this.selectedClause.map((function(t) {
+                            return t.id
+                        }
+                        ));
+                        this.formModel.termIdList = Object(v["a"])(a),
+                        this.$emit("handleSubmit")
+                    }
+                },
+                contentFocus: function(t) {
+                    this.contentFocusText = t
+                },
+                contentBlur: function(t, e) {
+                    t || (this.$message.warning("内容不能为空"),
+                    this.selectedClause[e].content = this.contentFocusText)
+                }
+            }
+        }
+          , N = D
+          , E = (n("e771"),
+        Object(T["a"])(N, f, h, !1, null, "35fdcd2c", null))
+          , B = E.exports
+          , $ = function() {
+            var t = this
+              , e = t.$createElement
+              , n = t._self._c || e;
+            return n("div", [n("base-dialog", {
+                attrs: {
+                    visible: t.batchVisible,
+                    title: "批量关联表单",
+                    width: "90%",
+                    "append-to-body": "",
+                    "reject-text": "取消",
+                    "success-text": "保存"
+                },
+                on: {
+                    close: t.handleClose,
+                    handleDialogCancle: t.handleClose,
+                    handleDialogSubmit: t.handleSubmit
+                }
+            }, [n("div", {
+                staticClass: "containor"
+            }, [n("div", {
+                staticClass: "contract-fields"
+            }, [n("div", {
+                staticClass: "section-title"
+            }, [n("span", {
+                staticClass: "title-text"
+            }, [t._v("合同表单字段")]), t._v(" "), n("el-tooltip", {
+                staticClass: "item",
+                attrs: {
+                    effect: "dark",
+                    content: "点击要关联字段后开始选择被关联的合同要素",
+                    placement: "right"
+                }
+            }, [n("i", {
+                staticClass: "el-icon-info info-icon"
+            })])], 1), t._v(" "), n("div", {
+                staticClass: "field-list"
+            }, t._l(t.contractTypeFields, (function(e, a) {
+                return n("div", {
+                    key: e.name,
+                    staticClass: "field-item",
+                    class: {
+                        "field-active": e.name === t.activeFieldName
+                    },
+                    attrs: {
+                        title: e.text
+                    },
+                    on: {
+                        click: function(n) {
+                            return t.handleFieldClick(e, a)
+                        }
+                    }
+                }, [n("span", {
+                    staticClass: "field-name"
+                }, [t._v(t._s(e.text))]), t._v(" "), n("p", {
+                    staticClass: "field-icon"
+                }, [n("i", {
+                    staticClass: "icon iconfont icon-guanlian"
+                }), t._v(" "), n("span", {
+                    staticClass: "num"
+                }, [t._v(t._s(e.selectedMark.length ? e.selectedMark.length : ""))])])])
+            }
+            )), 0)]), t._v(" "), n("div", {
+                staticClass: "contract-keys"
+            }, [n("div", {
+                staticClass: "section-title"
+            }, [n("span", {
+                staticClass: "title-text"
+            }, [t._v("合同要素")])]), t._v(" "), n("div", {
+                staticClass: "keys-check-box"
+            }, [t._l(t.mainFileList, (function(e) {
+                return n("div", {
+                    key: e.fileId,
+                    staticClass: "section-keys"
+                }, [n("p", {
+                    directives: [{
+                        name: "show",
+                        rawName: "v-show",
+                        value: e.isFormat,
+                        expression: "file.isFormat"
+                    }],
+                    staticClass: "contract-name"
+                }, [t._v(t._s(e.fileName) + "【正文】")]), t._v(" "), e.isFormat && t.mainMarkListAsync && t.mainMarkListAsync.length > 0 ? n("div", {
+                    staticClass: "keys-list"
+                }, [n("el-checkbox-group", {
+                    model: {
+                        value: t.mainCheckList,
+                        callback: function(e) {
+                            t.mainCheckList = e
+                        },
+                        expression: "mainCheckList"
+                    }
+                }, t._l(t.mainMarkListAsync, (function(e, a) {
+                    return n("div", {
+                        key: e.id,
+                        staticStyle: {
+                            position: "relative"
+                        }
+                    }, [n("span", {
+                        directives: [{
+                            name: "show",
+                            rawName: "v-show",
+                            value: e.disable && t.activeFieldStatus || !t.activeFieldStatus,
+                            expression: "(k.disable && activeFieldStatus) || !activeFieldStatus"
+                        }],
+                        staticClass: "span-mark",
+                        attrs: {
+                            title: e.name
+                        },
+                        on: {
+                            click: function(n) {
+                                return t.activeBelongTo(e.fieldName)
+                            }
+                        }
+                    }, [t._v(t._s(e.name))]), t._v(" "), n("el-checkbox", {
+                        attrs: {
+                            label: e.id,
+                            disabled: e.disable && t.activeFieldStatus || !t.activeFieldStatus,
+                            title: e.name
+                        },
+                        on: {
+                            change: function(n) {
+                                return t.mainCheckChange(n, e.id, a)
+                            }
+                        }
+                    }, [t._v(t._s(e.name))])], 1)
+                }
+                )), 0)], 1) : n("div", {
+                    directives: [{
+                        name: "show",
+                        rawName: "v-show",
+                        value: e.isFormat,
+                        expression: "file.isFormat"
+                    }],
+                    staticClass: "empty-div"
+                }, [t._v("此文档暂无要素")])])
+            }
+            )), t._v(" "), t._l(t.attFileList, (function(e) {
+                return n("div", {
+                    key: e.fileId,
+                    staticClass: "section-keys"
+                }, [n("p", {
+                    staticClass: "contract-name"
+                }, [t._v(t._s(e.fileName) + "【附件】")]), t._v(" "), t.attrMarkListAsync[e.fileId] && t.attrMarkListAsync[e.fileId].length > 0 ? n("div", {
+                    staticClass: "keys-list"
+                }, [n("el-checkbox-group", {
+                    model: {
+                        value: t.attCheckList,
+                        callback: function(e) {
+                            t.attCheckList = e
+                        },
+                        expression: "attCheckList"
+                    }
+                }, t._l(t.attrMarkListAsync[e.fileId], (function(a, i) {
+                    return n("div", {
+                        key: a.id,
+                        staticStyle: {
+                            position: "relative"
+                        }
+                    }, [n("span", {
+                        directives: [{
+                            name: "show",
+                            rawName: "v-show",
+                            value: a.disable && t.activeFieldStatus || !t.activeFieldStatus,
+                            expression: "(k.disable && activeFieldStatus) || !activeFieldStatus"
+                        }],
+                        staticClass: "span-mark",
+                        attrs: {
+                            title: a.name
+                        },
+                        on: {
+                            click: function(e) {
+                                return t.activeBelongTo(a.fieldName)
+                            }
+                        }
+                    }, [t._v(t._s(a.name))]), t._v(" "), n("el-checkbox", {
+                        attrs: {
+                            label: a.id,
+                            disabled: a.disable && t.activeFieldStatus || !t.activeFieldStatus,
+                            title: a.name
+                        },
+                        on: {
+                            change: function(n) {
+                                return t.attCheckChange(n, a.id, i, e.fileId)
+                            }
+                        }
+                    }, [t._v(t._s(a.name))])], 1)
+                }
+                )), 0)], 1) : n("div", {
+                    staticClass: "empty-div"
+                }, [t._v("此文档暂无要素")])])
+            }
+            ))], 2)])])])], 1)
+        }
+          , V = []
+          , z = {
+            name: "BatchDialog",
+            components: {},
+            mixins: [g["a"], b["a"]],
+            inject: ["contractTypeFieldsAll", "mainFileListProvide", "attFileListProvide"],
+            props: {
+                batchVisible: {
+                    type: Boolean,
+                    default: !1
+                },
+                templateId: {
+                    type: [Number, String],
+                    default: ""
+                }
+            },
+            data: function() {
+                return {
+                    randomKey: "",
+                    mainCheckList: [],
+                    attCheckList: [],
+                    activeFieldName: "",
+                    activeFieldStatus: !1,
+                    mainMarkListAsync: [],
+                    attrMarkListAsync: {},
+                    attrMarkList: [],
+                    fieldLinkParams: [],
+                    contractTypeFieldsObj: {},
+                    contractTypeFileName: []
+                }
+            },
+            computed: {
+                contractTypeFields: function() {
+                    var t = this
+                      , e = this.contractTypeFieldsAll();
+                    return e && Array.isArray(e) && e.length > 0 && e.map((function(e) {
+                        return t.contractTypeFileName.push(e.name),
+                        e.selectedMark = [],
+                        e
+                    }
+                    )),
+                    e
+                },
+                mainFileList: function() {
+                    return this.mainFileListProvide()
+                },
+                attFileList: function() {
+                    return this.attFileListProvide()
+                }
+            },
+            watch: {},
+            created: function() {
+                var t = this;
+                this.attFileList && this.attFileList.length > 0 && this.attFileList.forEach((function(e) {
+                    t.attrMarkListAsync[e.fileId] = []
+                }
+                ))
+            },
+            mounted: function() {
+                var t = Object(r["a"])(regeneratorRuntime.mark((function t() {
+                    return regeneratorRuntime.wrap((function(t) {
+                        while (1)
+                            switch (t.prev = t.next) {
+                            case 0:
+                                return t.next = 2,
+                                this.templateFormatMarkById();
+                            case 2:
+                            case "end":
+                                return t.stop()
+                            }
+                    }
+                    ), t, this)
+                }
+                )));
+                function e() {
+                    return t.apply(this, arguments)
+                }
+                return e
+            }(),
+            methods: {
+                templateFormatMarkById: function() {
+                    var t = this
+                      , e = this;
+                    return new Promise((function(n, a) {
+                        var i = e.mainFileList[0].fileId || ""
+                          , r = e.attFileList.map((function(t) {
+                            return t.fileId
+                        }
+                        ))
+                          , s = {
+                            fileId: i,
+                            attachIds: r
+                        };
+                        Object(c["C"])(s).then((function(a) {
+                            if (a.success && a.data) {
+                                var i = a.data;
+                                t.mainMarkListAsync = i.filter((function(t) {
+                                    return "1" === t.fileType && "0" === t.type
+                                }
+                                )).map((function(t) {
+                                    t.disable = !1;
+                                    var n = t
+                                      , a = n.fieldName
+                                      , i = n.fieldText
+                                      , r = n.id;
+                                    return e.contractTypeFileName.includes(a) ? a && i && e.contractTypeFileName.includes(a) && e.mainCheckList.push(r) : t = Object.assign(t, {
+                                        fieldName: "",
+                                        fieldText: "",
+                                        category: "",
+                                        inputType: ""
+                                    }),
+                                    t
+                                }
+                                )),
+                                t.attrMarkList = i.filter((function(t) {
+                                    return "2" === t.fileType && "0" === t.type
+                                }
+                                )).map((function(t) {
+                                    t.disable = !1;
+                                    var n = t
+                                      , a = n.fieldName
+                                      , i = n.fieldText
+                                      , r = n.id;
+                                    return e.contractTypeFileName.includes(a) ? a && i && e.contractTypeFileName.includes(a) && e.attCheckList.push(r) : t = Object.assign(t, {
+                                        fieldName: "",
+                                        fieldText: "",
+                                        category: "",
+                                        inputType: ""
+                                    }),
+                                    t
+                                }
+                                )),
+                                t.attrMarkList.forEach((function(e) {
+                                    t.attrMarkListAsync[e.fileId].push(e)
+                                }
+                                )),
+                                t.formatContractType(),
+                                t.$forceUpdate()
+                            } else
+                                t.nodeList = [];
+                            n()
+                        }
+                        ))
+                    }
+                    ))
+                },
+                formatContractType: function() {
+                    var t = this
+                      , e = this.mainMarkListAsync
+                      , n = this.attrMarkList
+                      , a = this.contractTypeFields
+                      , i = [].concat(Object(v["a"])(e), Object(v["a"])(n));
+                    i.forEach((function(e) {
+                        a.forEach((function(n, a) {
+                            e.fieldName === n.name && e.category === n.category && t.contractTypeFields[a].selectedMark.push(e.id)
+                        }
+                        ))
+                    }
+                    ))
+                },
+                handleSubmit: function() {
+                    this.saveBatchFieldLink()
+                },
+                handleClose: function() {
+                    this.$emit("close")
+                },
+                handleFieldClick: function(t, e) {
+                    var n = this
+                      , a = this.mainMarkListAsync;
+                    this.activeFieldName = t.name,
+                    this.activeFieldStatus = !0,
+                    this.activeFieldIndex = e;
+                    var i = t.selectedMark;
+                    if (i && i.length > 0)
+                        for (var r in n.mainMarkListAsync = a.map((function(t) {
+                            return t.fieldName && i.includes(t.id) ? (t.disable = !1,
+                            t) : t.fieldName ? (t.disable = !0,
+                            t) : (t.disable = !1,
+                            t)
+                        }
+                        )),
+                        n.attrMarkListAsync)
+                            n.attrMarkListAsync[r] = n.attrMarkListAsync[r].map((function(t) {
+                                return t.fieldName && i.includes(t.id) ? (t.disable = !1,
+                                t) : t.fieldName ? (t.disable = !0,
+                                t) : (t.disable = !1,
+                                t)
+                            }
+                            ));
+                    else
+                        for (var s in n.mainMarkListAsync = a.map((function(t) {
+                            return t.fieldName ? (t.disable = !0,
+                            t) : (t.disable = !1,
+                            t)
+                        }
+                        )),
+                        n.attrMarkListAsync)
+                            n.attrMarkListAsync[s] = n.attrMarkListAsync[s].map((function(t) {
+                                return t.fieldName ? (t.disable = !0,
+                                t) : (t.disable = !1,
+                                t)
+                            }
+                            ))
+                },
+                mainCheckChange: function(t, e, n) {
+                    var a = this
+                      , i = this.activeFieldIndex
+                      , r = a.contractTypeFields[i]
+                      , s = r.name
+                      , c = r.text
+                      , o = r.category
+                      , l = r.inputType;
+                    if (t)
+                        a.contractTypeFields[i].selectedMark.push(e),
+                        a.mainMarkListAsync[n] = Object.assign(a.mainMarkListAsync[n], {
+                            fieldName: s,
+                            fieldText: c,
+                            category: o,
+                            inputType: l
+                        });
+                    else {
+                        var u = Object(v["a"])(a.contractTypeFields[i].selectedMark);
+                        a.contractTypeFields[i].selectedMark.splice(u.indexOf(e), 1),
+                        a.mainMarkListAsync[n] = Object.assign(a.mainMarkListAsync[n], {
+                            fieldName: "",
+                            fieldText: "",
+                            category: "",
+                            inputType: ""
+                        })
+                    }
+                },
+                attCheckChange: function(t, e, n, a) {
+                    var i = this
+                      , r = this.activeFieldIndex
+                      , s = i.contractTypeFields[r]
+                      , c = s.name
+                      , o = s.text
+                      , l = s.category
+                      , u = s.inputType;
+                    if (t)
+                        i.contractTypeFields[r].selectedMark.push(e),
+                        i.attrMarkListAsync[a][n] = Object.assign(i.attrMarkListAsync[a][n], {
+                            fieldName: c,
+                            fieldText: o,
+                            category: l,
+                            inputType: u
+                        });
+                    else {
+                        var d = Object(v["a"])(i.contractTypeFields[r].selectedMark);
+                        i.contractTypeFields[r].selectedMark.splice(d.indexOf(e), 1),
+                        i.attrMarkListAsync[a][n] = Object.assign(i.attrMarkListAsync[a][n], {
+                            fieldName: "",
+                            fieldText: "",
+                            category: "",
+                            inputType: ""
+                        })
+                    }
+                },
+                saveBatchFieldLink: function() {
+                    var t = this
+                      , e = []
+                      , n = this.mainMarkListAsync
+                      , a = this.attrMarkListAsync;
+                    for (var i in n && n.length > 0 && n.forEach((function(t) {
+                        var n = t.category
+                          , a = t.fieldName
+                          , i = t.fieldText
+                          , r = t.id
+                          , s = t.inputType;
+                        e.push({
+                            category: n,
+                            fieldName: a,
+                            fieldText: i,
+                            id: r,
+                            inputType: s
+                        })
+                    }
+                    )),
+                    a)
+                        a[i] && a[i].length > 0 && a[i].forEach((function(t) {
+                            var n = t.category
+                              , a = t.fieldName
+                              , i = t.fieldText
+                              , r = t.id
+                              , s = t.inputType;
+                            e.push({
+                                category: n,
+                                fieldName: a,
+                                fieldText: i,
+                                id: r,
+                                inputType: s
+                            })
+                        }
+                        ));
+                    e = e.filter((function(t) {
+                        return t.fieldName
+                    }
+                    )),
+                    Object(c["z"])(this.templateId, e).then((function(e) {
+                        Object(p["t"])(e, t),
+                        e.success && t.handleClose()
+                    }
+                    ))
+                },
+                activeBelongTo: function(t) {
+                    if (t)
+                        for (var e = 0; e < this.contractTypeFields.length; e++) {
+                            var n = this.contractTypeFields[e];
+                            if (n.name === t) {
+                                this.handleFieldClick(n, e);
+                                break
+                            }
+                        }
+                }
+            }
+        }
+          , H = z
+          , W = (n("4484"),
+        Object(T["a"])(H, $, V, !1, null, "89f5ddfa", null))
+          , K = W.exports
+          , q = n("6888");
+        function Y(t, e) {
+            var n = "undefined" !== typeof Symbol && t[Symbol.iterator] || t["@@iterator"];
+            if (!n) {
+                if (Array.isArray(t) || (n = G(t)) || e && t && "number" === typeof t.length) {
+                    n && (t = n);
+                    var a = 0
+                      , i = function() {};
+                    return {
+                        s: i,
+                        n: function() {
+                            return a >= t.length ? {
+                                done: !0
+                            } : {
+                                done: !1,
+                                value: t[a++]
+                            }
+                        },
+                        e: function(t) {
+                            throw t
+                        },
+                        f: i
+                    }
+                }
+                throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")
+            }
+            var r, s = !0, c = !1;
+            return {
+                s: function() {
+                    n = n.call(t)
+                },
+                n: function() {
+                    var t = n.next();
+                    return s = t.done,
+                    t
+                },
+                e: function(t) {
+                    c = !0,
+                    r = t
+                },
+                f: function() {
+                    try {
+                        s || null == n.return || n.return()
+                    } finally {
+                        if (c)
+                            throw r
+                    }
+                }
+            }
+        }
+        function G(t, e) {
+            if (t) {
+                if ("string" === typeof t)
+                    return J(t, e);
+                var n = Object.prototype.toString.call(t).slice(8, -1);
+                return "Object" === n && t.constructor && (n = t.constructor.name),
+                "Map" === n || "Set" === n ? Array.from(t) : "Arguments" === n || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n) ? J(t, e) : void 0
+            }
+        }
+        function J(t, e) {
+            (null == e || e > t.length) && (e = t.length);
+            for (var n = 0, a = new Array(e); n < e; n++)
+                a[n] = t[n];
+            return a
+        }
+        function U(t, e) {
+            var n = Object.keys(t);
+            if (Object.getOwnPropertySymbols) {
+                var a = Object.getOwnPropertySymbols(t);
+                e && (a = a.filter((function(e) {
+                    return Object.getOwnPropertyDescriptor(t, e).enumerable
+                }
+                ))),
+                n.push.apply(n, a)
+            }
+            return n
+        }
+        function Q(t) {
+            for (var e = 1; e < arguments.length; e++) {
+                var n = null != arguments[e] ? arguments[e] : {};
+                e % 2 ? U(Object(n), !0).forEach((function(e) {
+                    Object(m["a"])(t, e, n[e])
+                }
+                )) : Object.getOwnPropertyDescriptors ? Object.defineProperties(t, Object.getOwnPropertyDescriptors(n)) : U(Object(n)).forEach((function(e) {
+                    Object.defineProperty(t, e, Object.getOwnPropertyDescriptor(n, e))
+                }
+                ))
+            }
+            return t
+        }
+        var X = ["\n", "\r", "\v", "↵"]
+          , Z = {
+            name: "",
+            type: "0",
+            category: void 0,
+            fieldName: void 0,
+            fieldText: void 0,
+            inputType: void 0,
+            termIdList: [],
+            defaultContent: ""
+        }
+          , tt = {
+            name: "TemplateMark",
+            components: {
+                MarkDialog: B,
+                BatchDialog: K
+            },
+            provide: function() {
+                var t = this;
+                return {
+                    contractTypeFieldsAll: function() {
+                        return t.contractTypeFieldsAll
+                    }
+                }
+            },
+            props: {
+                readonly: {
+                    type: Boolean,
+                    default: !0
+                },
+                contractType: {
+                    type: String,
+                    default: ""
+                },
+                contractTypeName: {
+                    type: String,
+                    default: ""
+                },
+                templateName: {
+                    type: String,
+                    default: ""
+                }
+            },
+            data: function() {
+                return {
+                    fileId: "",
+                    TEMPLATE_MARK_TYPE: [],
+                    loading: !1,
+                    isError: !1,
+                    wps: null,
+                    optionProps: {
+                        value: "name",
+                        label: "text"
+                    },
+                    templateMarkList: [],
+                    markVisible: !1,
+                    markModel: Q({}, Z),
+                    currRow: {},
+                    changeStatus: "auto",
+                    batchVisible: !1,
+                    contractTypeFieldsAll: [],
+                    instance: "",
+                    isInit: !0,
+                    isCrossParagraph: !1
+                }
+            },
+            computed: {
+                templateId: function() {
+                    return parseInt(this.$route.params.id)
+                },
+                markDialogTitle: function() {
+                    return "edit" === this.changeStatus ? "编辑要素" : "创建要素"
+                }
+            },
+            created: function() {
+                this.getDict()
+            },
+            methods: {
+                init: function(t, e) {
+                    var n = this;
+                    this.$nextTick((function() {
+                        n.instance = t,
+                        n.fileId = e,
+                        n.wps = new q["a"](t),
+                        n.getList(!0),
+                        n.instance.Application.ActiveDocument.TrackRevisions = !1
+                    }
+                    ))
+                },
+                fileStatusListener: function() {
+                    var t = this;
+                    this.instance.on("fileStatus", (function(e) {
+                        7 === e.status && (t.isInit ? t.isInit = !1 : t.comparisonMarks())
+                    }
+                    ))
+                },
+                getDict: function() {
+                    var t = Object(r["a"])(regeneratorRuntime.mark((function t() {
+                        var e, n;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return t.next = 2,
+                                    this.$store.dispatch("dict/getAllDict");
+                                case 2:
+                                    e = t.sent,
+                                    n = e.TEMPLATE_MARK_TYPE,
+                                    this.TEMPLATE_MARK_TYPE = n,
+                                    this.getContractFields();
+                                case 6:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e() {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }(),
+                getContractFields: function() {
+                    var t = this;
+                    Object(c["m"])(this.contractType).then((function(e) {
+                        if (e.success) {
+                            var n = e.data.sceneFields || []
+                              , a = e.data.extFields || []
+                              , i = e.data.baseInfoFields || [];
+                            i = i.map((function(t) {
+                                return "amount" === t.name && (t.text = t.text + "(基础信息)"),
+                                t
+                            }
+                            )),
+                            t.contractTypeFieldsAll = t.contractTypeFieldsAll.concat(i, n, a)
+                        }
+                    }
+                    ))
+                },
+                getList: function() {
+                    var t = this
+                      , e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
+                    this.laoding = !0,
+                    Object(c["q"])(this.fileId).then((function(n) {
+                        n.success && n.data ? t.templateMarkList = n.data.map((function(e) {
+                            return Q(Q({}, e), {}, {
+                                typeText: Object(p["i"])(e.type, t.TEMPLATE_MARK_TYPE)
+                            })
+                        }
+                        )) : t.templateMarkList = [],
+                        t.loading = !1,
+                        e && t.setMarkHighLightByName()
+                    }
+                    )).catch((function() {
+                        t.isError = !0,
+                        t.loading = !1
+                    }
+                    ))
+                },
+                setMarkHighLightByName: function() {
+                    var t = Object(r["a"])(regeneratorRuntime.mark((function t() {
+                        var e, n, a;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    e = Y(this.templateMarkList),
+                                    t.prev = 1,
+                                    e.s();
+                                case 3:
+                                    if ((n = e.n()).done) {
+                                        t.next = 9;
+                                        break
+                                    }
+                                    return a = n.value,
+                                    t.next = 7,
+                                    this.readonly ? this.wps.setMarkRange(a.name) : this.wps.setMarkHighLight(a.name);
+                                case 7:
+                                    t.next = 3;
+                                    break;
+                                case 9:
+                                    t.next = 14;
+                                    break;
+                                case 11:
+                                    t.prev = 11,
+                                    t.t0 = t["catch"](1),
+                                    e.e(t.t0);
+                                case 14:
+                                    return t.prev = 14,
+                                    e.f(),
+                                    t.finish(14);
+                                case 17:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this, [[1, 11, 14, 17]])
+                    }
+                    )));
+                    function e() {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }(),
+                comparisonMarks: function() {
+                    var t = Object(r["a"])(regeneratorRuntime.mark((function t() {
+                        var e, n, a, i, r, s, c, o, l, u, d, m, p, f, h, v = this;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    if (!this.loading && !this.isError) {
+                                        t.next = 2;
+                                        break
+                                    }
+                                    return t.abrupt("return");
+                                case 2:
+                                    return t.prev = 2,
+                                    t.next = 5,
+                                    this.instance.Application.ActiveDocument.Bookmarks.Json();
+                                case 5:
+                                    if (e = t.sent,
+                                    n = this.templateMarkList.filter((function(t) {
+                                        return -1 === e.findIndex((function(e) {
+                                            return e.name === t.name
+                                        }
+                                        ))
+                                    }
+                                    )),
+                                    !(n.length > 0)) {
+                                        t.next = 10;
+                                        break
+                                    }
+                                    return this.delTemplateMarks(n),
+                                    t.abrupt("return");
+                                case 10:
+                                    if (a = e.filter((function(t) {
+                                        return -1 === v.templateMarkList.findIndex((function(e) {
+                                            return e.name === t.name
+                                        }
+                                        ))
+                                    }
+                                    )),
+                                    !(a.length > 0)) {
+                                        t.next = 35;
+                                        break
+                                    }
+                                    i = 0,
+                                    r = Y(a),
+                                    t.prev = 14,
+                                    r.s();
+                                case 16:
+                                    if ((s = r.n()).done) {
+                                        t.next = 25;
+                                        break
+                                    }
+                                    return c = s.value,
+                                    t.next = 20,
+                                    this.instance.Application.ActiveDocument.GetBookmarkText(c.name);
+                                case 20:
+                                    o = t.sent,
+                                    a[i].text = o,
+                                    i++;
+                                case 23:
+                                    t.next = 16;
+                                    break;
+                                case 25:
+                                    t.next = 30;
+                                    break;
+                                case 27:
+                                    t.prev = 27,
+                                    t.t0 = t["catch"](14),
+                                    r.e(t.t0);
+                                case 30:
+                                    return t.prev = 30,
+                                    r.f(),
+                                    t.finish(30);
+                                case 33:
+                                    return this.addTemplateMarks(a),
+                                    t.abrupt("return");
+                                case 35:
+                                    l = Y(e),
+                                    t.prev = 36,
+                                    l.s();
+                                case 38:
+                                    if ((u = l.n()).done) {
+                                        t.next = 47;
+                                        break
+                                    }
+                                    return d = u.value,
+                                    t.next = 42,
+                                    this.wps.getBookmarkTextAsync(d.name);
+                                case 42:
+                                    m = t.sent,
+                                    p = Y(this.templateMarkList);
+                                    try {
+                                        for (p.s(); !(f = p.n()).done; )
+                                            h = f.value,
+                                            d.name === h.name && m !== h.defaultContent && this.updateMarkByWps(h, m, d.end - d.begin)
+                                    } catch (g) {
+                                        p.e(g)
+                                    } finally {
+                                        p.f()
+                                    }
+                                case 45:
+                                    t.next = 38;
+                                    break;
+                                case 47:
+                                    t.next = 52;
+                                    break;
+                                case 49:
+                                    t.prev = 49,
+                                    t.t1 = t["catch"](36),
+                                    l.e(t.t1);
+                                case 52:
+                                    return t.prev = 52,
+                                    l.f(),
+                                    t.finish(52);
+                                case 55:
+                                    t.next = 59;
+                                    break;
+                                case 57:
+                                    t.prev = 57,
+                                    t.t2 = t["catch"](2);
+                                case 59:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this, [[2, 57], [14, 27, 30, 33], [36, 49, 52, 55]])
+                    }
+                    )));
+                    function e() {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }(),
+                handleSubmit: function() {
+                    var t = Object(r["a"])(regeneratorRuntime.mark((function t() {
+                        var e, n, a, i, r = this;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    if (t.prev = 0,
+                                    "edit" !== this.changeStatus) {
+                                        t.next = 7;
+                                        break
+                                    }
+                                    this.loading = !0,
+                                    this.wps.replaceBookmarkName(this.currRow.name, this.markModel.name),
+                                    Object(c["F"])(Q(Q({}, this.markModel), {}, {
+                                        id: this.currRow.id
+                                    })).then((function(t) {
+                                        t.success ? (r.$message.success("修改成功"),
+                                        r.markVisible = !1,
+                                        r.getList()) : Object(p["t"])(t, r)
+                                    }
+                                    )),
+                                    t.next = 20;
+                                    break;
+                                case 7:
+                                    if ("add" !== this.changeStatus) {
+                                        t.next = 20;
+                                        break
+                                    }
+                                    return t.next = 10,
+                                    this.wps.getRange();
+                                case 10:
+                                    return e = t.sent,
+                                    n = e.text,
+                                    a = !1,
+                                    X.indexOf(n.charAt(n.length - 1)) > -1 && (a = !0,
+                                    n = n.substring(0, n.length - 1)),
+                                    t.next = 16,
+                                    this.wps.addBookmark(Q(Q({}, e), {}, {
+                                        end: a ? e.end - 1 : e.end,
+                                        name: this.markModel.name
+                                    }));
+                                case 16:
+                                    return t.next = 18,
+                                    this.wps.setHighLight();
+                                case 18:
+                                    i = [Q(Q({}, this.markModel), {}, {
+                                        end: a ? e.end - 1 : e.end,
+                                        begin: e.start,
+                                        text: n
+                                    })],
+                                    this.addTemplateMarks(i);
+                                case 20:
+                                    t.next = 26;
+                                    break;
+                                case 22:
+                                    t.prev = 22,
+                                    t.t0 = t["catch"](0),
+                                    this.changeStatus = "auto",
+                                    this.$message.error("创建要素失败");
+                                case 26:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this, [[0, 22]])
+                    }
+                    )));
+                    function e() {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }(),
+                handleAdd: function() {
+                    var t = Object(r["a"])(regeneratorRuntime.mark((function t() {
+                        var e, n, a, i, r, s, c, o;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return t.next = 2,
+                                    this.wps.getRange();
+                                case 2:
+                                    if (e = t.sent,
+                                    !(e.end <= e.start || X.indexOf(e.text) > -1)) {
+                                        t.next = 6;
+                                        break
+                                    }
+                                    return this.$message.warning("请选中一段文本"),
+                                    t.abrupt("return");
+                                case 6:
+                                    return t.next = 8,
+                                    this.checkRange(e);
+                                case 8:
+                                    if (n = t.sent,
+                                    n) {
+                                        t.next = 12;
+                                        break
+                                    }
+                                    return this.$message.warning("书签位置重复，请重新选择文本"),
+                                    t.abrupt("return");
+                                case 12:
+                                    if (a = /[\r\n]+/g,
+                                    i = ["\f", "\r\r", "\r", "\v"],
+                                    r = e.text,
+                                    s = i.filter((function(t) {
+                                        return r.indexOf(t) > -1
+                                    }
+                                    )).length,
+                                    !(s > 0)) {
+                                        t.next = 19;
+                                        break
+                                    }
+                                    return this.$message.warning("选中内容不能包含分节符、分页符、分栏符"),
+                                    t.abrupt("return");
+                                case 19:
+                                    r.endsWith("\r") && (c = r.split("\r"),
+                                    c.pop(),
+                                    r = c.join("\r")),
+                                    r.endsWith("\n") && (o = r.split("\n"),
+                                    o.pop(),
+                                    r = o.join("\n")),
+                                    this.isCrossParagraph = a.test(r),
+                                    this.changeStatus = "add",
+                                    this.markModel = Q({}, Z),
+                                    this.markModel.defaultContent = e.text,
+                                    this.markVisible = !0;
+                                case 26:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e() {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }(),
+                checkRange: function() {
+                    var t = Object(r["a"])(regeneratorRuntime.mark((function t(e) {
+                        var n, a, i, r, s, c;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return t.next = 2,
+                                    this.wps.getAllBookmarks();
+                                case 2:
+                                    n = t.sent,
+                                    a = !0,
+                                    i = 0;
+                                case 5:
+                                    if (!(i < n.length)) {
+                                        t.next = 13;
+                                        break
+                                    }
+                                    if (r = n[i],
+                                    s = r.start,
+                                    c = r.end,
+                                    e.end < s || e.start > c) {
+                                        t.next = 10;
+                                        break
+                                    }
+                                    return a = !1,
+                                    t.abrupt("break", 13);
+                                case 10:
+                                    i++,
+                                    t.next = 5;
+                                    break;
+                                case 13:
+                                    return t.abrupt("return", a);
+                                case 14:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e(e) {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }(),
+                handleAddBatch: function() {
+                    var t = this;
+                    t.batchVisible = !0
+                },
+                addTemplateMarks: function(t) {
+                    var e = this;
+                    this.loading = !0;
+                    var n = t.map((function(t) {
+                        return Q(Q({}, t), {}, {
+                            name: t.name,
+                            templateId: e.templateId,
+                            fileId: e.fileId,
+                            length: t.end - t.begin,
+                            type: t.type || "0",
+                            defaultContent: t.text,
+                            termIdList: t.termIdList || []
+                        })
+                    }
+                    ));
+                    Object(c["b"])(n).then((function(t) {
+                        t.success ? ("add" === e.changeStatus && (e.$message.success("创建成功"),
+                        e.markVisible = !1,
+                        e.changeStatus = "auto"),
+                        e.markVisible = !1,
+                        n.forEach((function(t) {
+                            e.wps.setMarkHighLight(t.name)
+                        }
+                        )),
+                        e.getList()) : (e.loading = !1,
+                        e.isError = !0)
+                    }
+                    )).catch((function() {
+                        e.isError = !0
+                    }
+                    ))
+                },
+                handleDelete: function(t) {
+                    var e = this;
+                    this.currRow = t,
+                    this.$confirm("是否删除 ".concat(t.name, " ？"), "提示", {
+                        customClass: "showcon-confirm",
+                        closeOnClickModal: !1,
+                        iconClass: "el-icon-warning"
+                    }).then(Object(r["a"])(regeneratorRuntime.mark((function n() {
+                        var a, i;
+                        return regeneratorRuntime.wrap((function(n) {
+                            while (1)
+                                switch (n.prev = n.next) {
+                                case 0:
+                                    return n.prev = 0,
+                                    e.loading = !0,
+                                    e.changeStatus = "delete",
+                                    n.next = 5,
+                                    e.wps.getBookmark(t.name);
+                                case 5:
+                                    return a = n.sent,
+                                    n.next = 8,
+                                    e.wps.setRange(a);
+                                case 8:
+                                    return n.next = 10,
+                                    e.wps.setHighLight("#ffffff");
+                                case 10:
+                                    e.wps.deleteBookmark(t.name),
+                                    i = [{
+                                        name: t.name
+                                    }],
+                                    e.delTemplateMarks(i),
+                                    n.next = 19;
+                                    break;
+                                case 15:
+                                    n.prev = 15,
+                                    n.t0 = n["catch"](0),
+                                    e.changeStatus = "auto",
+                                    e.$message.error("删除要素失败");
+                                case 19:
+                                case "end":
+                                    return n.stop()
+                                }
+                        }
+                        ), n, null, [[0, 15]])
+                    }
+                    )))).catch((function() {}
+                    ))
+                },
+                delTemplateMarks: function(t) {
+                    var e = this;
+                    this.loading = !0;
+                    var n = t.map((function(t) {
+                        return t.name
+                    }
+                    ));
+                    Object(c["e"])({
+                        markNames: n,
+                        fileId: this.fileId
+                    }).then((function(t) {
+                        t.success ? (e.templateMarkList = e.templateMarkList.filter((function(t) {
+                            return !n.includes(t.name)
+                        }
+                        )),
+                        "delete" === e.changeStatus && (e.$message.success("删除成功"),
+                        e.changeStatus = "auto"),
+                        e.loading = !1) : (Object(p["t"])(t, e),
+                        e.isError = !0)
+                    }
+                    )).catch((function() {
+                        e.isError = !0
+                    }
+                    ))
+                },
+                handleEdit: function() {
+                    var t = Object(r["a"])(regeneratorRuntime.mark((function t(e) {
+                        var n = this;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    this.loading = !0,
+                                    this.currRow = e,
+                                    Object(c["p"])(e.id).then((function(t) {
+                                        if (t.success) {
+                                            var e = t.data;
+                                            e.contractTemplateTermList && e.contractTemplateTermList.length > 0 ? e.termIdList = e.contractTemplateTermList.map((function(t) {
+                                                return t.id
+                                            }
+                                            )) : e.termIdList = [],
+                                            n.markModel = e,
+                                            n.changeStatus = "edit",
+                                            n.markVisible = !0
+                                        } else
+                                            Object(p["t"])(t, n),
+                                            n.isError = !0;
+                                        n.loading = !1
+                                    }
+                                    ));
+                                case 3:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e(e) {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }(),
+                updateMarkByWps: function(t, e, n) {
+                    var a = this;
+                    this.loading = !0,
+                    Object(c["D"])(Q(Q({}, t), {}, {
+                        defaultContent: e,
+                        length: n
+                    })).then((function(i) {
+                        i.success ? (t.defaultContent = e,
+                        t.length = n,
+                        a.loading = !1) : Object(p["t"])(i, a)
+                    }
+                    ))
+                },
+                handleAnchor: function() {
+                    var t = Object(r["a"])(regeneratorRuntime.mark((function t(e) {
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return t.next = 2,
+                                    this.wps.gotoBookmark(e.name);
+                                case 2:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e(e) {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }(),
+                handleClose: function() {
+                    this.changeStatus = "auto"
+                },
+                handleBatchClose: function() {
+                    this.batchVisible = !1,
+                    this.getList()
+                },
+                handleBatchSubmit: function() {}
+            }
+        }
+          , et = tt
+          , nt = (n("f18a"),
+        Object(T["a"])(et, u, d, !1, null, "05446189", null))
+          , at = nt.exports
+          , it = {
+            name: "TemplateSideBar",
+            components: {
+                TemplateMark: at
+            },
+            data: function() {
+                return {
+                    tabValue: 1
+                }
+            },
+            computed: {},
+            watch: {},
+            methods: {
+                handleTabChange: function(t) {
+                    this.tabValue = t
+                }
+            }
+        }
+          , rt = it
+          , st = Object(T["a"])(rt, o, l, !1, null, null, null)
+          , ct = st.exports
+          , ot = {
+            components: {
+                SideBar: ct
+            },
+            provide: function() {
+                var t = this;
+                return {
+                    fileListProvide: function() {
+                        return t.fileList
+                    },
+                    mainFileListProvide: function() {
+                        return t.mainFileList
+                    },
+                    attFileListProvide: function() {
+                        return t.attFileList
+                    }
+                }
+            },
+            props: {
+                readonly: {
+                    type: Boolean,
+                    default: !0
+                }
+            },
+            data: function() {
+                return {
+                    fileLoading: !1,
+                    file: {
+                        isFormat: !1,
+                        fileId: "",
+                        fileName: "",
+                        fileType: "正文"
+                    },
+                    contractType: "",
+                    fileList: [],
+                    wpsData: null,
+                    commandBars: [{
+                        cmbId: "BookMark",
+                        attributes: {
+                            visible: !1,
+                            enable: !1
+                        }
+                    }],
+                    mainFileList: [],
+                    attFileList: []
+                }
+            },
+            computed: {
+                id: function() {
+                    return this.$route.params.id
+                }
+            },
+            created: function() {
+                this.getTemplateById()
+            },
+            methods: {
+                getTemplateById: function() {
+                    var t = this
+                      , e = this;
+                    Object(c["k"])(this.id).then((function(n) {
+                        if (n.success) {
+                            t.contractType = n.data.type,
+                            t.templateName = n.data.name,
+                            t.contractTypeName = n.data.typeName,
+                            t.file.fileId = n.data.fileId,
+                            t.file.isFormat = "1" === n.data.category,
+                            t.file.fileName = n.data.fileName;
+                            var a = {
+                                fileType: "正文",
+                                list: [{
+                                    id: n.data.id,
+                                    fileId: n.data.fileId,
+                                    fileName: n.data.fileName,
+                                    isFormat: t.file.isFormat
+                                }]
+                            }
+                              , i = {
+                                fileType: "附件",
+                                list: n.data.attachments ? n.data.attachments.map((function(t) {
+                                    return {
+                                        id: t.id,
+                                        fileId: t.fileId,
+                                        fileName: t.fileName,
+                                        isFormat: "1" === t.formatType
+                                    }
+                                }
+                                )) : []
+                            };
+                            t.fileList.push(a),
+                            t.fileList.push(i),
+                            e.mainFileList = a.list || [],
+                            i.list && i.list.length > 0 && (e.attFileList = i.list.filter((function(t) {
+                                return t.isFormat
+                            }
+                            ))),
+                            t.getWpsData(n.data.fileId)
+                        }
+                    }
+                    ))
+                },
+                getWpsData: function(t) {
+                    var e = this;
+                    this.readonly ? Object(s["c"])(t).then((function(t) {
+                        t.success && (e.wpsData = t.data)
+                    }
+                    )) : Object(s["b"])(t).then((function(t) {
+                        t.success && (e.wpsData = t.data)
+                    }
+                    ))
+                },
+                handleFileChange: function(t) {
+                    this.fileLoading = !0,
+                    this.file = t,
+                    this.getWpsData(t.fileId)
+                },
+                wpsReady: function() {
+                    var t = Object(r["a"])(regeneratorRuntime.mark((function t(e) {
+                        var n, a, i = this;
+                        return regeneratorRuntime.wrap((function(t) {
+                            while (1)
+                                switch (t.prev = t.next) {
+                                case 0:
+                                    return this.fileLoading = !1,
+                                    t.next = 3,
+                                    e.Application.CommandBars("PanelBookMark");
+                                case 3:
+                                    return n = t.sent,
+                                    t.next = 6,
+                                    e.Application.CommandBars("BookMarkContextMenu");
+                                case 6:
+                                    a = t.sent,
+                                    n.Visible = !1,
+                                    a.Visible = !1,
+                                    this.file.isFormat && this.$nextTick((function() {
+                                        i.$refs.sidebar.$refs.mark.init(e, i.file.fileId)
+                                    }
+                                    ));
+                                case 10:
+                                case "end":
+                                    return t.stop()
+                                }
+                        }
+                        ), t, this)
+                    }
+                    )));
+                    function e(e) {
+                        return t.apply(this, arguments)
+                    }
+                    return e
+                }(),
+                wpsError: function() {
+                    this.fileLoading = !1
+                }
+            }
+        }
+          , lt = ot
+          , ut = Object(T["a"])(lt, a, i, !1, null, null, null);
+        e["default"] = ut.exports
+    },
+    a6c0: function(t, e, n) {},
+    aef6: function(t, e, n) {
+        "use strict";
+        var a = n("5ca1")
+          , i = n("9def")
+          , r = n("d2c8")
+          , s = "endsWith"
+          , c = ""[s];
+        a(a.P + a.F * n("5147")(s), "String", {
+            endsWith: function(t) {
+                var e = r(this, t, s)
+                  , n = arguments.length > 1 ? arguments[1] : void 0
+                  , a = i(e.length)
+                  , o = void 0 === n ? a : Math.min(i(n), a)
+                  , l = String(t);
+                return c ? c.call(e, l, o) : e.slice(o - l.length, o) === l
+            }
+        })
+    },
+    c621: function(t, e, n) {
+        "use strict";
+        n.d(e, "l", (function() {
+            return l
+        }
+        )),
+        n.d(e, "i", (function() {
+            return u
+        }
+        )),
+        n.d(e, "n", (function() {
+            return d
+        }
+        )),
+        n.d(e, "a", (function() {
+            return m
+        }
+        )),
+        n.d(e, "x", (function() {
+            return p
+        }
+        )),
+        n.d(e, "f", (function() {
+            return f
+        }
+        )),
+        n.d(e, "B", (function() {
+            return h
+        }
+        )),
+        n.d(e, "y", (function() {
+            return v
+        }
+        )),
+        n.d(e, "E", (function() {
+            return g
+        }
+        )),
+        n.d(e, "k", (function() {
+            return b
+        }
+        )),
+        n.d(e, "o", (function() {
+            return y
+        }
+        )),
+        n.d(e, "q", (function() {
+            return k
+        }
+        )),
+        n.d(e, "b", (function() {
+            return w
+        }
+        )),
+        n.d(e, "e", (function() {
+            return x
+        }
+        )),
+        n.d(e, "p", (function() {
+            return T
+        }
+        )),
+        n.d(e, "F", (function() {
+            return C
+        }
+        )),
+        n.d(e, "D", (function() {
+            return O
+        }
+        )),
+        n.d(e, "m", (function() {
+            return j
+        }
+        )),
+        n.d(e, "t", (function() {
+            return L
+        }
+        )),
+        n.d(e, "u", (function() {
+            return M
+        }
+        )),
+        n.d(e, "r", (function() {
+            return _
+        }
+        )),
+        n.d(e, "c", (function() {
+            return A
+        }
+        )),
+        n.d(e, "G", (function() {
+            return S
+        }
+        )),
+        n.d(e, "g", (function() {
+            return F
+        }
+        )),
+        n.d(e, "s", (function() {
+            return R
+        }
+        )),
+        n.d(e, "v", (function() {
+            return P
+        }
+        )),
+        n.d(e, "w", (function() {
+            return I
+        }
+        )),
+        n.d(e, "d", (function() {
+            return D
+        }
+        )),
+        n.d(e, "H", (function() {
+            return N
+        }
+        )),
+        n.d(e, "h", (function() {
+            return E
+        }
+        )),
+        n.d(e, "A", (function() {
+            return B
+        }
+        )),
+        n.d(e, "z", (function() {
+            return $
+        }
+        )),
+        n.d(e, "C", (function() {
+            return V
+        }
+        )),
+        n.d(e, "j", (function() {
+            return z
+        }
+        ));
+        n("55dd");
+        var a = n("a8db")
+          , i = n("b775")
+          , r = ["page", "size", "sort"]
+          , s = ["page", "size"]
+          , c = ["page", "size"]
+          , o = ["page", "size"];
+        function l() {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template/get/code",
+                method: "get"
+            })
+        }
+        function u() {
+            var t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template/query",
+                method: "post",
+                data: t
+            })
+        }
+        function d(t) {
+            var e = t.page
+              , n = t.size
+              , s = t.sort
+              , c = Object(a["a"])(t, r);
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template/page",
+                method: "post",
+                data: c,
+                params: {
+                    size: n,
+                    page: e,
+                    sort: s
+                }
+            })
+        }
+        function m(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template/save",
+                method: "post",
+                data: t
+            })
+        }
+        function p(t) {
+            var e = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template/".concat(t, "/enable"),
+                method: "post",
+                data: e
+            })
+        }
+        function f(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template/".concat(t, "/delete"),
+                method: "post"
+            })
+        }
+        function h(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template/".concat(t, "/disable"),
+                method: "post"
+            })
+        }
+        function v(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template/".concat(t, "/draft"),
+                method: "post",
+                data: {
+                    templateId: t
+                }
+            })
+        }
+        function g(t, e) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template/".concat(t),
+                method: "post",
+                data: e
+            })
+        }
+        function b(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template/".concat(t),
+                method: "get"
+            })
+        }
+        function y(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template/belinked/republish/".concat(t),
+                method: "get"
+            })
+        }
+        function k(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template-mark/query/".concat(t),
+                method: "post"
+            })
+        }
+        function w(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template-mark/save-all",
+                method: "post",
+                data: t
+            })
+        }
+        function x(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template-mark/delete-mark-names",
+                method: "post",
+                data: t
+            })
+        }
+        function T(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template-mark/".concat(t),
+                method: "get"
+            })
+        }
+        function C(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template-mark/relate/".concat(t.id),
+                method: "post",
+                data: t
+            })
+        }
+        function O(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template-mark/update/".concat(t.id),
+                method: "post",
+                data: t
+            })
+        }
+        function j(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-type/".concat(t, "/mark/fields"),
+                method: "get"
+            })
+        }
+        function L(t) {
+            var e = t.page
+              , n = t.size
+              , r = Object(a["a"])(t, s);
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template-term/page",
+                method: "post",
+                data: r,
+                params: {
+                    page: e,
+                    size: n
+                }
+            })
+        }
+        function M(t) {
+            var e = t.page
+              , n = t.size
+              , r = Object(a["a"])(t, c);
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template-term/mark/page",
+                method: "post",
+                data: r,
+                params: {
+                    page: e,
+                    size: n
+                }
+            })
+        }
+        function _(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template-term/find/".concat(t),
+                method: "get"
+            })
+        }
+        function A(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template-term/save",
+                method: "post",
+                data: t
+            })
+        }
+        function S(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template-term/update/".concat(t.id),
+                method: "post",
+                data: t
+            })
+        }
+        function F(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template-term/delete/".concat(t),
+                method: "post"
+            })
+        }
+        function R() {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template-term/get/code",
+                method: "post"
+            })
+        }
+        function P() {
+            var t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/term-type/list",
+                method: "post",
+                data: t
+            })
+        }
+        function I(t) {
+            var e = t.page
+              , n = t.size
+              , r = Object(a["a"])(t, o);
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/term-type/page",
+                method: "post",
+                data: r,
+                params: {
+                    size: n,
+                    page: e
+                }
+            })
+        }
+        function D(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/term-type/save",
+                method: "post",
+                data: t
+            })
+        }
+        function N(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/term-type/update/".concat(t.id),
+                method: "post",
+                data: t
+            })
+        }
+        function E(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/term-type/tenant/delete/".concat(t),
+                method: "post"
+            })
+        }
+        function B(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template-term/batch-save",
+                method: "post",
+                data: t
+            })
+        }
+        function $(t, e) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template-mark/field/link/".concat(t),
+                method: "post",
+                data: e
+            })
+        }
+        function V(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template-mark/get-by-field",
+                method: "post",
+                data: t
+            })
+        }
+        function z(t) {
+            return Object(i["a"])({
+                url: "/clm-config/api/v1/contract-template/file/marks",
+                method: "post",
+                data: t
+            })
+        }
+    },
+    c7b6: function(t, e, n) {
+        "use strict";
+        n("0ee7")
+    },
+    cfca: function(t, e, n) {
+        "use strict";
+        n("a6c0")
+    },
+    e771: function(t, e, n) {
+        "use strict";
+        n("3ac0")
+    },
+    f18a: function(t, e, n) {
+        "use strict";
+        n("0ff3")
+    }
+}]);

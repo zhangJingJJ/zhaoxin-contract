@@ -1,0 +1,20 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>com.zhaoxinms</groupId>
+		<artifactId>zxcm-license</artifactId>
+		<version>4.0.1</version>
+	</parent>
+	<artifactId>license-core</artifactId>
+
+	<dependencies>
+		<!-- https://mvnrepository.com/artifact/de.schlichtherle.truelicense/truelicense-core -->
+		<dependency>
+			<groupId>de.schlichtherle.truelicense</groupId>
+			<artifactId>truelicense-core</artifactId>
+			<version>1.33</version>
+		</dependency>
+	</dependencies>
+</project>

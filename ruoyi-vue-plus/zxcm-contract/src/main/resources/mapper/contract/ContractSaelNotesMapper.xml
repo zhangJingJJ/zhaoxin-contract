@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.contract.mapper.ContractSaelNotesMapper">
+
+    <resultMap type="com.ruoyi.contract.domain.ContractSaelNotes" id="ContractSaelNotesResult">
+        <result property="id" column="id"/>
+        <result property="contractDraftId" column="contract_draft_id"/>
+        <result property="contractSealId" column="contract_seal_id"/>
+        <result property="confSealId" column="conf_seal_id"/>
+        <result property="sealUseTime" column="seal_use_time"/>
+        <result property="selaSignStatus" column="sela_sign_status"/>
+        <result property="sealSignRefuseReason" column="seal_sign_refuse_reason"/>
+        <result property="signingSubjectName" column="signing_subject_name"/>
+        <result property="signingSubjectId" column="signing_subject_id"/>
+        <result property="sealApplicantName" column="seal_applicant_name"/>
+        <result property="sealApplicantId" column="seal_applicant_id"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="remarks" column="remarks"/>
+        <result property="tenantId" column="tenant_id"/>
+    </resultMap>
+
+
+</mapper>

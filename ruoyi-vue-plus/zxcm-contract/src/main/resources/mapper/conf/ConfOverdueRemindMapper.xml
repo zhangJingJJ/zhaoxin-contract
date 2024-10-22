@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.conf.mapper.ConfOverdueRemindMapper">
+
+    <resultMap type="com.ruoyi.conf.domain.ConfOverdueRemind" id="ConfOverdueRemindResult">
+        <result property="id" column="id"/>
+        <result property="taskType" column="task_type"/>
+        <result property="remindRule" column="remind_rule"/>
+        <result property="highFirstType" column="high_first_type"/>
+        <result property="highFirstDay" column="high_first_day"/>
+        <result property="highSecondType" column="high_second_type"/>
+        <result property="highSecondDay" column="high_second_day"/>
+        <result property="middleFirstType" column="middle_first_type"/>
+        <result property="middleFirstDay" column="middle_first_day"/>
+        <result property="middleSecondType" column="middle_second_type"/>
+        <result property="middleSecondDay" column="middle_second_day"/>
+        <result property="lowFirstType" column="low_first_type"/>
+        <result property="lowFirstDay" column="low_first_day"/>
+        <result property="lowSecondType" column="low_second_type"/>
+        <result property="lowSecodeDay" column="low_secode_day"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="remarks" column="remarks"/>
+        <result property="tenantId" column="tenant_id"/>
+    </resultMap>
+
+
+</mapper>

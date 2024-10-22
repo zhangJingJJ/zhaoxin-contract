@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.contract.mapper.ContractCertificateMapper">
+
+    <resultMap type="com.ruoyi.contract.domain.ContractCertificate" id="ContractCertificateResult">
+        <result property="ID" column="ID"/>
+        <result property="contractDraftId" column="CONTRACT_DRAFT_ID"/>
+        <result property="applyCertificateTime" column="APPLY_CERTIFICATE_TIME"/>
+        <result property="applyType" column="APPLY_TYPE"/>
+        <result property="takeEffectStatus" column="TAKE_EFFECT_STATUS"/>
+        <result property="certificateApplicant" column="CERTIFICATE_APPLICANT"/>
+        <result property="certificateSignStatus" column="CERTIFICATE_SIGN_STATUS"/>
+        <result property="createBy" column="CREATE_BY"/>
+        <result property="createTime" column="CREATE_TIME"/>
+        <result property="updateBy" column="UPDATE_BY"/>
+        <result property="updateTime" column="UPDATE_TIME"/>
+        <result property="delFlag" column="DEL_FLAG"/>
+        <result property="tenantId" column="TENANT_ID"/>
+        <result property="auditId" column="AUDIT_ID"/>
+        <result property="REMARKS" column="REMARKS"/>
+    </resultMap>
+
+
+</mapper>

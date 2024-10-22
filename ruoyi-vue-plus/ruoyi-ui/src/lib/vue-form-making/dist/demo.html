@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <!-- 引入样式 -->
+  <link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">
+  <link rel="stylesheet" href="./FormMaking.css">
+  <style>
+    html,body,#app{
+      height: 100%;
+    }
+  </style>
+</head>
+<body >
+  <div id="app" >
+    <!-- 需要设置编辑区域高度 -->
+    <fm-making-form upload preview generate-code generate-json>
+    </fm-making-form>
+  </div>
+</body>
+<!-- 引入组件库 -->
+<script src="https://cdn.jsdelivr.net/npm/vue@2.6.14"></script>
+<script src="https://unpkg.com/element-ui/lib/index.js"></script>
+<script src="./FormMaking.umd.js"></script>
+
+<script>
+  new Vue({
+    el: '#app'
+  })
+</script>
+</html>

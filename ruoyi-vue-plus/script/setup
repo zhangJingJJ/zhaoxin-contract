@@ -1,0 +1,79 @@
+安装docker
+yum install -y yum-utils device-mapper-persistent-data lvm2
+yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+yum install -y docker-ce
+systemctl start docker
+docker -v
+
+安装docker-compose
+上传docker-compose-linux-x86_64
+mv docker-compose-linux-x86_64 /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+测试是否安装成功 docker-compose version
+
+系统打包
+1.执行 script/bin  下的package.bat   完成maven打包
+2.执行 ruoyi-admin/lib 下的package.bat   完成代码混淆和加密
+3.执行ruoyi-admin/lib/package 下的test.bat 测试功能是否完成，确认没有问题之后
+4.拷贝zxcm-admin-runner.jar 、runner文件到zxcmDocker中
+
+服务器安装docker， docker-compose环境
+
+
+
+系统部署
+#进入docker目录
+cd /docker
+#docker子目录都给到写文件的权限
+#启动mysql、nginx、redis等基础服务
+docker-compose up -d mysql nginx-web redis
+#防火墙中开放13306、180、19100、8081端口
+#导入数据库/docker/sql/zxcm.sql文件。（数据库默认的用户名密码：root,root）
+#启动项目、启动计划任务
+docker-compose up -d zxcm-server1 zxcm-xxl-job-admin
+#等待几分钟项目启动
+#访问  http://服务器ip:180/ 进入项目界面，账号：zxcmAdmin  密码：admin123
+#访问  http://服务器ip:19100/xxl-job-admin  账号：admin  密码：123456
+
+启动onlyoffice（新版）
+docker-compose up -d docServer
+
+安装onlyoffice(旧版)
+1.docker pull onlyoffice/documentserver
+2.docker run -i -t -d -p 8081:80 --restart=always -e JWT_SECRET=zxcm -v /app/onlyoffice/DocumentServer/logs:/var/log/onlyoffice  -v /app/onlyoffice/DocumentServer/data:/var/www/onlyoffice/Data  -v /app/onlyoffice/DocumentServer/lib:/var/lib/onlyoffice -v /app/onlyoffice/DocumentServer/db:/var/lib/postgresql  onlyoffice/documentserver
+
+
+手动修改onlyoffice的密钥(如果使用了-e参数就不需要设置下面的参数)
+1.docker ps 查看容器id
+2.docker exec -it 容器ID /bin/bash
+3.apt-get update
+4.apt-get install vim
+5.修改 /etc/onlyoffice/documentserver/local.json 
+6.{
+    "services": {
+        "CoAuthoring": {
+            "secret": {
+                "browser": {
+                    "string": "修改"
+                },
+                "inbox": {
+                    "string": "修改"
+                },
+                "outbox": {
+                    "string": "修改"
+                },
+            },
+            "token": {
+                "enable": {
+                    "browser": true,
+                    "request": {
+                        "inbox": true,
+                        "outbox": true
+                    }
+                }
+            }
+        }
+    }
+}
+7.修改local.json中的savetimeoutdelay为1000或者更少即可。（更新太慢有时候不满足要求）
+7.supervisorctl restart all

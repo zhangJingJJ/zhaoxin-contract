@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE suppressions PUBLIC
+        "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+        "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+
+<suppressions>
+    <suppress files="[\\/]com[\\/]ruoyi[\\/]wps[\\/]" checks="[a-zA-Z0-9]*"/>
+    <suppress files="[\\/]com[\\/]ruoyi[\\/]util[\\/]" checks="[a-zA-Z0-9]*"/>
+    <suppress files="[\\/]com[\\/]ruoyi[\\/]onlyoffice[\\/]" checks="[a-zA-Z0-9]*"/>
+    <suppress files="[\\/]com[\\/]ruoyi[\\/]report[\\/]" checks="[a-zA-Z0-9]*"/>
+    <suppress files="[\\/]resources[\\/]" checks="[a-zA-Z0-9]*"/>
+    <suppress files="[\\/]com[\\/]ruoyi[\\/]conf[\\/]domain[\\/]vo[\\/]document[\\/]" checks="[a-zA-Z0-9]*"/>
+    <suppress files="[\\/]com[\\/]ruoyi[\\/]conf[\\/]util[\\/]" checks="[a-zA-Z0-9]*"/>
+    <suppress files=".*(Switch|Enum|Enums|Event|ErrorCode|Mapper).java" checks="[a-zA-Z0-9]*"/>
+</suppressions>

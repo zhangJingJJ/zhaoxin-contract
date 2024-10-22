@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysBusinessModuleMapper">
+
+    <resultMap type="com.ruoyi.system.domain.SysBusinessModule" id="SysBusinessModuleResult">
+        <result property="id" column="id"/>
+        <result property="moduleName" column="module_name"/>
+        <result property="remark" column="remark"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="delFlag" column="del_flag"/>
+    </resultMap>
+
+    <select id="selectBusinessModuleByTenantId" resultType="com.ruoyi.system.domain.vo.SysBusinessModuleVo">
+        select
+            sbm.id,
+            sbm.module_name as moduleName,
+            sbm.remark as remark,
+            stm.id as tenantModuleId,
+            stm.end_time as endTime,
+            stm.begin_time as beginTime
+        from sys_business_module sbm LEFT JOIN sys_tenant_module stm
+        on sbm.id = stm.module_id and tenant_id =#{tenantId}
+        where  sbm.del_flag =0
+    </select>
+
+</mapper>

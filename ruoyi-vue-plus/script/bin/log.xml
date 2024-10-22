@@ -1,0 +1,2188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+   http://lqs1848.gitee.io v7.6 DEMO
+   Web: https://blog.lqs1848.top
+
+   Log created: Tue Feb 21 10:14:21 CST 2023
+-->
+
+<!--
+Class 'com.ruoyi.common.core.controller.BaseController' cannot be found.
+Class 'com.ruoyi.verify.listener.ACustomVerifyListener' cannot be found.
+Class 'org.springframework.boot.web.servlet.support.SpringBootServletInitializer' cannot be found.
+Some classes weren't found. It may result in weaker obfuscation. Add needed jars to the 'classpath' element of the configuration file.
+CLASS NOT FOUND: com.ruoyi.common.core.domain.entity.SysUser
+  ADD NEEDED JAR TO THE 'classpath' ELEMENT OF THE CONFIGURATION FILE.
+CLASS NOT FOUND: org.springframework.web.multipart.MultipartFile
+  ADD NEEDED JAR TO THE 'classpath' ELEMENT OF THE CONFIGURATION FILE.
+CLASS NOT FOUND: cn.dev33.satoken.exception.NotLoginException
+  ADD NEEDED JAR TO THE 'classpath' ELEMENT OF THE CONFIGURATION FILE.
+CLASS NOT FOUND: javax.servlet.http.HttpServletRequest
+  ADD NEEDED JAR TO THE 'classpath' ELEMENT OF THE CONFIGURATION FILE.
+CLASS NOT FOUND: org.springframework.boot.loader.jar.oOoooO
+  ADD NEEDED JAR TO THE 'classpath' ELEMENT OF THE CONFIGURATION FILE.
+CLASS NOT FOUND: org.springframework.boot.loader.jar.OoOOoO
+  ADD NEEDED JAR TO THE 'classpath' ELEMENT OF THE CONFIGURATION FILE.
+CLASS NOT FOUND: org.springframework.boot.loader.jar.ppPppP
+  ADD NEEDED JAR TO THE 'classpath' ELEMENT OF THE CONFIGURATION FILE.
+CLASS NOT FOUND: org.springframework.boot.loader.jar.whyURi
+  ADD NEEDED JAR TO THE 'classpath' ELEMENT OF THE CONFIGURATION FILE.
+CLASS NOT FOUND: org.springframework.boot.loader.jar.iiIIiI
+  ADD NEEDED JAR TO THE 'classpath' ELEMENT OF THE CONFIGURATION FILE.
+CLASS NOT FOUND: org.springframework.boot.loader.jar.eLtRHM
+  ADD NEEDED JAR TO THE 'classpath' ELEMENT OF THE CONFIGURATION FILE.
+-->
+
+<allatori>
+ <mapping>
+  <class old="com.ruoyi.web.controller.common.CaptchaController" new="com.ruoyi.web.controller.common.CaptchaController">
+   <method old="getCode()Lcom/ruoyi/common/core/domain/R;" new="getCode" s="85" e="106"/>
+   <method old="getCodeResult(Ljava/lang/String;)Ljava/lang/String;" new="iiIiii" s="110" e="122"/>
+   <method old="smsCaptcha(Ljava/lang/String;)Lcom/ruoyi/common/core/domain/R;" new="smsCaptcha" s="60" e="76"/>
+   <field old="captchaProperties Lcom/ruoyi/framework/config/properties/CaptchaProperties;" new="AXFwEl"/>
+   <field old="configService Lcom/ruoyi/system/service/ISysConfigService;" new="l"/>
+   <field old="log Lorg/slf4j/Logger;" new="E"/>
+   <field old="smsProperties Lcom/ruoyi/sms/config/properties/SmsProperties;" new="D"/>
+  </class>
+  <class old="org.springframework.boot.loader.data.RandomAccessDataFile$FileAccess" new="org.springframework.boot.loader.data.A">
+   <method old="access$100(Lorg/springframework/boot/loader/data/RandomAccessDataFile$FileAccess;)Ljava/io/File;" new="XxXXXx" s="205" e="205"/>
+   <method old="access$300(Lorg/springframework/boot/loader/data/RandomAccessDataFile$FileAccess;J)I" new="iiiiII" s="205" e="205"/>
+   <method old="access$400(Lorg/springframework/boot/loader/data/RandomAccessDataFile$FileAccess;[BJII)I" new="xXXXxX" s="205" e="205"/>
+   <method old="access$500(Lorg/springframework/boot/loader/data/RandomAccessDataFile$FileAccess;)V" new="RTZbiF" s="205" e="205"/>
+   <method old="close()V" new="iiIiII" s="239" e="245"/>
+   <method old="openIfNecessary()V" new="i" s="227" e="236"/>
+   <method old="read([BJII)I" new="OOOOOO" s="219" e="223"/>
+   <method old="readByte(J)I" new="xXxXXx" s="248" e="252"/>
+   <field old="file Ljava/io/File;" new="l"/>
+   <field old="monitor Ljava/lang/Object;" new="glJRhc"/>
+   <field old="randomAccessFile Ljava/io/RandomAccessFile;" new="E"/>
+  </class>
+  <class old="org.springframework.boot.loader.archive.ExplodedArchive$EntryIterator" new="org.springframework.boot.loader.archive.g">
+   <method old="adapt(Lorg/springframework/boot/loader/archive/ExplodedArchive$FileEntry;)Ljava/lang/Object;" new="QoxfVa" s="232" e="232"/>
+   <method old="adapt(Lorg/springframework/boot/loader/archive/ExplodedArchive$FileEntry;)Lorg/springframework/boot/loader/archive/Archive$Entry;" new="pPPPpp" s="240" e="240"/>
+   <method old="hasNext()Z" new="hasNext"/>
+   <method old="next()Ljava/lang/Object;" new="next"/>
+   <method old="remove()V" new="remove"/>
+  </class>
+  <class old="org.springframework.boot.loader.jarmode.TestJarMode" new="org.springframework.boot.loader.jarmode.Oooooo">
+   <method old="accepts(Ljava/lang/String;)Z" new="accepts" s="30" e="30"/>
+   <method old="run(Ljava/lang/String;[Ljava/lang/String;)V" new="run" s="35" e="36"/>
+  </class>
+  <class old="com.ruoyi.RuoYiServletInitializer" new="com.ruoyi.RuoYiServletInitializer">
+   <method old="configure(Lorg/springframework/boot/builder/SpringApplicationBuilder;)Lorg/springframework/boot/builder/SpringApplicationBuilder;" new="configure" s="15" e="15"/>
+  </class>
+  <class old="com.ruoyi.license.listener.UserCountLimitListener" new="com.ruoyi.license.listener.UserCountLimitListener">
+   <method old="$deserializeLambda$(Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;" new="iIiiii" s="18" e="18"/>
+   <method old="addUserCheck()Z" new="addUserCheck" s="42" e="56"/>
+   <method old="verify(Lcom/ruoyi/core/model/LicenseExtraParam;)Z" new="verify" s="31" e="38"/>
+   <field old="properties Lcom/ruoyi/verify/config/LicenseVerifyProperties;" new="otmlee"/>
+   <field old="registerAmount Ljava/lang/Long;" new="registerAmount"/>
+   <field old="sysUserMapper Lcom/ruoyi/system/mapper/SysUserMapper;" new="E"/>
+  </class>
+  <class old="com.ruoyi.web.controller.system.SysConfigController" new="com.ruoyi.web.controller.system.SysConfigController">
+   <method old="add(Lcom/ruoyi/system/domain/SysConfig;)Lcom/ruoyi/common/core/domain/R;" new="add" s="84" e="87"/>
+   <method old="edit(Lcom/ruoyi/system/domain/SysConfig;)Lcom/ruoyi/common/core/domain/R;" new="edit" s="98" e="101"/>
+   <method old="export(Lcom/ruoyi/system/domain/SysConfig;Ljavax/servlet/http/HttpServletResponse;)V" new="export" s="53" e="55"/>
+   <method old="getConfigKey(Ljava/lang/String;)Lcom/ruoyi/common/core/domain/R;" new="getConfigKey" s="73" e="73"/>
+   <method old="getInfo(Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="getInfo" s="64" e="64"/>
+   <method old="list(Lcom/ruoyi/system/domain/SysConfig;Lcom/ruoyi/common/core/domain/PageQuery;)Lcom/ruoyi/common/core/page/TableDataInfo;" new="list" s="45" e="45"/>
+   <method old="refreshCache()Lcom/ruoyi/common/core/domain/R;" new="refreshCache" s="135" e="136"/>
+   <method old="remove([Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="remove" s="123" e="124"/>
+   <method old="updateByKey(Lcom/ruoyi/system/domain/SysConfig;)Lcom/ruoyi/common/core/domain/R;" new="updateByKey" s="112" e="112"/>
+   <field old="configService Lcom/ruoyi/system/service/ISysConfigService;" new="OOOooO"/>
+  </class>
+  <class old="org.springframework.boot.loader.archive.Archive" new="org.springframework.boot.loader.archive.Archive">
+   <method old="close()V" new="close" s="144" e="144"/>
+   <method old="forEach(Ljava/util/function/Consumer;)V" new="forEach" s="108" e="112"/>
+   <method old="getManifest()Ljava/util/jar/Manifest;" new="getManifest"/>
+   <method old="getNestedArchives(Lorg/springframework/boot/loader/archive/Archive$EntryFilter;)Ljava/util/List;" new="getNestedArchives" s="83" e="83"/>
+   <method old="getNestedArchives(Lorg/springframework/boot/loader/archive/Archive$EntryFilter;Lorg/springframework/boot/loader/archive/Archive$EntryFilter;)Ljava/util/Iterator;" new="getNestedArchives" s="67" e="70"/>
+   <method old="getUrl()Ljava/net/URL;" new="getUrl"/>
+   <method old="isExploded()Z" new="isExploded" s="133" e="133"/>
+   <method old="iterator()Ljava/util/Iterator;" new="iterator"/>
+   <method old="lambda$getNestedArchives$0(Lorg/springframework/boot/loader/archive/Archive$EntryFilter;Lorg/springframework/boot/loader/archive/Archive$EntryFilter;Lorg/springframework/boot/loader/archive/Archive$Entry;)Z" new="OOOooo" s="67" e="68"/>
+   <method old="spliterator()Ljava/util/Spliterator;" new="spliterator" s="124" e="124"/>
+  </class>
+  <class old="com.ruoyi.web.controller.monitor.SysOperlogController" new="com.ruoyi.web.controller.monitor.SysOperlogController">
+   <method old="clean()Lcom/ruoyi/common/core/domain/R;" new="clean" s="65" e="66"/>
+   <method old="export(Lcom/ruoyi/system/domain/SysOperLog;Ljavax/servlet/http/HttpServletResponse;)V" new="export" s="48" e="50"/>
+   <method old="list(Lcom/ruoyi/system/domain/SysOperLog;Lcom/ruoyi/common/core/domain/PageQuery;)Lcom/ruoyi/common/core/page/TableDataInfo;" new="list" s="40" e="40"/>
+   <method old="remove([Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="remove" s="57" e="57"/>
+   <field old="operLogService Lcom/ruoyi/system/service/ISysOperLogService;" new="OOOooO"/>
+  </class>
+  <class old="org.springframework.boot.loader.Launcher" new="org.springframework.boot.loader.Launcher">
+   <method old="AllatoriDecryptString(Ljava/lang/String;)Ljava/lang/String;" new="xxxXXX"/>
+   <method old="createArchive()Lorg/springframework/boot/loader/archive/Archive;" new="createArchive" s="152" e="163"/>
+   <method old="createClassLoader(Ljava/util/Iterator;)Ljava/lang/ClassLoader;" new="createClassLoader" s="82" e="86"/>
+   <method old="createClassLoader(Ljava/util/List;)Ljava/lang/ClassLoader;" new="createClassLoader" s="71" e="71"/>
+   <method old="createClassLoader([Ljava/net/URL;)Ljava/lang/ClassLoader;" new="createClassLoader" s="96" e="96"/>
+   <method old="createMainMethodRunner(Ljava/lang/String;[Ljava/lang/String;Ljava/lang/ClassLoader;)Lorg/springframework/boot/loader/MainMethodRunner;" new="createMainMethodRunner" s="119" e="119"/>
+   <method old="getArchive()Lorg/springframework/boot/loader/archive/Archive;" new="getArchive" s="183" e="183"/>
+   <method old="getClassPathArchives()Ljava/util/List;" new="getClassPathArchives" s="148" e="148"/>
+   <method old="getClassPathArchivesIterator()Ljava/util/Iterator;" new="getClassPathArchivesIterator" s="136" e="136"/>
+   <method old="getMainClass()Ljava/lang/String;" new="getMainClass"/>
+   <method old="isExploded()Z" new="isExploded" s="174" e="174"/>
+   <method old="launch([Ljava/lang/String;)V" new="launch" s="52" e="59"/>
+   <method old="launch([Ljava/lang/String;Ljava/lang/String;Ljava/lang/ClassLoader;)V" new="launch" s="107" e="109"/>
+   <field old="JAR_MODE_LAUNCHER Ljava/lang/String;" new="PpPPPP"/>
+  </class>
+  <class old="com.ruoyi.web.controller.system.SysLoginController" new="com.ruoyi.web.controller.system.SysLoginController">
+   <method old="AllatoriDecryptString(Ljava/lang/String;)Ljava/lang/String;" new="xxxXXX"/>
+   <method old="getInfo()Lcom/ruoyi/common/core/domain/R;" new="getInfo" s="84" e="93"/>
+   <method old="getRouters()Lcom/ruoyi/common/core/domain/R;" new="getRouters" s="104" e="106"/>
+   <method old="getTenants(Ljava/lang/String;)Lcom/ruoyi/common/core/domain/R;" new="getTenants" s="117" e="117"/>
+   <method old="login(Lcom/ruoyi/common/core/domain/model/LoginBody;)Lcom/ruoyi/common/core/domain/R;" new="login" s="57" e="62"/>
+   <method old="logout()Lcom/ruoyi/common/core/domain/R;" new="logout" s="69" e="73"/>
+   <field old="loginService Lcom/ruoyi/system/service/SysLoginService;" new="D"/>
+   <field old="menuService Lcom/ruoyi/system/service/ISysMenuService;" new="YkwgwS"/>
+   <field old="permissionService Lcom/ruoyi/system/service/SysPermissionService;" new="E"/>
+   <field old="userService Lcom/ruoyi/system/service/ISysUserService;" new="l"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.CentralDirectoryEndRecord$1" new="org.springframework.boot.loader.jar.h">
+  </class>
+  <class old="org.springframework.boot.loader.jarmode.JarModeLauncher" new="org.springframework.boot.loader.jarmode.JarModeLauncher">
+   <method old="main([Ljava/lang/String;)V" new="main" s="38" e="51"/>
+   <field old="DISABLE_SYSTEM_EXIT Ljava/lang/String;" new="xXxXXX"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.JarFile$JarEntryEnumeration" new="org.springframework.boot.loader.jar.c">
+   <method old="hasMoreElements()Z" new="hasMoreElements" s="467" e="467"/>
+   <method old="nextElement()Ljava/lang/Object;" new="nextElement" s="457" e="457"/>
+   <method old="nextElement()Ljava/util/jar/JarEntry;" new="PuCkgM" s="472" e="472"/>
+   <field old="iterator Ljava/util/Iterator;" new="IiiIiI"/>
+  </class>
+  <class old="com.ruoyi.web.controller.system.SysProfileController" new="com.ruoyi.web.controller.system.SysProfileController">
+   <method old="avatar(Lorg/springframework/web/multipart/MultipartFile;)Lcom/ruoyi/common/core/domain/R;" new="avatar" s="115" e="124"/>
+   <method old="profile()Lcom/ruoyi/common/core/domain/R;" new="profile" s="46" e="51"/>
+   <method old="updateProfile(Lcom/ruoyi/common/core/domain/entity/SysUser;)Lcom/ruoyi/common/core/domain/R;" new="updateProfile" s="61" e="75"/>
+   <method old="updatePwd(Ljava/lang/String;Ljava/lang/String;)Lcom/ruoyi/common/core/domain/R;" new="updatePwd" s="89" e="102"/>
+   <field old="userService Lcom/ruoyi/system/service/ISysUserService;" new="ZjfPaB"/>
+  </class>
+  <class old="com.ruoyi.RuoYiApplication" new="com.ruoyi.RuoYiApplication">
+   <method old="AllatoriDecryptString(Ljava/lang/String;)Ljava/lang/String;" new="xxxXXX"/>
+   <method old="main([Ljava/lang/String;)V" new="main" s="28" e="33"/>
+  </class>
+  <class old="com.ruoyi.web.controller.system.SysRegisterController" new="com.ruoyi.web.controller.system.SysRegisterController">
+   <method old="register(Lcom/ruoyi/common/core/domain/model/RegisterBody;)Lcom/ruoyi/common/core/domain/R;" new="register" s="37" e="37"/>
+   <field old="configService Lcom/ruoyi/system/service/ISysConfigService;" new="OOOooO"/>
+   <field old="registerService Lcom/ruoyi/system/service/SysRegisterService;" new="E"/>
+  </class>
+  <class old="org.springframework.boot.loader.archive.ExplodedArchive" new="org.springframework.boot.loader.archive.ExplodedArchive">
+   <method old="access$000()Ljava/util/Set;" new="XXXXxx" s="44" e="44"/>
+   <method old="close()V" new="close"/>
+   <method old="forEach(Ljava/util/function/Consumer;)V" new="forEach"/>
+   <method old="getManifest()Ljava/util/jar/Manifest;" new="getManifest" s="92" e="97"/>
+   <method old="getManifestFile(Ljava/io/File;)Ljava/io/File;" new="OoOOoo" s="81" e="82"/>
+   <method old="getNestedArchive(Lorg/springframework/boot/loader/archive/Archive$Entry;)Lorg/springframework/boot/loader/archive/Archive;" new="getNestedArchive" s="112" e="113"/>
+   <method old="getNestedArchives(Lorg/springframework/boot/loader/archive/Archive$EntryFilter;)Ljava/util/List;" new="getNestedArchives"/>
+   <method old="getNestedArchives(Lorg/springframework/boot/loader/archive/Archive$EntryFilter;Lorg/springframework/boot/loader/archive/Archive$EntryFilter;)Ljava/util/Iterator;" new="getNestedArchives" s="102" e="102"/>
+   <method old="getUrl()Ljava/net/URL;" new="getUrl" s="87" e="87"/>
+   <method old="isExploded()Z" new="isExploded" s="118" e="118"/>
+   <method old="iterator()Ljava/util/Iterator;" new="iterator" s="108" e="108"/>
+   <method old="spliterator()Ljava/util/Spliterator;" new="spliterator"/>
+   <method old="toString()Ljava/lang/String;" new="toString" s="124" e="127"/>
+   <field old="SKIPPED_NAMES Ljava/util/Set;" new="oOOoOo"/>
+   <field old="manifest Ljava/util/jar/Manifest;" new="D"/>
+   <field old="manifestFile Ljava/io/File;" new="E"/>
+   <field old="recursive Z" new="h"/>
+   <field old="root Ljava/io/File;" new="l"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.AbstractJarFile" new="org.springframework.boot.loader.jar.OoOOOO">
+   <method old="getInputStream()Ljava/io/InputStream;" new="OoOoOo"/>
+   <method old="getPermission()Ljava/security/Permission;" new="PPPPPp"/>
+   <method old="getType()Lorg/springframework/boot/loader/jar/AbstractJarFile$JarFileType;" new="IIiIii"/>
+   <method old="getUrl()Ljava/net/URL;" new="getUrl"/>
+  </class>
+  <class old="com.ruoyi.web.controller.common.CommonController" new="com.ruoyi.web.controller.common.CommonController">
+   <method old="extractPathFromPattern(Ljavax/servlet/http/HttpServletRequest;)Ljava/lang/String;" new="xXxXXx" s="180" e="182"/>
+   <method old="getConfig()Lcom/ruoyi/common/core/domain/R;" new="getConfig" s="58" e="66"/>
+   <method old="resourceDownload(Ljava/lang/String;Ljavax/servlet/http/HttpServletRequest;Ljavax/servlet/http/HttpServletResponse;)V" new="resourceDownload" s="194" e="212"/>
+   <method old="tempShow(Ljava/lang/String;Ljavax/servlet/http/HttpServletRequest;Ljavax/servlet/http/HttpServletResponse;)V" new="tempShow" s="218" e="242"/>
+   <method old="uploadCompareFile(Lorg/springframework/web/multipart/MultipartFile;)Lcom/ruoyi/common/core/domain/R;" new="uploadCompareFile" s="104" e="117"/>
+   <method old="uploadFile(Lorg/springframework/web/multipart/MultipartFile;)Lcom/ruoyi/common/core/domain/R;" new="uploadFile" s="78" e="91"/>
+   <method old="view(Ljavax/servlet/http/HttpServletRequest;Ljavax/servlet/http/HttpServletResponse;)V" new="view" s="127" e="171"/>
+   <field old="log Lorg/slf4j/Logger;" new="pppppp"/>
+   <field old="serverConfig Lcom/ruoyi/framework/config/ServerConfig;" new="E"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.CentralDirectoryEndRecord$Zip64Locator" new="org.springframework.boot.loader.jar.F">
+   <method old="access$000(Lorg/springframework/boot/loader/data/RandomAccessData;J)Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord$Zip64Locator;" new="i" s="212" e="212"/>
+   <method old="access$600(Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord$Zip64Locator;)J" new="i" s="212" e="212"/>
+   <method old="access$700(Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord$Zip64Locator;)J" new="PpppPp" s="212" e="212"/>
+   <method old="find(Lorg/springframework/boot/loader/data/RandomAccessData;J)Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord$Zip64Locator;" new="ppPPpp" s="246" e="253"/>
+   <method old="getZip64EndOffset()J" new="i" s="242" e="242"/>
+   <method old="getZip64EndSize()J" new="xIBhbt" s="234" e="234"/>
+   <field old="SIGNATURE I" new="pPpPPp"/>
+   <field old="ZIP64_LOCOFF I" new="h"/>
+   <field old="ZIP64_LOCSIZE I" new="D"/>
+   <field old="offset J" new="E"/>
+   <field old="zip64EndOffset J" new="l"/>
+  </class>
+  <class old="org.springframework.boot.loader.WarLauncher" new="org.springframework.boot.loader.WarLauncher">
+   <method old="AllatoriDecryptString(Ljava/lang/String;)Ljava/lang/String;" new="xxxXXX"/>
+   <method old="createArchive()Lorg/springframework/boot/loader/archive/Archive;" new="createArchive"/>
+   <method old="createClassLoader(Ljava/util/Iterator;)Ljava/lang/ClassLoader;" new="createClassLoader"/>
+   <method old="createClassLoader(Ljava/util/List;)Ljava/lang/ClassLoader;" new="createClassLoader"/>
+   <method old="createClassLoader([Ljava/net/URL;)Ljava/lang/ClassLoader;" new="createClassLoader"/>
+   <method old="createMainMethodRunner(Ljava/lang/String;[Ljava/lang/String;Ljava/lang/ClassLoader;)Lorg/springframework/boot/loader/MainMethodRunner;" new="createMainMethodRunner"/>
+   <method old="getArchive()Lorg/springframework/boot/loader/archive/Archive;" new="getArchive"/>
+   <method old="getClassPathArchives()Ljava/util/List;" new="getClassPathArchives"/>
+   <method old="getClassPathArchivesIterator()Ljava/util/Iterator;" new="getClassPathArchivesIterator"/>
+   <method old="getClassPathIndex(Lorg/springframework/boot/loader/archive/Archive;)Lorg/springframework/boot/loader/ClassPathIndexFile;" new="getClassPathIndex"/>
+   <method old="getMainClass()Ljava/lang/String;" new="getMainClass"/>
+   <method old="isExploded()Z" new="isExploded"/>
+   <method old="isNestedArchive(Lorg/springframework/boot/loader/archive/Archive$Entry;)Z" new="isNestedArchive" s="52" e="55"/>
+   <method old="isPostProcessingClassPathArchives()Z" new="isPostProcessingClassPathArchives" s="42" e="42"/>
+   <method old="isSearchCandidate(Lorg/springframework/boot/loader/archive/Archive$Entry;)Z" new="isSearchCandidate" s="47" e="47"/>
+   <method old="launch([Ljava/lang/String;)V" new="launch"/>
+   <method old="launch([Ljava/lang/String;Ljava/lang/String;Ljava/lang/ClassLoader;)V" new="launch"/>
+   <method old="main([Ljava/lang/String;)V" new="main" s="59" e="60"/>
+   <method old="postProcessClassPathArchives(Ljava/util/List;)V" new="postProcessClassPathArchives"/>
+   <field old="BOOT_CLASSPATH_INDEX_ATTRIBUTE Ljava/lang/String;" new="BOOT_CLASSPATH_INDEX_ATTRIBUTE"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.CentralDirectoryParser" new="org.springframework.boot.loader.jar.iiIIiI">
+   <method old="addVisitor(Lorg/springframework/boot/loader/jar/CentralDirectoryVisitor;)Lorg/springframework/boot/loader/jar/CentralDirectoryVisitor;" new="XXxxXX" s="39" e="40"/>
+   <method old="getArchiveData(Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord;Lorg/springframework/boot/loader/data/RandomAccessData;)Lorg/springframework/boot/loader/data/RandomAccessData;" new="oooOoO" s="76" e="80"/>
+   <method old="parse(Lorg/springframework/boot/loader/data/RandomAccessData;Z)Lorg/springframework/boot/loader/data/RandomAccessData;" new="OOOooo" s="51" e="59"/>
+   <method old="parseEntries(Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord;Lorg/springframework/boot/loader/data/RandomAccessData;)V" new="pPPpPP" s="64" e="73"/>
+   <method old="visitEnd()V" new="PpPPpP" s="96" e="99"/>
+   <method old="visitFileHeader(JLorg/springframework/boot/loader/jar/CentralDirectoryFileHeader;)V" new="PPPPPp" s="90" e="93"/>
+   <method old="visitStart(Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord;Lorg/springframework/boot/loader/data/RandomAccessData;)V" new="i" s="84" e="87"/>
+   <field old="CENTRAL_DIRECTORY_HEADER_BASE_SIZE I" new="iiIiIi"/>
+   <field old="visitors Ljava/util/List;" new="E"/>
+  </class>
+  <class old="com.ruoyi.web.controller.system.SysDeptController" new="com.ruoyi.web.controller.system.SysDeptController">
+   <method old="add(Lcom/ruoyi/common/core/domain/entity/SysDept;)Lcom/ruoyi/common/core/domain/R;" new="add" s="105" e="111"/>
+   <method old="edit(Lcom/ruoyi/common/core/domain/entity/SysDept;)Lcom/ruoyi/common/core/domain/R;" new="edit" s="122" e="134"/>
+   <method old="excludeChild(Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="excludeChild" s="57" e="60"/>
+   <method old="getInfo(Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="getInfo" s="70" e="71"/>
+   <method old="lambda$excludeChild$0(Ljava/lang/Long;Lcom/ruoyi/common/core/domain/entity/SysDept;)Z" new="OooOOO" s="58" e="59"/>
+   <method old="list(Lcom/ruoyi/common/core/domain/entity/SysDept;)Lcom/ruoyi/common/core/domain/R;" new="list" s="46" e="47"/>
+   <method old="remove(Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="remove" s="145" e="152"/>
+   <method old="roleDeptTreeselect(Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="roleDeptTreeselect" s="90" e="94"/>
+   <method old="treeselect(Lcom/ruoyi/common/core/domain/entity/SysDept;)Lcom/ruoyi/common/core/domain/R;" new="treeselect" s="80" e="81"/>
+   <field old="deptService Lcom/ruoyi/system/service/ISysDeptService;" new="iiiiiI"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.JarEntryFilter" new="org.springframework.boot.loader.jar.EGDrJO">
+   <method old="apply(Lorg/springframework/boot/loader/jar/AsciiBytes;)Lorg/springframework/boot/loader/jar/AsciiBytes;" new="IiiIiI"/>
+  </class>
+  <class old="com.ruoyi.web.controller.monitor.SysUserOnlineController" new="com.ruoyi.web.controller.monitor.SysUserOnlineController">
+   <method old="forceLogout(Ljava/lang/String;)Lcom/ruoyi/common/core/domain/R;" new="forceLogout" s="87" e="90"/>
+   <method old="lambda$list$0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/ruoyi/common/core/domain/dto/UserOnlineDTO;)Z" new="PPPPPP" s="56" e="57"/>
+   <method old="lambda$list$1(Ljava/lang/String;Ljava/lang/String;Lcom/ruoyi/common/core/domain/dto/UserOnlineDTO;)Z" new="pPPPpP" s="61" e="61"/>
+   <method old="lambda$list$2(Ljava/lang/String;Ljava/lang/String;Lcom/ruoyi/common/core/domain/dto/UserOnlineDTO;)Z" new="i" s="65" e="65"/>
+   <method old="lambda$list$3(Ljava/lang/String;Lcom/ruoyi/common/core/domain/dto/UserOnlineDTO;)Z" new="IiIIiI" s="69" e="69"/>
+   <method old="list(Ljava/lang/String;Ljava/lang/String;)Lcom/ruoyi/common/core/page/TableDataInfo;" new="list" s="42" e="75"/>
+  </class>
+  <class old="org.springframework.boot.loader.LaunchedURLClassLoader" new="org.springframework.boot.loader.LaunchedURLClassLoader">
+   <method old="clearCache()V" new="clearCache" s="300" e="315"/>
+   <method old="clearCache(Ljava/net/URLConnection;)V" new="XxxxXX" s="318" e="322"/>
+   <method old="definePackage(Ljava/lang/String;Ljava/lang/String;)V" new="PPPppp" s="217" e="242"/>
+   <method old="definePackage(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/net/URL;)Ljava/lang/Package;" new="definePackage" s="257" e="273"/>
+   <method old="definePackage(Ljava/lang/String;Ljava/util/jar/Manifest;Ljava/net/URL;)Ljava/lang/Package;" new="definePackage" s="246" e="251"/>
+   <method old="definePackageIfNecessary(Ljava/lang/String;)V" new="zHLxIg" s="194" e="213"/>
+   <method old="doDefinePackage(Lorg/springframework/boot/loader/LaunchedURLClassLoader$DefinePackageCallType;Ljava/util/function/Supplier;)Ljava/lang/Object;" new="OOoooO" s="286" e="293"/>
+   <method old="findResource(Ljava/lang/String;)Ljava/net/URL;" new="findResource" s="95" e="104"/>
+   <method old="findResources(Ljava/lang/String;)Ljava/util/Enumeration;" new="findResources" s="109" e="118"/>
+   <method old="getManifest(Lorg/springframework/boot/loader/archive/Archive;)Ljava/util/jar/Manifest;" new="iIiIiI" s="278" e="281"/>
+   <method old="lambda$definePackage$0(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;" new="oooOOO" s="218" e="236"/>
+   <method old="lambda$definePackage$1(Ljava/lang/String;Ljava/util/jar/Manifest;Ljava/net/URL;)Ljava/lang/Package;" new="XXxXXx" s="250" e="250"/>
+   <method old="lambda$definePackage$2(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/net/URL;)Ljava/lang/Package;" new="OoOooo" s="271" e="271"/>
+   <method old="loadClass(Ljava/lang/String;Z)Ljava/lang/Class;" new="loadClass" s="123" e="155"/>
+   <method old="loadClassInLaunchedClassLoader(Ljava/lang/String;)Ljava/lang/Class;" new="pPPppP" s="159" e="183"/>
+   <field old="BUFFER_SIZE I" new="PPppPP"/>
+   <field old="definePackageCallType Lorg/springframework/boot/loader/LaunchedURLClassLoader$DefinePackageCallType;" new="l"/>
+   <field old="exploded Z" new="h"/>
+   <field old="packageLock Ljava/lang/Object;" new="D"/>
+   <field old="rootArchive Lorg/springframework/boot/loader/archive/Archive;" new="E"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.CentralDirectoryEndRecord" new="org.springframework.boot.loader.jar.pPpPpp">
+   <method old="createBlockFromEndOfData(Lorg/springframework/boot/loader/data/RandomAccessData;I)[B" new="XxXxxx" s="81" e="82"/>
+   <method old="getCentralDirectory(Lorg/springframework/boot/loader/data/RandomAccessData;)Lorg/springframework/boot/loader/data/RandomAccessData;" new="ppPppp" s="118" e="123"/>
+   <method old="getComment()Ljava/lang/String;" new="OOOOoO" s="139" e="141"/>
+   <method old="getNumberOfRecords()I" new="ccHYcZ" s="131" e="135"/>
+   <method old="getStartOfArchive(Lorg/springframework/boot/loader/data/RandomAccessData;)J" new="AriJhI" s="102" e="108"/>
+   <method old="isValid()Z" new="i" s="86" e="91"/>
+   <method old="isZip64()Z" new="OooOOo" s="145" e="145"/>
+   <field old="COMMENT_LENGTH_OFFSET I" new="J"/>
+   <field old="MAXIMUM_COMMENT_LENGTH I" new="h"/>
+   <field old="MAXIMUM_SIZE I" new="H"/>
+   <field old="MINIMUM_SIZE I" new="C"/>
+   <field old="READ_BLOCK_SIZE I" new="E"/>
+   <field old="SIGNATURE I" new="pPpPPp"/>
+   <field old="block [B" new="e"/>
+   <field old="offset I" new="f"/>
+   <field old="size I" new="l"/>
+   <field old="zip64End Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord$Zip64End;" new="D"/>
+  </class>
+  <class old="org.springframework.boot.loader.ExecutableArchiveLauncher" new="org.springframework.boot.loader.ExecutableArchiveLauncher">
+   <method old="AllatoriDecryptString(Ljava/lang/String;)Ljava/lang/String;" new="xxxXXX"/>
+   <method old="applyClassPathArchivePostProcessing(Ljava/util/Iterator;)Ljava/util/Iterator;" new="iIiiiI" s="121" e="126"/>
+   <method old="createArchive()Lorg/springframework/boot/loader/archive/Archive;" new="createArchive"/>
+   <method old="createClassLoader(Ljava/util/Iterator;)Ljava/lang/ClassLoader;" new="createClassLoader" s="85" e="92"/>
+   <method old="createClassLoader(Ljava/util/List;)Ljava/lang/ClassLoader;" new="createClassLoader"/>
+   <method old="createClassLoader([Ljava/net/URL;)Ljava/lang/ClassLoader;" new="createClassLoader"/>
+   <method old="createMainMethodRunner(Ljava/lang/String;[Ljava/lang/String;Ljava/lang/ClassLoader;)Lorg/springframework/boot/loader/MainMethodRunner;" new="createMainMethodRunner"/>
+   <method old="getArchive()Lorg/springframework/boot/loader/archive/Archive;" new="getArchive" s="176" e="176"/>
+   <method old="getClassPathArchives()Ljava/util/List;" new="getClassPathArchives"/>
+   <method old="getClassPathArchivesIterator()Ljava/util/Iterator;" new="getClassPathArchivesIterator" s="104" e="110"/>
+   <method old="getClassPathIndex(Lorg/springframework/boot/loader/archive/Archive;)Lorg/springframework/boot/loader/ClassPathIndexFile;" new="getClassPathIndex" s="67" e="67"/>
+   <method old="getMainClass()Ljava/lang/String;" new="getMainClass" s="72" e="80"/>
+   <method old="guessClassPathSize()I" new="IiIIiI" s="96" e="99"/>
+   <method old="isEntryIndexed(Lorg/springframework/boot/loader/archive/Archive$Entry;)Z" new="i" s="114" e="117"/>
+   <method old="isExploded()Z" new="isExploded" s="171" e="171"/>
+   <method old="isNestedArchive(Lorg/springframework/boot/loader/archive/Archive$Entry;)Z" new="isNestedArchive"/>
+   <method old="isPostProcessingClassPathArchives()Z" new="isPostProcessingClassPathArchives" s="156" e="156"/>
+   <method old="isSearchCandidate(Lorg/springframework/boot/loader/archive/Archive$Entry;)Z" new="isSearchCandidate" s="136" e="136"/>
+   <method old="lambda$getClassPathArchivesIterator$0(Lorg/springframework/boot/loader/archive/Archive$Entry;)Z" new="PpPPpp" s="106" e="106"/>
+   <method old="launch([Ljava/lang/String;)V" new="launch"/>
+   <method old="launch([Ljava/lang/String;Ljava/lang/String;Ljava/lang/ClassLoader;)V" new="launch"/>
+   <method old="postProcessClassPathArchives(Ljava/util/List;)V" new="postProcessClassPathArchives" s="167" e="167"/>
+   <field old="BOOT_CLASSPATH_INDEX_ATTRIBUTE Ljava/lang/String;" new="BOOT_CLASSPATH_INDEX_ATTRIBUTE"/>
+   <field old="START_CLASS_ATTRIBUTE Ljava/lang/String;" new="xXXxXX"/>
+   <field old="archive Lorg/springframework/boot/loader/archive/Archive;" new="E"/>
+   <field old="classPathIndex Lorg/springframework/boot/loader/ClassPathIndexFile;" new="l"/>
+  </class>
+  <class old="org.springframework.boot.loader.jarmode.JarMode" new="org.springframework.boot.loader.jarmode.JarMode">
+   <method old="accepts(Ljava/lang/String;)Z" new="accepts"/>
+   <method old="run(Ljava/lang/String;[Ljava/lang/String;)V" new="run"/>
+  </class>
+  <class old="org.springframework.boot.loader.LaunchedURLClassLoader$DefinePackageCallType" new="org.springframework.boot.loader.C">
+   <method old="valueOf(Ljava/lang/String;)Lorg/springframework/boot/loader/LaunchedURLClassLoader$DefinePackageCallType;" new="valueOf" s="361" e="361"/>
+   <method old="values()[Lorg/springframework/boot/loader/LaunchedURLClassLoader$DefinePackageCallType;" new="values" s="361" e="361"/>
+   <field old="$VALUES [Lorg/springframework/boot/loader/LaunchedURLClassLoader$DefinePackageCallType;" new="l"/>
+   <field old="ATTRIBUTES Lorg/springframework/boot/loader/LaunchedURLClassLoader$DefinePackageCallType;" new="ooOooO"/>
+   <field old="MANIFEST Lorg/springframework/boot/loader/LaunchedURLClassLoader$DefinePackageCallType;" new="E"/>
+  </class>
+  <class old="org.springframework.boot.loader.PropertiesLauncher$1" new="org.springframework.boot.loader.i">
+  </class>
+  <class old="org.springframework.boot.loader.jar.JarFile" new="org.springframework.boot.loader.jar.JarFile">
+   <method old="access$002(Lorg/springframework/boot/loader/jar/JarFile;Ljava/lang/String;)Ljava/lang/String;" new="XxxXxx" s="56" e="56"/>
+   <method old="access$100()Lorg/springframework/boot/loader/jar/AsciiBytes;" new="pPpPpp" s="56" e="56"/>
+   <method old="access$200()Lorg/springframework/boot/loader/jar/AsciiBytes;" new="i" s="56" e="56"/>
+   <method old="access$302(Lorg/springframework/boot/loader/jar/JarFile;Z)Z" new="IIiiII" s="56" e="56"/>
+   <method old="centralDirectoryVisitor()Lorg/springframework/boot/loader/jar/CentralDirectoryVisitor;" new="XxxxxX" s="166" e="166"/>
+   <method old="clearCache()V" new="clearCache" s="416" e="417"/>
+   <method old="close()V" new="close" s="355" e="363"/>
+   <method old="containsEntry(Ljava/lang/String;)Z" new="containsEntry" s="258" e="258"/>
+   <method old="createJarFileFromDirectoryEntry(Lorg/springframework/boot/loader/jar/JarEntry;)Lorg/springframework/boot/loader/jar/JarFile;" new="XxXxXX" s="318" e="325"/>
+   <method old="createJarFileFromEntry(Lorg/springframework/boot/loader/jar/JarEntry;)Lorg/springframework/boot/loader/jar/JarFile;" new="i" s="311" e="314"/>
+   <method old="createJarFileFromFileEntry(Lorg/springframework/boot/loader/jar/JarEntry;)Lorg/springframework/boot/loader/jar/JarFile;" new="m" s="330" e="337"/>
+   <method old="ensureOpen()V" new="FwMWlb" s="366" e="369"/>
+   <method old="entries()Ljava/util/Enumeration;" new="entries" s="227" e="227"/>
+   <method old="getCertification(Lorg/springframework/boot/loader/jar/JarEntry;)Lorg/springframework/boot/loader/jar/JarEntryCertification;" new="XxXXxx" s="408" e="411"/>
+   <method old="getComment()Ljava/lang/String;" new="getComment" s="343" e="344"/>
+   <method old="getData()Lorg/springframework/boot/loader/data/RandomAccessData;" new="Iiiiii" s="207" e="207"/>
+   <method old="getEntry(Ljava/lang/String;)Ljava/util/zip/ZipEntry;" new="getEntry" s="263" e="264"/>
+   <method old="getInputStream()Ljava/io/InputStream;" new="OoOoOo" s="269" e="269"/>
+   <method old="getInputStream(Ljava/lang/String;)Ljava/io/InputStream;" new="UilvcR" s="282" e="282"/>
+   <method old="getInputStream(Ljava/util/zip/ZipEntry;)Ljava/io/InputStream;" new="getInputStream" s="274" e="278"/>
+   <method old="getJarEntry(Ljava/lang/CharSequence;)Lorg/springframework/boot/loader/jar/JarEntry;" new="getJarEntry" s="249" e="249"/>
+   <method old="getJarEntry(Ljava/lang/String;)Ljava/util/jar/JarEntry;" new="getJarEntry" s="56" e="56"/>
+   <method old="getJarEntry(Ljava/lang/String;)Lorg/springframework/boot/loader/jar/JarEntry;" new="getJarEntry" s="254" e="254"/>
+   <method old="getManifest()Ljava/util/jar/Manifest;" new="getManifest" s="212" e="222"/>
+   <method old="getName()Ljava/lang/String;" new="getName" s="399" e="399"/>
+   <method old="getNestedJarFile(Ljava/util/zip/ZipEntry;)Lorg/springframework/boot/loader/jar/JarFile;" new="getNestedJarFile" s="292" e="292"/>
+   <method old="getNestedJarFile(Lorg/springframework/boot/loader/jar/JarEntry;)Lorg/springframework/boot/loader/jar/JarFile;" new="getNestedJarFile" s="303" e="306"/>
+   <method old="getPathFromRoot()Ljava/lang/String;" new="getPathFromRoot" s="420" e="420"/>
+   <method old="getPermission()Ljava/security/Permission;" new="PPPPPp" s="199" e="199"/>
+   <method old="getRootJarFile()Lorg/springframework/boot/loader/data/RandomAccessDataFile;" new="getRootJarFile" s="203" e="203"/>
+   <method old="getType()Lorg/springframework/boot/loader/jar/AbstractJarFile$JarFileType;" new="IIiIii" s="425" e="425"/>
+   <method old="getUrl()Ljava/net/URL;" new="getUrl" s="384" e="389"/>
+   <method old="getUrlString()Ljava/lang/String;" new="pppPpp" s="376" e="379"/>
+   <method old="getWrapper()Lorg/springframework/boot/loader/jar/JarFileWrapper;" new="OooOOo" s="189" e="194"/>
+   <method old="isClosed()Z" new="i" s="372" e="372"/>
+   <method old="isSigned()Z" new="AABYYW" s="403" e="403"/>
+   <method old="iterator()Ljava/util/Iterator;" new="iterator" s="245" e="245"/>
+   <method old="lambda$createJarFileFromDirectoryEntry$1(Lorg/springframework/boot/loader/jar/AsciiBytes;Lorg/springframework/boot/loader/jar/AsciiBytes;)Lorg/springframework/boot/loader/jar/AsciiBytes;" new="ttDJLP" s="320" e="323"/>
+   <method old="lambda$new$0()Ljava/util/jar/Manifest;" new="oOooOO" s="153" e="160"/>
+   <method old="registerUrlProtocolHandler()V" new="registerUrlProtocolHandler" s="433" e="438"/>
+   <method old="resetCachedUrlHandlers()V" new="i" s="447" e="452"/>
+   <method old="size()I" new="size" s="349" e="350"/>
+   <method old="stream()Ljava/util/stream/Stream;" new="stream" s="232" e="234"/>
+   <method old="toString()Ljava/lang/String;" new="toString" s="394" e="394"/>
+   <field old="HANDLERS_PACKAGE Ljava/lang/String;" new="f"/>
+   <field old="MANIFEST_NAME Ljava/lang/String;" new="XxXxxX"/>
+   <field old="META_INF Lorg/springframework/boot/loader/jar/AsciiBytes;" new="G"/>
+   <field old="PROTOCOL_HANDLER Ljava/lang/String;" new="H"/>
+   <field old="READ_ACTION Ljava/lang/String;" new="e"/>
+   <field old="SIGNATURE_FILE_EXTENSION Lorg/springframework/boot/loader/jar/AsciiBytes;" new="h"/>
+   <field old="closed Z" new="g"/>
+   <field old="comment Ljava/lang/String;" new="B"/>
+   <field old="data Lorg/springframework/boot/loader/data/RandomAccessData;" new="l"/>
+   <field old="entries Lorg/springframework/boot/loader/jar/JarFileEntries;" new="D"/>
+   <field old="manifest Ljava/lang/ref/SoftReference;" new="d"/>
+   <field old="manifestSupplier Ljava/util/function/Supplier;" new="j"/>
+   <field old="pathFromRoot Ljava/lang/String;" new="E"/>
+   <field old="rootFile Lorg/springframework/boot/loader/data/RandomAccessDataFile;" new="J"/>
+   <field old="signed Z" new="k"/>
+   <field old="type Lorg/springframework/boot/loader/jar/AbstractJarFile$JarFileType;" new="L"/>
+   <field old="url Ljava/net/URL;" new="A"/>
+   <field old="urlString Ljava/lang/String;" new="C"/>
+   <field old="wrapper Lorg/springframework/boot/loader/jar/JarFileWrapper;" new="K"/>
+  </class>
+  <class old="com.ruoyi.web.controller.monitor.SysLogininforController" new="com.ruoyi.web.controller.monitor.SysLogininforController">
+   <method old="clean()Lcom/ruoyi/common/core/domain/R;" new="clean" s="65" e="66"/>
+   <method old="export(Lcom/ruoyi/system/domain/SysLogininfor;Ljavax/servlet/http/HttpServletResponse;)V" new="export" s="48" e="50"/>
+   <method old="list(Lcom/ruoyi/system/domain/SysLogininfor;Lcom/ruoyi/common/core/domain/PageQuery;)Lcom/ruoyi/common/core/page/TableDataInfo;" new="list" s="40" e="40"/>
+   <method old="remove([Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="remove" s="57" e="57"/>
+   <field old="logininforService Lcom/ruoyi/system/service/ISysLogininforService;" new="IIIiIi"/>
+  </class>
+  <class old="org.springframework.boot.loader.JarLauncher" new="org.springframework.boot.loader.JarLauncher">
+   <method old="AllatoriDecryptString(Ljava/lang/String;)Ljava/lang/String;" new="xxxXXX"/>
+   <method old="createArchive()Lorg/springframework/boot/loader/archive/Archive;" new="createArchive"/>
+   <method old="createClassLoader(Ljava/util/Iterator;)Ljava/lang/ClassLoader;" new="createClassLoader"/>
+   <method old="createClassLoader(Ljava/util/List;)Ljava/lang/ClassLoader;" new="createClassLoader"/>
+   <method old="createClassLoader([Ljava/net/URL;)Ljava/lang/ClassLoader;" new="createClassLoader"/>
+   <method old="createMainMethodRunner(Ljava/lang/String;[Ljava/lang/String;Ljava/lang/ClassLoader;)Lorg/springframework/boot/loader/MainMethodRunner;" new="createMainMethodRunner"/>
+   <method old="getArchive()Lorg/springframework/boot/loader/archive/Archive;" new="getArchive"/>
+   <method old="getClassPathArchives()Ljava/util/List;" new="getClassPathArchives"/>
+   <method old="getClassPathArchivesIterator()Ljava/util/Iterator;" new="getClassPathArchivesIterator"/>
+   <method old="getClassPathIndex(Lorg/springframework/boot/loader/archive/Archive;)Lorg/springframework/boot/loader/ClassPathIndexFile;" new="getClassPathIndex" s="58" e="62"/>
+   <method old="getClassPathIndexFileLocation(Lorg/springframework/boot/loader/archive/Archive;)Ljava/lang/String;" new="OooOoo" s="66" e="69"/>
+   <method old="getMainClass()Ljava/lang/String;" new="getMainClass"/>
+   <method old="isExploded()Z" new="isExploded"/>
+   <method old="isNestedArchive(Lorg/springframework/boot/loader/archive/Archive$Entry;)Z" new="isNestedArchive" s="84" e="84"/>
+   <method old="isPostProcessingClassPathArchives()Z" new="isPostProcessingClassPathArchives" s="74" e="74"/>
+   <method old="isSearchCandidate(Lorg/springframework/boot/loader/archive/Archive$Entry;)Z" new="isSearchCandidate" s="79" e="79"/>
+   <method old="lambda$static$0(Lorg/springframework/boot/loader/archive/Archive$Entry;)Z" new="XXXxxx" s="42" e="45"/>
+   <method old="launch([Ljava/lang/String;)V" new="launch"/>
+   <method old="launch([Ljava/lang/String;Ljava/lang/String;Ljava/lang/ClassLoader;)V" new="launch"/>
+   <method old="main([Ljava/lang/String;)V" new="main" s="88" e="89"/>
+   <method old="postProcessClassPathArchives(Ljava/util/List;)V" new="postProcessClassPathArchives"/>
+   <field old="BOOT_CLASSPATH_INDEX_ATTRIBUTE Ljava/lang/String;" new="BOOT_CLASSPATH_INDEX_ATTRIBUTE"/>
+   <field old="DEFAULT_CLASSPATH_INDEX_LOCATION Ljava/lang/String;" new="E"/>
+   <field old="NESTED_ARCHIVE_ENTRY_FILTER Lorg/springframework/boot/loader/archive/Archive$EntryFilter;" new="iteCdu"/>
+  </class>
+  <class old="com.ruoyi.web.controller.system.SysDictDataController" new="com.ruoyi.web.controller.system.SysDictDataController">
+   <method old="add(Lcom/ruoyi/common/core/domain/entity/SysDictData;)Lcom/ruoyi/common/core/domain/R;" new="add" s="88" e="88"/>
+   <method old="dictType(Ljava/lang/String;)Lcom/ruoyi/common/core/domain/R;" new="dictType" s="73" e="77"/>
+   <method old="edit(Lcom/ruoyi/common/core/domain/entity/SysDictData;)Lcom/ruoyi/common/core/domain/R;" new="edit" s="99" e="99"/>
+   <method old="export(Lcom/ruoyi/common/core/domain/entity/SysDictData;Ljavax/servlet/http/HttpServletResponse;)V" new="export" s="53" e="55"/>
+   <method old="getInfo(Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="getInfo" s="64" e="64"/>
+   <method old="list(Lcom/ruoyi/common/core/domain/entity/SysDictData;Lcom/ruoyi/common/core/domain/PageQuery;)Lcom/ruoyi/common/core/page/TableDataInfo;" new="list" s="45" e="45"/>
+   <method old="remove([Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="remove" s="110" e="111"/>
+   <field old="dictDataService Lcom/ruoyi/system/service/ISysDictDataService;" new="xxXxxX"/>
+   <field old="dictTypeService Lcom/ruoyi/system/service/ISysDictTypeService;" new="E"/>
+  </class>
+  <class old="com.ruoyi.web.controller.system.SysOssController" new="com.ruoyi.web.controller.system.SysOssController">
+   <method old="download(Ljava/lang/Long;Ljavax/servlet/http/HttpServletResponse;)V" new="download" s="101" e="119"/>
+   <method old="list(Lcom/ruoyi/system/domain/bo/SysOssBo;Lcom/ruoyi/common/core/domain/PageQuery;)Lcom/ruoyi/common/core/page/TableDataInfo;" new="list" s="59" e="59"/>
+   <method old="listByIds([Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="listByIds" s="71" e="72"/>
+   <method old="remove([Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="remove" s="131" e="131"/>
+   <method old="upload(Lorg/springframework/web/multipart/MultipartFile;)Lcom/ruoyi/common/core/domain/R;" new="upload" s="86" e="94"/>
+   <field old="iSysOssService Lcom/ruoyi/system/service/ISysOssService;" new="OoOoOO"/>
+  </class>
+  <class old="org.springframework.boot.loader.archive.JarFileArchive$AbstractIterator" new="org.springframework.boot.loader.archive.A">
+   <method old="adapt(Lorg/springframework/boot/loader/archive/Archive$Entry;)Ljava/lang/Object;" new="OOoOoO"/>
+   <method old="hasNext()Z" new="hasNext" s="221" e="221"/>
+   <method old="next()Ljava/lang/Object;" new="next" s="226" e="228"/>
+   <method old="poll()Lorg/springframework/boot/loader/archive/Archive$Entry;" new="ZiGvYX" s="232" e="239"/>
+   <field old="current Lorg/springframework/boot/loader/archive/Archive$Entry;" new="E"/>
+   <field old="includeFilter Lorg/springframework/boot/loader/archive/Archive$EntryFilter;" new="xxXXXx"/>
+   <field old="iterator Ljava/util/Iterator;" new="D"/>
+   <field old="searchFilter Lorg/springframework/boot/loader/archive/Archive$EntryFilter;" new="l"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.AsciiBytes" new="org.springframework.boot.loader.jar.eLtRHM">
+   <method old="endsWith(Lorg/springframework/boot/loader/jar/AsciiBytes;)Z" new="FIWrQm" s="100" e="112"/>
+   <method old="equals(Ljava/lang/Object;)Z" new="equals" s="181" e="198"/>
+   <method old="getChar(Ljava/lang/CharSequence;CI)C" new="OoOOoO" s="158" e="164"/>
+   <method old="getNumberOfUtfBytes(I)I" new="IiIiIi" s="168" e="176"/>
+   <method old="hashCode()I" new="hashCode" s="203" e="222"/>
+   <method old="hashCode(IC)I" new="PPpppp" s="252" e="252"/>
+   <method old="hashCode(Ljava/lang/CharSequence;)I" new="IIIIiI" s="244" e="248"/>
+   <method old="length()I" new="xXXXXx" s="81" e="81"/>
+   <method old="matches(Ljava/lang/CharSequence;C)Z" new="pPpPpP" s="128" e="154"/>
+   <method old="startsWith(Lorg/springframework/boot/loader/jar/AsciiBytes;)Z" new="i" s="85" e="96"/>
+   <method old="substring(I)Lorg/springframework/boot/loader/jar/AsciiBytes;" new="OOoOoo" s="116" e="116"/>
+   <method old="substring(II)Lorg/springframework/boot/loader/jar/AsciiBytes;" new="xxxXXX" s="120" e="124"/>
+   <method old="toString()Ljava/lang/String;" new="toString" s="227" e="235"/>
+   <method old="toString([B)Ljava/lang/String;" new="oCWmpJ" s="239" e="239"/>
+   <field old="EMPTY_STRING Ljava/lang/String;" new="H"/>
+   <field old="INITIAL_BYTE_BITMASK [I" new="h"/>
+   <field old="SUBSEQUENT_BYTE_BITMASK I" new="PpPPpP"/>
+   <field old="bytes [B" new="l"/>
+   <field old="hash I" new="E"/>
+   <field old="length I" new="e"/>
+   <field old="offset I" new="D"/>
+   <field old="string Ljava/lang/String;" new="f"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.JarFileEntries$Zip64Offsets" new="org.springframework.boot.loader.jar.J">
+   <method old="from(Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord;)Lorg/springframework/boot/loader/jar/JarFileEntries$Offsets;" new="xxxxXX"/>
+   <method old="get(I)J" new="cdGOFT" s="501" e="501"/>
+   <method old="set(IJ)V" new="IIiIii" s="496" e="497"/>
+   <method old="swap(II)V" new="PpPPPP" s="491" e="492"/>
+   <field old="offsets [J" new="iIiIii"/>
+  </class>
+  <class old="org.springframework.boot.loader.LaunchedURLClassLoader$UseFastConnectionExceptionsEnumeration" new="org.springframework.boot.loader.M">
+   <method old="hasMoreElements()Z" new="hasMoreElements" s="334" e="340"/>
+   <method old="nextElement()Ljava/lang/Object;" new="nextElement" s="324" e="324"/>
+   <method old="nextElement()Ljava/net/URL;" new="PpppPp" s="346" e="352"/>
+   <field old="delegate Ljava/util/Enumeration;" new="pPPPpp"/>
+  </class>
+  <class old="org.springframework.boot.loader.archive.JarFileArchive$EntryIterator" new="org.springframework.boot.loader.archive.i">
+   <method old="adapt(Lorg/springframework/boot/loader/archive/Archive$Entry;)Ljava/lang/Object;" new="OOoOoO" s="249" e="249"/>
+   <method old="adapt(Lorg/springframework/boot/loader/archive/Archive$Entry;)Lorg/springframework/boot/loader/archive/Archive$Entry;" new="XxxxXX" s="257" e="257"/>
+   <method old="hasNext()Z" new="hasNext"/>
+   <method old="next()Ljava/lang/Object;" new="next"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.JarFileEntries" new="org.springframework.boot.loader.jar.iIiIii">
+   <method old="access$100(Lorg/springframework/boot/loader/jar/JarFileEntries;)I" new="RmjATC" s="49" e="49"/>
+   <method old="access$200(Lorg/springframework/boot/loader/jar/JarFileEntries;)[I" new="IIiiii" s="49" e="49"/>
+   <method old="access$300(Lorg/springframework/boot/loader/jar/JarFileEntries;ILjava/lang/Class;ZLorg/springframework/boot/loader/jar/AsciiBytes;)Lorg/springframework/boot/loader/jar/FileHeader;" new="XXXxxX" s="49" e="49"/>
+   <method old="access$600([III)V" new="i" s="49" e="49"/>
+   <method old="access$700([JII)V" new="PpPPpP" s="49" e="49"/>
+   <method old="add(Lorg/springframework/boot/loader/jar/AsciiBytes;J)V" new="XXXxXX" s="136" e="140"/>
+   <method old="applyFilter(Lorg/springframework/boot/loader/jar/AsciiBytes;)Lorg/springframework/boot/loader/jar/AsciiBytes;" new="pPPPPP" s="346" e="346"/>
+   <method old="clearCache()V" new="i" s="342" e="343"/>
+   <method old="containsEntry(Ljava/lang/CharSequence;)Z" new="i" s="200" e="200"/>
+   <method old="doGetEntry(Ljava/lang/CharSequence;Ljava/lang/Class;ZLorg/springframework/boot/loader/jar/AsciiBytes;)Lorg/springframework/boot/loader/jar/FileHeader;" new="CEubaI" s="288" e="294"/>
+   <method old="getCertification(Lorg/springframework/boot/loader/jar/JarEntry;)Lorg/springframework/boot/loader/jar/JarEntryCertification;" new="XxXXxx" s="350" e="369"/>
+   <method old="getEntry(ILjava/lang/CharSequence;CLjava/lang/Class;ZLorg/springframework/boot/loader/jar/AsciiBytes;)Lorg/springframework/boot/loader/jar/FileHeader;" new="KvfjCH" s="299" e="307"/>
+   <method old="getEntry(ILjava/lang/Class;ZLorg/springframework/boot/loader/jar/AsciiBytes;)Lorg/springframework/boot/loader/jar/FileHeader;" new="iIiIiI" s="313" e="326"/>
+   <method old="getEntry(Ljava/lang/CharSequence;)Lorg/springframework/boot/loader/jar/JarEntry;" new="OooOoo" s="204" e="204"/>
+   <method old="getEntry(Ljava/lang/CharSequence;Ljava/lang/Class;Z)Lorg/springframework/boot/loader/jar/FileHeader;" new="xxXxXx" s="244" e="257"/>
+   <method old="getEntryData(Ljava/lang/String;)Lorg/springframework/boot/loader/data/RandomAccessData;" new="oOOoOO" s="224" e="228"/>
+   <method old="getEntryData(Lorg/springframework/boot/loader/jar/FileHeader;)Lorg/springframework/boot/loader/data/RandomAccessData;" new="OOoOOO" s="235" e="240"/>
+   <method old="getEntryIndex(Ljava/lang/CharSequence;)I" new="xxxXxx" s="373" e="382"/>
+   <method old="getFirstIndex(I)I" new="PPpPPp" s="331" e="338"/>
+   <method old="getInputStream(Ljava/lang/String;)Ljava/io/InputStream;" new="UilvcR" s="208" e="209"/>
+   <method old="getInputStream(Lorg/springframework/boot/loader/jar/FileHeader;)Ljava/io/InputStream;" new="iIIiIi" s="213" e="220"/>
+   <method old="getSize()I" new="OooooO" s="153" e="153"/>
+   <method old="isMetaInfEntry(Ljava/lang/CharSequence;)Z" new="IIiiii" s="261" e="261"/>
+   <method old="isMultiReleaseJar()Z" new="xxXXXx" s="265" e="283"/>
+   <method old="iterator()Ljava/util/Iterator;" new="iterator" s="192" e="192"/>
+   <method old="iterator(Ljava/lang/Runnable;)Ljava/util/Iterator;" new="zBdCpd" s="196" e="196"/>
+   <method old="lambda$static$0()V" new="m" s="52" e="52"/>
+   <method old="sort(II)V" new="i" s="158" e="182"/>
+   <method old="swap(II)V" new="PpPPPP" s="185" e="188"/>
+   <method old="swap([III)V" new="pppPPp" s="386" e="389"/>
+   <method old="swap([JII)V" new="i" s="392" e="395"/>
+   <method old="visitEnd()V" new="PpPPpP" s="144" e="150"/>
+   <method old="visitFileHeader(Lorg/springframework/boot/loader/jar/CentralDirectoryFileHeader;J)V" new="XxXXxx" s="129" e="133"/>
+   <method old="visitStart(Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord;Lorg/springframework/boot/loader/data/RandomAccessData;)V" new="PpPpPP" s="120" e="125"/>
+   <field old="BASE_VERSION I" new="A"/>
+   <field old="ENTRY_CACHE_SIZE I" new="f"/>
+   <field old="LOCAL_FILE_HEADER_SIZE J" new="IiIIII"/>
+   <field old="META_INF_PREFIX Ljava/lang/String;" new="L"/>
+   <field old="MULTI_RELEASE Ljava/util/jar/Attributes$Name;" new="C"/>
+   <field old="NO_SUFFIX C" new="E"/>
+   <field old="NO_VALIDATION Ljava/lang/Runnable;" new="l"/>
+   <field old="RUNTIME_VERSION I" new="g"/>
+   <field old="SLASH C" new="j"/>
+   <field old="centralDirectoryData Lorg/springframework/boot/loader/data/RandomAccessData;" new="h"/>
+   <field old="centralDirectoryOffsets Lorg/springframework/boot/loader/jar/JarFileEntries$Offsets;" new="J"/>
+   <field old="certifications [Lorg/springframework/boot/loader/jar/JarEntryCertification;" new="k"/>
+   <field old="entriesCache Ljava/util/Map;" new="B"/>
+   <field old="filter Lorg/springframework/boot/loader/jar/JarEntryFilter;" new="d"/>
+   <field old="hashCodes [I" new="e"/>
+   <field old="jarFile Lorg/springframework/boot/loader/jar/JarFile;" new="D"/>
+   <field old="multiReleaseJar Ljava/lang/Boolean;" new="K"/>
+   <field old="positions [I" new="G"/>
+   <field old="size I" new="H"/>
+  </class>
+  <class old="org.springframework.boot.loader.archive.Archive$Entry" new="org.springframework.boot.loader.archive.Archive$Entry">
+   <method old="getName()Ljava/lang/String;" new="getName"/>
+   <method old="isDirectory()Z" new="isDirectory"/>
+  </class>
+  <class old="org.springframework.boot.loader.data.RandomAccessDataFile$DataInputStream" new="org.springframework.boot.loader.data.d">
+   <method old="cap(J)I" new="IiIiIi" s="190" e="190"/>
+   <method old="doRead([BII)I" new="PPPPpp" s="168" e="175"/>
+   <method old="moveOn(I)J" new="IIIIIi" s="199" e="200"/>
+   <method old="read()I" new="read" s="138" e="142"/>
+   <method old="read([B)I" new="read" s="147" e="147"/>
+   <method old="read([BII)I" new="read" s="152" e="155"/>
+   <method old="skip(J)J" new="skip" s="180" e="180"/>
+   <field old="position I" new="BisrJi"/>
+   <field old="this$0 Lorg/springframework/boot/loader/data/RandomAccessDataFile;" new="E"/>
+  </class>
+  <class old="org.springframework.boot.loader.archive.ExplodedArchive$ArchiveIterator" new="org.springframework.boot.loader.archive.m">
+   <method old="adapt(Lorg/springframework/boot/loader/archive/ExplodedArchive$FileEntry;)Ljava/lang/Object;" new="QoxfVa" s="245" e="245"/>
+   <method old="adapt(Lorg/springframework/boot/loader/archive/ExplodedArchive$FileEntry;)Lorg/springframework/boot/loader/archive/Archive;" new="upXIjR" s="253" e="254"/>
+   <method old="hasNext()Z" new="hasNext"/>
+   <method old="next()Ljava/lang/Object;" new="next"/>
+   <method old="remove()V" new="remove"/>
+  </class>
+  <class old="com.ruoyi.web.controller.monitor.CacheController" new="com.ruoyi.web.controller.monitor.CacheController">
+   <method old="AllatoriDecryptString(Ljava/lang/String;)Ljava/lang/String;" new="xxxXXX"/>
+   <method old="getInfo()Lcom/ruoyi/common/core/domain/R;" new="getInfo" s="35" e="54"/>
+   <method old="lambda$getInfo$0(Lorg/springframework/data/redis/connection/RedisConnection;)Ljava/lang/Object;" new="pibDiv" s="36" e="36"/>
+   <method old="lambda$getInfo$1(Ljava/util/Properties;Ljava/util/List;Ljava/lang/String;)V" new="OOooOo" s="46" e="51"/>
+   <field old="redisTemplate Lorg/springframework/data/redis/core/RedisTemplate;" new="sPtWXz"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.Handler" new="org.springframework.boot.loader.jar.Handler">
+   <method old="addToRootFileCache(Ljava/io/File;Lorg/springframework/boot/loader/jar/JarFile;)V" new="XXXxXX" s="401" e="407"/>
+   <method old="canResetCachedUrlHandlers()Z" new="pPpPpP" s="444" e="448"/>
+   <method old="canonicalize(Ljava/lang/String;)Ljava/lang/String;" new="H" s="363" e="363"/>
+   <method old="captureJarContextUrl()V" new="IeOPIB" s="415" e="440"/>
+   <method old="getFallbackHandler()Ljava/net/URLStreamHandler;" new="IwtpeF" s="194" e="207"/>
+   <method old="getFileFromContext(Ljava/net/URL;Ljava/lang/String;)Ljava/lang/String;" new="iIiiII" s="247" e="258"/>
+   <method old="getFileFromSpec(Ljava/lang/String;)Ljava/lang/String;" new="L" s="233" e="242"/>
+   <method old="getRootJarFile(Ljava/lang/String;)Lorg/springframework/boot/loader/jar/JarFile;" new="IIiIIi" s="378" e="391"/>
+   <method old="getRootJarFileFromUrl(Ljava/net/URL;)Lorg/springframework/boot/loader/jar/JarFile;" new="getRootJarFileFromUrl" s="367" e="373"/>
+   <method old="hashCode(Ljava/lang/String;Ljava/lang/String;)I" new="XXxXxx" s="315" e="329"/>
+   <method old="hashCode(Ljava/net/URL;)I" new="hashCode" s="311" e="311"/>
+   <method old="isTomcatWarUrl(Ljava/lang/String;)Z" new="khSUrX" s="149" e="159"/>
+   <method old="isUrlInJarFile(Ljava/net/URL;Lorg/springframework/boot/loader/jar/JarFile;)Z" new="PPPpPP" s="101" e="102"/>
+   <method old="log(ZLjava/lang/String;Ljava/lang/Exception;)V" new="XxxxXX" s="212" e="220"/>
+   <method old="normalize(Ljava/lang/String;)Ljava/lang/String;" new="d" s="281" e="288"/>
+   <method old="openConnection(Ljava/net/URL;)Ljava/net/URLConnection;" new="openConnection" s="88" e="95"/>
+   <method old="openFallbackConnection(Ljava/net/URL;Ljava/lang/Exception;)Ljava/net/URLConnection;" new="IIiiII" s="107" e="120"/>
+   <method old="openFallbackContextConnection(Ljava/net/URL;)Ljava/net/URLConnection;" new="m" s="172" e="178"/>
+   <method old="openFallbackHandlerConnection(Ljava/net/URL;)Ljava/net/URLConnection;" new="IIiiII" s="189" e="190"/>
+   <method old="openFallbackTomcatConnection(Ljava/net/URL;)Ljava/net/URLConnection;" new="i" s="133" e="145"/>
+   <method old="parseURL(Ljava/net/URL;Ljava/lang/String;II)V" new="parseURL" s="224" e="230"/>
+   <method old="replaceCurrentDir(Ljava/lang/String;)Ljava/lang/String;" new="i" s="306" e="306"/>
+   <method old="replaceParentDir(Ljava/lang/String;)Ljava/lang/String;" new="m" s="293" e="302"/>
+   <method old="resetCachedUrlHandlers()V" new="i" s="453" e="454"/>
+   <method old="sameFile(Ljava/net/URL;Ljava/net/URL;)Z" new="sameFile" s="334" e="359"/>
+   <method old="setFile(Ljava/net/URL;Ljava/lang/String;)V" new="PPPPpP" s="270" e="278"/>
+   <method old="setUseFastConnectionExceptions(Z)V" new="setUseFastConnectionExceptions" s="463" e="464"/>
+   <method old="trimToJarRoot(Ljava/lang/String;)Ljava/lang/String;" new="IIIIiI" s="262" e="266"/>
+   <field old="CURRENT_DIR Ljava/lang/String;" new="E"/>
+   <field old="CURRENT_DIR_PATTERN Ljava/util/regex/Pattern;" new="A"/>
+   <field old="FALLBACK_HANDLERS [Ljava/lang/String;" new="f"/>
+   <field old="FILE_PROTOCOL Ljava/lang/String;" new="e"/>
+   <field old="JAR_PROTOCOL Ljava/lang/String;" new="K"/>
+   <field old="PARENT_DIR Ljava/lang/String;" new="H"/>
+   <field old="PROTOCOL_HANDLER Ljava/lang/String;" new="D"/>
+   <field old="SEPARATOR Ljava/lang/String;" new="l"/>
+   <field old="SEPARATOR_PATTERN Ljava/util/regex/Pattern;" new="h"/>
+   <field old="TOMCAT_WARFILE_PROTOCOL Ljava/lang/String;" new="B"/>
+   <field old="fallbackHandler Ljava/net/URLStreamHandler;" new="C"/>
+   <field old="jarContextUrl Ljava/net/URL;" new="L"/>
+   <field old="jarFile Lorg/springframework/boot/loader/jar/JarFile;" new="pPpppp"/>
+   <field old="rootFileCache Ljava/lang/ref/SoftReference;" new="J"/>
+  </class>
+  <class old="org.springframework.boot.loader.PropertiesLauncher$ClassPathArchives" new="org.springframework.boot.loader.d">
+   <method old="addClassPathArchive(Lorg/springframework/boot/loader/archive/Archive;)V" new="oOOOoo" s="546" e="552"/>
+   <method old="addNestedEntries()V" new="i" s="648" e="657"/>
+   <method old="asList(Ljava/util/Iterator;)Ljava/util/List;" new="iiIiIi" s="660" e="664"/>
+   <method old="close()V" new="iiIiII" s="679" e="682"/>
+   <method old="getArchive(Ljava/io/File;)Lorg/springframework/boot/loader/archive/Archive;" new="pPpPpp" s="587" e="594"/>
+   <method old="getClassPathArchives(Ljava/lang/String;)Ljava/util/List;" new="i" s="555" e="578"/>
+   <method old="getJarFileArchive(Ljava/io/File;)Lorg/springframework/boot/loader/archive/JarFileArchive;" new="iIIiII" s="668" e="670"/>
+   <method old="getNestedArchives(Ljava/lang/String;)Ljava/util/List;" new="CEWCcf" s="602" e="640"/>
+   <method old="isAbsolutePath(Ljava/lang/String;)Z" new="PPpPpP" s="583" e="583"/>
+   <method old="isNestedArchivePath(Ljava/io/File;)Z" new="xxXXXX" s="598" e="598"/>
+   <method old="iterator()Ljava/util/Iterator;" new="iterator" s="675" e="675"/>
+   <field old="classPathArchives Ljava/util/List;" new="pPppPp"/>
+   <field old="jarFileArchives Ljava/util/List;" new="l"/>
+   <field old="this$0 Lorg/springframework/boot/loader/PropertiesLauncher;" new="E"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.FileHeader" new="org.springframework.boot.loader.jar.whyURi">
+   <method old="getCompressedSize()J" new="getCompressedSize"/>
+   <method old="getLocalHeaderOffset()J" new="vVJcHm"/>
+   <method old="getMethod()I" new="getMethod"/>
+   <method old="getSize()J" new="getSize"/>
+   <method old="hasName(Ljava/lang/CharSequence;C)Z" new="IIIIIi"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.JarURLConnection" new="org.springframework.boot.loader.jar.iiIiii">
+   <method old="access$000()Lorg/springframework/boot/loader/jar/JarURLConnection$JarEntryName;" new="XXxxxx" s="38" e="38"/>
+   <method old="buildJarFileUrl()Ljava/net/URL;" new="PppppP" s="123" e="133"/>
+   <method old="connect()V" new="connect" s="92" e="102"/>
+   <method old="get(Ljava/net/URL;Lorg/springframework/boot/loader/jar/JarFile;)Lorg/springframework/boot/loader/jar/JarURLConnection;" new="iiiiiI" s="245" e="266"/>
+   <method old="getContent()Ljava/lang/Object;" new="getContent" s="206" e="207"/>
+   <method old="getContentLength()I" new="getContentLength" s="180" e="184"/>
+   <method old="getContentLengthLong()J" new="getContentLengthLong" s="189" e="200"/>
+   <method old="getContentType()Ljava/lang/String;" new="getContentType" s="212" e="212"/>
+   <method old="getEntryName()Ljava/lang/String;" new="getEntryName" s="148" e="151"/>
+   <method old="getInputStream()Ljava/io/InputStream;" new="getInputStream" s="156" e="168"/>
+   <method old="getJarEntry()Ljava/util/jar/JarEntry;" new="getJarEntry" s="139" e="143"/>
+   <method old="getJarFile()Ljava/util/jar/JarFile;" new="getJarFile" s="106" e="107"/>
+   <method old="getJarFileURL()Ljava/net/URL;" new="getJarFileURL" s="112" e="118"/>
+   <method old="getLastModified()J" new="getLastModified" s="228" e="236"/>
+   <method old="getPermission()Ljava/security/Permission;" new="getPermission" s="217" e="223"/>
+   <method old="indexOfRootSpec(Lorg/springframework/boot/loader/jar/StringSequence;Ljava/lang/String;)I" new="AixOFk" s="270" e="274"/>
+   <method old="notFound()Lorg/springframework/boot/loader/jar/JarURLConnection;" new="xxxxXx" s="279" e="282"/>
+   <method old="notFound(Lorg/springframework/boot/loader/jar/JarFile;Lorg/springframework/boot/loader/jar/JarURLConnection$JarEntryName;)Lorg/springframework/boot/loader/jar/JarURLConnection;" new="IIiiiI" s="287" e="290"/>
+   <method old="setUseFastExceptions(Z)V" new="IiIIII" s="241" e="242"/>
+   <method old="throwFileNotFound(Ljava/lang/Object;Lorg/springframework/boot/loader/jar/AbstractJarFile;)V" new="IIIIII" s="172" e="175"/>
+   <field old="EMPTY_JAR_ENTRY_NAME Lorg/springframework/boot/loader/jar/JarURLConnection$JarEntryName;" new="f"/>
+   <field old="EMPTY_JAR_URL Ljava/net/URL;" new="C"/>
+   <field old="FILE_NOT_FOUND_EXCEPTION Ljava/io/FileNotFoundException;" new="D"/>
+   <field old="NOT_FOUND_CONNECTION Lorg/springframework/boot/loader/jar/JarURLConnection;" new="h"/>
+   <field old="NOT_FOUND_CONNECTION_EXCEPTION Ljava/lang/IllegalStateException;" new="H"/>
+   <field old="SEPARATOR Ljava/lang/String;" new="A"/>
+   <field old="jarEntry Ljava/util/jar/JarEntry;" new="E"/>
+   <field old="jarEntryName Lorg/springframework/boot/loader/jar/JarURLConnection$JarEntryName;" new="J"/>
+   <field old="jarFile Lorg/springframework/boot/loader/jar/AbstractJarFile;" new="XxXxxX"/>
+   <field old="jarFileUrl Ljava/net/URL;" new="e"/>
+   <field old="permission Ljava/security/Permission;" new="B"/>
+   <field old="useFastExceptions Ljava/lang/ThreadLocal;" new="l"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.AbstractJarFile$JarFileType" new="org.springframework.boot.loader.jar.N">
+   <method old="valueOf(Ljava/lang/String;)Lorg/springframework/boot/loader/jar/AbstractJarFile$JarFileType;" new="valueOf" s="72" e="72"/>
+   <method old="values()[Lorg/springframework/boot/loader/jar/AbstractJarFile$JarFileType;" new="values" s="72" e="72"/>
+   <field old="$VALUES [Lorg/springframework/boot/loader/jar/AbstractJarFile$JarFileType;" new="oOOOoO"/>
+   <field old="DIRECT Lorg/springframework/boot/loader/jar/AbstractJarFile$JarFileType;" new="D"/>
+   <field old="NESTED_DIRECTORY Lorg/springframework/boot/loader/jar/AbstractJarFile$JarFileType;" new="E"/>
+   <field old="NESTED_JAR Lorg/springframework/boot/loader/jar/AbstractJarFile$JarFileType;" new="l"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.CentralDirectoryVisitor" new="org.springframework.boot.loader.jar.iiiIIi">
+   <method old="visitEnd()V" new="PpPPpP"/>
+   <method old="visitFileHeader(Lorg/springframework/boot/loader/jar/CentralDirectoryFileHeader;J)V" new="XxXXxx"/>
+   <method old="visitStart(Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord;Lorg/springframework/boot/loader/data/RandomAccessData;)V" new="PpPpPP"/>
+  </class>
+  <class old="org.springframework.boot.loader.data.RandomAccessData" new="org.springframework.boot.loader.data.RandomAccessData">
+   <method old="getInputStream()Ljava/io/InputStream;" new="getInputStream"/>
+   <method old="getSize()J" new="getSize"/>
+   <method old="getSubsection(JJ)Lorg/springframework/boot/loader/data/RandomAccessData;" new="getSubsection"/>
+   <method old="read()[B" new="read"/>
+   <method old="read(JJ)[B" new="read"/>
+  </class>
+  <class old="com.ruoyi.web.controller.system.SysRoleController" new="com.ruoyi.web.controller.system.SysRoleController">
+   <method old="add(Lcom/ruoyi/common/core/domain/entity/SysRole;)Lcom/ruoyi/common/core/domain/R;" new="add" s="80" e="85"/>
+   <method old="allocatedList(Lcom/ruoyi/common/core/domain/entity/SysUser;Lcom/ruoyi/common/core/domain/PageQuery;)Lcom/ruoyi/common/core/page/TableDataInfo;" new="allocatedList" s="169" e="169"/>
+   <method old="cancelAuthUser(Lcom/ruoyi/system/domain/SysUserRole;)Lcom/ruoyi/common/core/domain/R;" new="cancelAuthUser" s="190" e="190"/>
+   <method old="cancelAuthUserAll(Ljava/lang/Long;[Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="cancelAuthUserAll" s="205" e="205"/>
+   <method old="changeStatus(Lcom/ruoyi/common/core/domain/entity/SysRole;)Lcom/ruoyi/common/core/domain/R;" new="changeStatus" s="137" e="138"/>
+   <method old="dataScope(Lcom/ruoyi/common/core/domain/entity/SysRole;)Lcom/ruoyi/common/core/domain/R;" new="dataScope" s="125" e="126"/>
+   <method old="edit(Lcom/ruoyi/common/core/domain/entity/SysRole;)Lcom/ruoyi/common/core/domain/R;" new="edit" s="97" e="114"/>
+   <method old="export(Lcom/ruoyi/common/core/domain/entity/SysRole;Ljavax/servlet/http/HttpServletResponse;)V" new="export" s="57" e="59"/>
+   <method old="getInfo(Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="getInfo" s="68" e="69"/>
+   <method old="list(Lcom/ruoyi/common/core/domain/entity/SysRole;Lcom/ruoyi/common/core/domain/PageQuery;)Lcom/ruoyi/common/core/page/TableDataInfo;" new="list" s="49" e="49"/>
+   <method old="optionselect()Lcom/ruoyi/common/core/domain/R;" new="optionselect" s="159" e="159"/>
+   <method old="remove([Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="remove" s="149" e="149"/>
+   <method old="selectAuthUserAll(Ljava/lang/Long;[Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="selectAuthUserAll" s="220" e="221"/>
+   <method old="unallocatedList(Lcom/ruoyi/common/core/domain/entity/SysUser;Lcom/ruoyi/common/core/domain/PageQuery;)Lcom/ruoyi/common/core/page/TableDataInfo;" new="unallocatedList" s="179" e="179"/>
+   <field old="permissionService Lcom/ruoyi/system/service/SysPermissionService;" new="l"/>
+   <field old="roleService Lcom/ruoyi/system/service/ISysRoleService;" new="XXxXXx"/>
+   <field old="userService Lcom/ruoyi/system/service/ISysUserService;" new="E"/>
+  </class>
+  <class old="org.springframework.boot.loader.PropertiesLauncher$ArchiveEntryFilter" new="org.springframework.boot.loader.k">
+   <method old="matches(Lorg/springframework/boot/loader/archive/Archive$Entry;)Z" new="matches" s="722" e="722"/>
+   <field old="DOT_JAR Ljava/lang/String;" new="E"/>
+   <field old="DOT_ZIP Ljava/lang/String;" new="eJayUH"/>
+  </class>
+  <class old="com.ruoyi.web.controller.system.SysPostController" new="com.ruoyi.web.controller.system.SysPostController">
+   <method old="add(Lcom/ruoyi/system/domain/SysPost;)Lcom/ruoyi/common/core/domain/R;" new="add" s="75" e="80"/>
+   <method old="edit(Lcom/ruoyi/system/domain/SysPost;)Lcom/ruoyi/common/core/domain/R;" new="edit" s="91" e="96"/>
+   <method old="export(Lcom/ruoyi/system/domain/SysPost;Ljavax/servlet/http/HttpServletResponse;)V" new="export" s="53" e="55"/>
+   <method old="getInfo(Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="getInfo" s="64" e="64"/>
+   <method old="list(Lcom/ruoyi/system/domain/SysPost;Lcom/ruoyi/common/core/domain/PageQuery;)Lcom/ruoyi/common/core/page/TableDataInfo;" new="list" s="45" e="45"/>
+   <method old="optionselect()Lcom/ruoyi/common/core/domain/R;" new="optionselect" s="116" e="117"/>
+   <method old="remove([Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="remove" s="107" e="107"/>
+   <field old="postService Lcom/ruoyi/system/service/ISysPostService;" new="PppPpp"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.JarEntry" new="org.springframework.boot.loader.jar.OoOOoO">
+   <method old="getAsciiBytesName()Lorg/springframework/boot/loader/jar/AsciiBytes;" new="rMjUiD" s="70" e="70"/>
+   <method old="getAttributes()Ljava/util/jar/Attributes;" new="getAttributes" s="89" e="90"/>
+   <method old="getCertificates()[Ljava/security/cert/Certificate;" new="getCertificates" s="95" e="95"/>
+   <method old="getCertification()Lorg/springframework/boot/loader/jar/JarEntryCertification;" new="apQTCG" s="104" e="112"/>
+   <method old="getCodeSigners()[Ljava/security/CodeSigner;" new="getCodeSigners" s="100" e="100"/>
+   <method old="getCompressedSize()J" new="getCompressedSize"/>
+   <method old="getIndex()I" new="TUUjVk" s="66" e="66"/>
+   <method old="getLocalHeaderOffset()J" new="vVJcHm" s="117" e="117"/>
+   <method old="getMethod()I" new="getMethod"/>
+   <method old="getSize()J" new="getSize"/>
+   <method old="getUrl()Ljava/net/URL;" new="dhRUXM" s="84" e="84"/>
+   <method old="hasName(Ljava/lang/CharSequence;C)Z" new="IIIIIi" s="75" e="75"/>
+   <field old="certification Lorg/springframework/boot/loader/jar/JarEntryCertification;" new="h"/>
+   <field old="headerName Lorg/springframework/boot/loader/jar/AsciiBytes;" new="D"/>
+   <field old="index I" new="l"/>
+   <field old="jarFile Lorg/springframework/boot/loader/jar/JarFile;" new="E"/>
+   <field old="localHeaderOffset J" new="H"/>
+   <field old="name Lorg/springframework/boot/loader/jar/AsciiBytes;" new="OooOOO"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.JarFileEntries$Offsets" new="org.springframework.boot.loader.jar.A">
+   <method old="from(Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord;)Lorg/springframework/boot/loader/jar/JarFileEntries$Offsets;" new="xxxxXX" s="444" e="445"/>
+   <method old="get(I)J" new="cdGOFT"/>
+   <method old="set(IJ)V" new="IIiIii"/>
+   <method old="swap(II)V" new="PpPPPP"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.JarEntryCertification" new="org.springframework.boot.loader.jar.QmXpOG">
+   <method old="from(Ljava/util/jar/JarEntry;)Lorg/springframework/boot/loader/jar/JarEntryCertification;" new="XXXXXx" s="50" e="55"/>
+   <method old="getCertificates()[Ljava/security/cert/Certificate;" new="oOOOOo" s="42" e="42"/>
+   <method old="getCodeSigners()[Ljava/security/CodeSigner;" new="pppppp" s="46" e="46"/>
+   <field old="NONE Lorg/springframework/boot/loader/jar/JarEntryCertification;" new="l"/>
+   <field old="certificates [Ljava/security/cert/Certificate;" new="E"/>
+   <field old="codeSigners [Ljava/security/CodeSigner;" new="hRPFXb"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.ZipInflaterInputStream" new="org.springframework.boot.loader.jar.oOoooO">
+   <method old="available()I" new="available" s="44" e="47"/>
+   <method old="close()V" new="close" s="61" e="63"/>
+   <method old="fill()V" new="fill" s="68" e="79"/>
+   <method old="getInflaterBufferSize(J)I" new="oOooOo" s="82" e="85"/>
+   <method old="read([BII)I" new="read" s="52" e="56"/>
+   <field old="available I" new="XXXXXx"/>
+   <field old="extraBytesWritten Z" new="E"/>
+  </class>
+  <class old="org.springframework.boot.loader.util.SystemPropertyUtils" new="org.springframework.boot.loader.util.SystemPropertyUtils">
+   <method old="findPlaceholderEndIndex(Ljava/lang/CharSequence;I)I" new="fgPRfD" s="199" e="219"/>
+   <method old="getProperty(Ljava/lang/String;)Ljava/lang/String;" new="getProperty" s="153" e="153"/>
+   <method old="getProperty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;" new="getProperty" s="157" e="157"/>
+   <method old="getProperty(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;" new="getProperty" s="172" e="195"/>
+   <method old="parseStringValue(Ljava/util/Properties;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;)Ljava/lang/String;" new="rcKWha" s="94" e="141"/>
+   <method old="resolvePlaceholder(Ljava/util/Properties;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;" new="OoOoOO" s="145" e="149"/>
+   <method old="resolvePlaceholders(Ljava/lang/String;)Ljava/lang/String;" new="resolvePlaceholders" s="68" e="71"/>
+   <method old="resolvePlaceholders(Ljava/util/Properties;Ljava/lang/String;)Ljava/lang/String;" new="resolvePlaceholders" s="85" e="88"/>
+   <method old="substringMatch(Ljava/lang/CharSequence;ILjava/lang/CharSequence;)Z" new="ppPPPP" s="223" e="229"/>
+   <field old="PLACEHOLDER_PREFIX Ljava/lang/String;" new="PLACEHOLDER_PREFIX"/>
+   <field old="PLACEHOLDER_SUFFIX Ljava/lang/String;" new="PLACEHOLDER_SUFFIX"/>
+   <field old="SIMPLE_PREFIX Ljava/lang/String;" new="xxXxxx"/>
+   <field old="VALUE_SEPARATOR Ljava/lang/String;" new="VALUE_SEPARATOR"/>
+  </class>
+  <class old="com.ruoyi.web.controller.system.SysOssConfigController" new="com.ruoyi.web.controller.system.SysOssConfigController">
+   <method old="add(Lcom/ruoyi/system/domain/bo/SysOssConfigBo;)Lcom/ruoyi/common/core/domain/R;" new="add" s="75" e="75"/>
+   <method old="changeStatus(Lcom/ruoyi/system/domain/bo/SysOssConfigBo;)Lcom/ruoyi/common/core/domain/R;" new="changeStatus" s="111" e="111"/>
+   <method old="edit(Lcom/ruoyi/system/domain/bo/SysOssConfigBo;)Lcom/ruoyi/common/core/domain/R;" new="edit" s="87" e="87"/>
+   <method old="getInfo(Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="getInfo" s="63" e="63"/>
+   <method old="list(Lcom/ruoyi/system/domain/bo/SysOssConfigBo;Lcom/ruoyi/common/core/domain/PageQuery;)Lcom/ruoyi/common/core/page/TableDataInfo;" new="list" s="51" e="51"/>
+   <method old="remove([Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="remove" s="100" e="100"/>
+   <field old="iSysOssConfigService Lcom/ruoyi/system/service/ISysOssConfigService;" new="PPpPPp"/>
+  </class>
+  <class old="com.ruoyi.web.controller.system.SysDictTypeController" new="com.ruoyi.web.controller.system.SysDictTypeController">
+   <method old="add(Lcom/ruoyi/common/core/domain/entity/SysDictType;)Lcom/ruoyi/common/core/domain/R;" new="add" s="72" e="75"/>
+   <method old="edit(Lcom/ruoyi/common/core/domain/entity/SysDictType;)Lcom/ruoyi/common/core/domain/R;" new="edit" s="86" e="89"/>
+   <method old="export(Lcom/ruoyi/common/core/domain/entity/SysDictType;Ljavax/servlet/http/HttpServletResponse;)V" new="export" s="50" e="52"/>
+   <method old="getInfo(Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="getInfo" s="61" e="61"/>
+   <method old="list(Lcom/ruoyi/common/core/domain/entity/SysDictType;Lcom/ruoyi/common/core/domain/PageQuery;)Lcom/ruoyi/common/core/page/TableDataInfo;" new="list" s="42" e="42"/>
+   <method old="optionselect()Lcom/ruoyi/common/core/domain/R;" new="optionselect" s="122" e="123"/>
+   <method old="refreshCache()Lcom/ruoyi/common/core/domain/R;" new="refreshCache" s="112" e="113"/>
+   <method old="remove([Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="remove" s="100" e="101"/>
+   <field old="dictTypeService Lcom/ruoyi/system/service/ISysDictTypeService;" new="ppppPP"/>
+  </class>
+  <class old="org.springframework.boot.loader.archive.ExplodedArchive$FileEntry" new="org.springframework.boot.loader.archive.C">
+   <method old="getFile()Ljava/io/File;" new="xxxxxX" s="277" e="277"/>
+   <method old="getName()Ljava/lang/String;" new="getName" s="287" e="287"/>
+   <method old="getUrl()Ljava/net/URL;" new="dhRUXM" s="291" e="291"/>
+   <method old="isDirectory()Z" new="isDirectory" s="282" e="282"/>
+   <field old="file Ljava/io/File;" new="ooOOOo"/>
+   <field old="name Ljava/lang/String;" new="l"/>
+   <field old="url Ljava/net/URL;" new="E"/>
+  </class>
+  <class old="org.springframework.boot.loader.archive.Archive$EntryFilter" new="org.springframework.boot.loader.archive.Archive$EntryFilter">
+   <method old="matches(Lorg/springframework/boot/loader/archive/Archive$Entry;)Z" new="matches"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.JarFileWrapper" new="org.springframework.boot.loader.jar.lmJGws">
+   <method old="entries()Ljava/util/Enumeration;" new="entries" s="70" e="70"/>
+   <method old="getComment()Ljava/lang/String;" new="getComment" s="100" e="100"/>
+   <method old="getEntry(Ljava/lang/String;)Ljava/util/zip/ZipEntry;" new="getEntry" s="85" e="85"/>
+   <method old="getInputStream()Ljava/io/InputStream;" new="OoOoOo" s="90" e="90"/>
+   <method old="getInputStream(Ljava/util/zip/ZipEntry;)Ljava/io/InputStream;" new="getInputStream" s="95" e="95"/>
+   <method old="getJarEntry(Ljava/lang/String;)Ljava/util/jar/JarEntry;" new="getJarEntry" s="80" e="80"/>
+   <method old="getManifest()Ljava/util/jar/Manifest;" new="getManifest" s="65" e="65"/>
+   <method old="getName()Ljava/lang/String;" new="getName" s="115" e="115"/>
+   <method old="getPermission()Ljava/security/Permission;" new="PPPPPp" s="60" e="60"/>
+   <method old="getType()Lorg/springframework/boot/loader/jar/AbstractJarFile$JarFileType;" new="IIiIii" s="55" e="55"/>
+   <method old="getUrl()Ljava/net/URL;" new="getUrl" s="50" e="50"/>
+   <method old="size()I" new="size" s="105" e="105"/>
+   <method old="stream()Ljava/util/stream/Stream;" new="stream" s="75" e="75"/>
+   <method old="toString()Ljava/lang/String;" new="toString" s="110" e="110"/>
+   <method old="unwrap(Ljava/util/jar/JarFile;)Lorg/springframework/boot/loader/jar/JarFile;" new="XXxXxX" s="119" e="125"/>
+   <field old="parent Lorg/springframework/boot/loader/jar/JarFile;" new="PPpppP"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.JarURLConnection$1" new="org.springframework.boot.loader.jar.g">
+   <method old="openConnection(Ljava/net/URL;)Ljava/net/URLConnection;" new="openConnection" s="59" e="59"/>
+  </class>
+  <class old="org.springframework.boot.loader.archive.ExplodedArchive$AbstractIterator" new="org.springframework.boot.loader.archive.a">
+   <method old="adapt(Lorg/springframework/boot/loader/archive/ExplodedArchive$FileEntry;)Ljava/lang/Object;" new="QoxfVa"/>
+   <method old="getFileEntry(Ljava/io/File;)Lorg/springframework/boot/loader/archive/ExplodedArchive$FileEntry;" new="OoooOo" s="198" e="204"/>
+   <method old="hasNext()Z" new="hasNext" s="164" e="164"/>
+   <method old="isListable(Lorg/springframework/boot/loader/archive/ExplodedArchive$FileEntry;)Z" new="ZFYyZG" s="209" e="211"/>
+   <method old="listFiles(Ljava/io/File;)Ljava/util/Iterator;" new="ppPPPp" s="215" e="220"/>
+   <method old="next()Ljava/lang/Object;" new="next" s="169" e="174"/>
+   <method old="poll()Lorg/springframework/boot/loader/archive/ExplodedArchive$FileEntry;" new="OooOOo" s="178" e="194"/>
+   <method old="remove()V" new="remove" s="225" e="225"/>
+   <field old="current Lorg/springframework/boot/loader/archive/ExplodedArchive$FileEntry;" new="e"/>
+   <field old="entryComparator Ljava/util/Comparator;" new="h"/>
+   <field old="includeFilter Lorg/springframework/boot/loader/archive/Archive$EntryFilter;" new="l"/>
+   <field old="recursive Z" new="D"/>
+   <field old="root Ljava/io/File;" new="XXxxxX"/>
+   <field old="rootUrl Ljava/lang/String;" new="f"/>
+   <field old="searchFilter Lorg/springframework/boot/loader/archive/Archive$EntryFilter;" new="E"/>
+   <field old="stack Ljava/util/Deque;" new="H"/>
+  </class>
+  <class old="org.springframework.boot.loader.data.RandomAccessDataFile" new="org.springframework.boot.loader.data.RandomAccessDataFile">
+   <method old="access$600(Lorg/springframework/boot/loader/data/RandomAccessDataFile;J)I" new="ooooOo" s="33" e="33"/>
+   <method old="access$700(Lorg/springframework/boot/loader/data/RandomAccessDataFile;[BJII)I" new="Xxxxxx" s="33" e="33"/>
+   <method old="access$800(Lorg/springframework/boot/loader/data/RandomAccessDataFile;)J" new="PpPppp" s="33" e="33"/>
+   <method old="close()V" new="close" s="126" e="127"/>
+   <method old="getFile()Ljava/io/File;" new="getFile" s="72" e="72"/>
+   <method old="getInputStream()Ljava/io/InputStream;" new="getInputStream" s="77" e="77"/>
+   <method old="getSize()J" new="getSize" s="122" e="122"/>
+   <method old="getSubsection(JJ)Lorg/springframework/boot/loader/data/RandomAccessData;" new="getSubsection" s="82" e="85"/>
+   <method old="read()[B" new="read" s="90" e="90"/>
+   <method old="read(JJ)[B" new="read" s="95" e="103"/>
+   <method old="read([BJII)I" new="OOOOOO" s="114" e="117"/>
+   <method old="readByte(J)I" new="xXxXXx" s="107" e="110"/>
+   <field old="fileAccess Lorg/springframework/boot/loader/data/RandomAccessDataFile$FileAccess;" new="l"/>
+   <field old="length J" new="XXXxxx"/>
+   <field old="offset J" new="E"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.JarFileEntries$1" new="org.springframework.boot.loader.jar.b">
+   <method old="removeEldestEntry(Ljava/util/Map$Entry;)Z" new="removeEldestEntry" s="105" e="105"/>
+   <field old="this$0 Lorg/springframework/boot/loader/jar/JarFileEntries;" new="XxXxXX"/>
+  </class>
+  <class old="org.springframework.boot.loader.PropertiesLauncher$PrefixMatchingArchiveFilter" new="org.springframework.boot.loader.A">
+   <method old="matches(Lorg/springframework/boot/loader/archive/Archive$Entry;)Z" new="matches" s="702" e="705"/>
+   <field old="filter Lorg/springframework/boot/loader/PropertiesLauncher$ArchiveEntryFilter;" new="E"/>
+   <field old="prefix Ljava/lang/String;" new="pppppP"/>
+  </class>
+  <class old="org.springframework.boot.loader.archive.JarFileArchive$JarFileEntry" new="org.springframework.boot.loader.archive.k">
+   <method old="getJarEntry()Ljava/util/jar/JarEntry;" new="pPppPp" s="295" e="295"/>
+   <method old="getName()Ljava/lang/String;" new="getName" s="305" e="305"/>
+   <method old="isDirectory()Z" new="isDirectory" s="300" e="300"/>
+   <field old="jarEntry Ljava/util/jar/JarEntry;" new="XXxxXx"/>
+  </class>
+  <class old="com.ruoyi.web.controller.system.SysIndexController" new="com.ruoyi.web.controller.system.SysIndexController">
+   <method old="AllatoriDecryptString(Ljava/lang/String;)Ljava/lang/String;" new="xxxXXX"/>
+   <method old="index()Ljava/lang/String;" new="index" s="32" e="32"/>
+   <field old="ruoyiConfig Lcom/ruoyi/common/config/RuoYiConfig;" new="oOOOOO"/>
+  </class>
+  <class old="com.ruoyi.web.controller.system.SysTenantController" new="com.ruoyi.web.controller.system.SysTenantController">
+   <method old="add(Lcom/ruoyi/system/domain/bo/SysTenantBo;)Lcom/ruoyi/common/core/domain/R;" new="add" s="113" e="113"/>
+   <method old="buyModule(Ljava/util/List;)Lcom/ruoyi/common/core/domain/R;" new="buyModule" s="100" e="100"/>
+   <method old="edit(Lcom/ruoyi/system/domain/bo/SysTenantBo;)Lcom/ruoyi/common/core/domain/R;" new="edit" s="125" e="125"/>
+   <method old="export(Lcom/ruoyi/system/domain/bo/SysTenantBo;Ljavax/servlet/http/HttpServletResponse;)V" new="export" s="67" e="69"/>
+   <method old="getBusinessModuleByTenantId(Ljava/lang/String;)Lcom/ruoyi/common/core/domain/R;" new="getBusinessModuleByTenantId" s="91" e="91"/>
+   <method old="getInfo(Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="getInfo" s="80" e="80"/>
+   <method old="list(Lcom/ruoyi/system/domain/bo/SysTenantBo;Lcom/ruoyi/common/core/domain/PageQuery;)Lcom/ruoyi/common/core/page/TableDataInfo;" new="list" s="56" e="56"/>
+   <method old="remove([Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="remove" s="138" e="138"/>
+   <field old="iSysTenantService Lcom/ruoyi/system/service/ISysTenantService;" new="OEahmW"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.CentralDirectoryFileHeader" new="org.springframework.boot.loader.jar.ppPppP">
+   <method old="clone()Ljava/lang/Object;" new="clone" s="37" e="37"/>
+   <method old="clone()Lorg/springframework/boot/loader/jar/CentralDirectoryFileHeader;" new="iiIiii" s="202" e="204"/>
+   <method old="decodeMsDosFormatDateTime(J)J" new="pPpppP" s="159" e="166"/>
+   <method old="fromRandomAccessData(Lorg/springframework/boot/loader/data/RandomAccessData;JLorg/springframework/boot/loader/jar/JarEntryFilter;)Lorg/springframework/boot/loader/jar/CentralDirectoryFileHeader;" new="ppPPpP" s="209" e="212"/>
+   <method old="getChronoValue(JLjava/time/temporal/ChronoField;)I" new="PpPPpp" s="216" e="217"/>
+   <method old="getComment()Lorg/springframework/boot/loader/jar/AsciiBytes;" new="XxXXXx" s="192" e="192"/>
+   <method old="getCompressedSize()J" new="getCompressedSize" s="175" e="175"/>
+   <method old="getCrc()J" new="i" s="170" e="170"/>
+   <method old="getExtra()[B" new="xxXXxX" s="184" e="184"/>
+   <method old="getLocalHeaderOffset()J" new="vVJcHm" s="197" e="197"/>
+   <method old="getLocalHeaderOffset(JJJ[B)J" new="ppppPP" s="105" e="125"/>
+   <method old="getMethod()I" new="getMethod" s="143" e="143"/>
+   <method old="getName()Lorg/springframework/boot/loader/jar/AsciiBytes;" new="i" s="129" e="129"/>
+   <method old="getSize()J" new="getSize" s="180" e="180"/>
+   <method old="getTime()J" new="m" s="147" e="148"/>
+   <method old="hasExtra()Z" new="i" s="188" e="188"/>
+   <method old="hasName(Ljava/lang/CharSequence;C)Z" new="IIIIIi" s="134" e="134"/>
+   <method old="isDirectory()Z" new="pPpppP" s="138" e="138"/>
+   <method old="load([BILorg/springframework/boot/loader/data/RandomAccessData;JLorg/springframework/boot/loader/jar/JarEntryFilter;)V" new="iiiiIi" s="73" e="101"/>
+   <field old="NO_COMMENT Lorg/springframework/boot/loader/jar/AsciiBytes;" new="D"/>
+   <field old="NO_EXTRA [B" new="l"/>
+   <field old="SLASH Lorg/springframework/boot/loader/jar/AsciiBytes;" new="XXXxXx"/>
+   <field old="comment Lorg/springframework/boot/loader/jar/AsciiBytes;" new="h"/>
+   <field old="extra [B" new="C"/>
+   <field old="header [B" new="H"/>
+   <field old="headerOffset I" new="E"/>
+   <field old="localHeaderOffset J" new="f"/>
+   <field old="name Lorg/springframework/boot/loader/jar/AsciiBytes;" new="e"/>
+  </class>
+  <class old="org.springframework.boot.loader.archive.ExplodedArchive$SimpleJarFileArchive" new="org.springframework.boot.loader.archive.M">
+   <method old="close()V" new="close"/>
+   <method old="forEach(Ljava/util/function/Consumer;)V" new="forEach"/>
+   <method old="getManifest()Ljava/util/jar/Manifest;" new="getManifest" s="315" e="315"/>
+   <method old="getNestedArchives(Lorg/springframework/boot/loader/archive/Archive$EntryFilter;)Ljava/util/List;" new="getNestedArchives"/>
+   <method old="getNestedArchives(Lorg/springframework/boot/loader/archive/Archive$EntryFilter;Lorg/springframework/boot/loader/archive/Archive$EntryFilter;)Ljava/util/Iterator;" new="getNestedArchives" s="321" e="321"/>
+   <method old="getUrl()Ljava/net/URL;" new="getUrl" s="310" e="310"/>
+   <method old="isExploded()Z" new="isExploded"/>
+   <method old="iterator()Ljava/util/Iterator;" new="iterator" s="327" e="327"/>
+   <method old="spliterator()Ljava/util/Spliterator;" new="spliterator"/>
+   <method old="toString()Ljava/lang/String;" new="toString" s="333" e="336"/>
+   <field old="url Ljava/net/URL;" new="xxxxxX"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.JarURLConnection$JarEntryName" new="org.springframework.boot.loader.jar.a">
+   <method old="decode(Lorg/springframework/boot/loader/jar/StringSequence;)Lorg/springframework/boot/loader/jar/StringSequence;" new="ioQixa" s="307" e="313"/>
+   <method old="decodeEscapeSequence(Ljava/lang/String;I)C" new="OgFgvD" s="344" e="349"/>
+   <method old="deduceContentType()Ljava/lang/String;" new="i" s="374" e="377"/>
+   <method old="get(Lorg/springframework/boot/loader/jar/StringSequence;)Lorg/springframework/boot/loader/jar/JarURLConnection$JarEntryName;" new="HUCSHD" s="381" e="381"/>
+   <method old="get(Lorg/springframework/boot/loader/jar/StringSequence;I)Lorg/springframework/boot/loader/jar/JarURLConnection$JarEntryName;" new="PPPppp" s="385" e="388"/>
+   <method old="getContentType()Ljava/lang/String;" new="bXajXd" s="366" e="369"/>
+   <method old="isEmpty()Z" new="xXXXXX" s="362" e="362"/>
+   <method old="toCharSequence()Ljava/lang/CharSequence;" new="XxXxxx" s="353" e="353"/>
+   <method old="toString()Ljava/lang/String;" new="toString" s="358" e="358"/>
+   <method old="write(Ljava/lang/String;Ljava/io/ByteArrayOutputStream;)V" new="xXXXxX" s="317" e="341"/>
+   <field old="contentType Ljava/lang/String;" new="E"/>
+   <field old="name Lorg/springframework/boot/loader/jar/StringSequence;" new="PPpPpp"/>
+  </class>
+  <class old="org.springframework.boot.loader.MainMethodRunner" new="org.springframework.boot.loader.MainMethodRunner">
+   <method old="AllatoriDecryptString(Ljava/lang/String;)Ljava/lang/String;" new="xxxXXX"/>
+   <method old="run()V" new="run" s="46" e="50"/>
+   <field old="args [Ljava/lang/String;" new="xxXxXX"/>
+   <field old="mainClassName Ljava/lang/String;" new="E"/>
+  </class>
+  <class old="org.springframework.boot.loader.ClassPathIndexFile" new="org.springframework.boot.loader.XxXxXx">
+   <method old="asFile(Ljava/net/URL;)Ljava/io/File;" new="ppPpPP" s="113" e="120"/>
+   <method old="asUrl(Ljava/lang/String;)Ljava/net/URL;" new="ppPPPP" s="75" e="78"/>
+   <method old="containsEntry(Ljava/lang/String;)Z" new="ppPppP" s="63" e="66"/>
+   <method old="extractName(Ljava/lang/String;)Ljava/lang/String;" new="iIiIIi" s="52" e="55"/>
+   <method old="getUrls()Ljava/util/List;" new="ZZiIkq" s="70" e="70"/>
+   <method old="loadIfPossible(Ljava/io/File;Ljava/io/File;)Lorg/springframework/boot/loader/ClassPathIndexFile;" new="PppPPp" s="91" e="96"/>
+   <method old="loadIfPossible(Ljava/io/File;Ljava/lang/String;)Lorg/springframework/boot/loader/ClassPathIndexFile;" new="xxxxXx" s="87" e="87"/>
+   <method old="loadIfPossible(Ljava/net/URL;Ljava/lang/String;)Lorg/springframework/boot/loader/ClassPathIndexFile;" new="PPppPP" s="83" e="83"/>
+   <method old="loadLines(Ljava/io/InputStream;)Ljava/util/List;" new="pPPppP" s="100" e="109"/>
+   <method old="size()I" new="OoOooo" s="59" e="59"/>
+   <field old="lines Ljava/util/List;" new="iiIIIi"/>
+   <field old="root Ljava/io/File;" new="E"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.JarFile$1" new="org.springframework.boot.loader.jar.j">
+   <method old="visitEnd()V" new="PpPPpP" s="183" e="183"/>
+   <method old="visitFileHeader(Lorg/springframework/boot/loader/jar/CentralDirectoryFileHeader;J)V" new="XxXXxx" s="175" e="179"/>
+   <method old="visitStart(Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord;Lorg/springframework/boot/loader/data/RandomAccessData;)V" new="PpPpPP" s="170" e="171"/>
+   <field old="this$0 Lorg/springframework/boot/loader/jar/JarFile;" new="IIIIii"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.JarFileEntries$ZipOffsets" new="org.springframework.boot.loader.jar.K">
+   <method old="from(Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord;)Lorg/springframework/boot/loader/jar/JarFileEntries$Offsets;" new="xxxxXX"/>
+   <method old="get(I)J" new="cdGOFT" s="473" e="473"/>
+   <method old="set(IJ)V" new="IIiIii" s="468" e="469"/>
+   <method old="swap(II)V" new="PpPPPP" s="463" e="464"/>
+   <field old="offsets [I" new="IIIiIi"/>
+  </class>
+  <class old="org.springframework.boot.loader.archive.JarFileArchive$NestedArchiveIterator" new="org.springframework.boot.loader.archive.d">
+   <method old="adapt(Lorg/springframework/boot/loader/archive/Archive$Entry;)Ljava/lang/Object;" new="OOoOoO" s="265" e="265"/>
+   <method old="adapt(Lorg/springframework/boot/loader/archive/Archive$Entry;)Lorg/springframework/boot/loader/archive/Archive;" new="IIiiiI" s="274" e="277"/>
+   <method old="hasNext()Z" new="hasNext"/>
+   <method old="next()Ljava/lang/Object;" new="next"/>
+   <field old="this$0 Lorg/springframework/boot/loader/archive/JarFileArchive;" new="PPpPPp"/>
+  </class>
+  <class old="com.ruoyi.web.controller.system.SysUserController" new="com.ruoyi.web.controller.system.SysUserController">
+   <method old="add(Lcom/ruoyi/common/core/domain/entity/SysUser;)Lcom/ruoyi/common/core/domain/R;" new="add" s="153" e="165"/>
+   <method old="authRole(Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="authRole" s="244" e="249"/>
+   <method old="changeStatus(Lcom/ruoyi/common/core/domain/entity/SysUser;)Lcom/ruoyi/common/core/domain/R;" new="changeStatus" s="230" e="234"/>
+   <method old="edit(Lcom/ruoyi/common/core/domain/entity/SysUser;)Lcom/ruoyi/common/core/domain/R;" new="edit" s="178" e="189"/>
+   <method old="export(Lcom/ruoyi/common/core/domain/entity/SysUser;Ljavax/servlet/http/HttpServletResponse;)V" new="export" s="91" e="102"/>
+   <method old="getInfo(Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="getInfo" s="129" e="140"/>
+   <method old="importTemplate(Ljavax/servlet/http/HttpServletResponse;)V" new="importTemplate" s="119" e="120"/>
+   <method old="insertAuthRole(Ljava/lang/Long;[Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="insertAuthRole" s="264" e="266"/>
+   <method old="list(Lcom/ruoyi/common/core/domain/entity/SysUser;Lcom/ruoyi/common/core/domain/PageQuery;)Lcom/ruoyi/common/core/page/TableDataInfo;" new="list" s="83" e="83"/>
+   <method old="remove([Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="remove" s="200" e="203"/>
+   <method old="resetPwd(Lcom/ruoyi/common/core/domain/entity/SysUser;)Lcom/ruoyi/common/core/domain/R;" new="resetPwd" s="214" e="217"/>
+   <method old="treeselect(Lcom/ruoyi/common/core/domain/entity/SysDept;)Lcom/ruoyi/common/core/domain/R;" new="treeselect" s="272" e="273"/>
+   <field old="deptService Lcom/ruoyi/system/service/ISysDeptService;" new="D"/>
+   <field old="postService Lcom/ruoyi/system/service/ISysPostService;" new="PppPpp"/>
+   <field old="roleService Lcom/ruoyi/system/service/ISysRoleService;" new="E"/>
+   <field old="userCountLimitListener Lcom/ruoyi/license/listener/UserCountLimitListener;" new="l"/>
+   <field old="userService Lcom/ruoyi/system/service/ISysUserService;" new="h"/>
+  </class>
+  <class old="org.springframework.boot.loader.archive.JarFileArchive" new="org.springframework.boot.loader.archive.JarFileArchive">
+   <method old="close()V" new="close" s="107" e="108"/>
+   <method old="createDirectory(Ljava/nio/file/Path;)V" new="i" s="175" e="176"/>
+   <method old="createFile(Ljava/nio/file/Path;)V" new="XXXxXX" s="179" e="180"/>
+   <method old="createUnpackDirectory(Ljava/nio/file/Path;)Ljava/nio/file/Path;" new="pPpPPp" s="145" e="156"/>
+   <method old="forEach(Ljava/util/function/Consumer;)V" new="forEach"/>
+   <method old="getFileAttributes(Ljava/nio/file/FileSystem;Ljava/util/EnumSet;)[Ljava/nio/file/attribute/FileAttribute;" new="xXXXxX" s="183" e="186"/>
+   <method old="getManifest()Ljava/util/jar/Manifest;" new="getManifest" s="91" e="91"/>
+   <method old="getNestedArchive(Lorg/springframework/boot/loader/archive/Archive$Entry;)Lorg/springframework/boot/loader/archive/Archive;" new="getNestedArchive" s="111" e="120"/>
+   <method old="getNestedArchives(Lorg/springframework/boot/loader/archive/Archive$EntryFilter;)Ljava/util/List;" new="getNestedArchives"/>
+   <method old="getNestedArchives(Lorg/springframework/boot/loader/archive/Archive$EntryFilter;Lorg/springframework/boot/loader/archive/Archive$EntryFilter;)Ljava/util/Iterator;" new="getNestedArchives" s="96" e="96"/>
+   <method old="getTempUnpackDirectory()Ljava/nio/file/Path;" new="oooooO" s="137" e="141"/>
+   <method old="getUnpackedNestedArchive(Ljava/util/jar/JarEntry;)Lorg/springframework/boot/loader/archive/Archive;" new="oOOoOO" s="125" e="133"/>
+   <method old="getUrl()Ljava/net/URL;" new="getUrl" s="83" e="86"/>
+   <method old="isExploded()Z" new="isExploded"/>
+   <method old="iterator()Ljava/util/Iterator;" new="iterator" s="102" e="102"/>
+   <method old="spliterator()Ljava/util/Spliterator;" new="spliterator"/>
+   <method old="toString()Ljava/lang/String;" new="toString" s="192" e="195"/>
+   <method old="unpack(Ljava/util/jar/JarEntry;Ljava/nio/file/Path;)V" new="PPpPPP" s="160" e="172"/>
+   <field old="BUFFER_SIZE I" new="PPppPP"/>
+   <field old="DIRECTORY_PERMISSIONS Ljava/util/EnumSet;" new="E"/>
+   <field old="FILE_PERMISSIONS Ljava/util/EnumSet;" new="f"/>
+   <field old="NO_FILE_ATTRIBUTES [Ljava/nio/file/attribute/FileAttribute;" new="h"/>
+   <field old="UNPACK_MARKER Ljava/lang/String;" new="H"/>
+   <field old="jarFile Lorg/springframework/boot/loader/jar/JarFile;" new="e"/>
+   <field old="tempUnpackDirectory Ljava/nio/file/Path;" new="D"/>
+   <field old="url Ljava/net/URL;" new="l"/>
+  </class>
+  <class old="org.springframework.boot.loader.data.RandomAccessDataFile$1" new="org.springframework.boot.loader.data.k">
+  </class>
+  <class old="org.springframework.boot.loader.jar.CentralDirectoryEndRecord$Zip64End" new="org.springframework.boot.loader.jar.B">
+   <method old="access$200(Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord$Zip64End;)J" new="i" s="154" e="154"/>
+   <method old="access$300(Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord$Zip64End;)J" new="XXXXXx" s="154" e="154"/>
+   <method old="access$400(Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord$Zip64End;Lorg/springframework/boot/loader/data/RandomAccessData;)Lorg/springframework/boot/loader/data/RandomAccessData;" new="xXxXXx" s="154" e="154"/>
+   <method old="access$500(Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord$Zip64End;)I" new="IiIiii" s="154" e="154"/>
+   <method old="getCentralDirectory(Lorg/springframework/boot/loader/data/RandomAccessData;)Lorg/springframework/boot/loader/data/RandomAccessData;" new="ppPppp" s="193" e="193"/>
+   <method old="getNumberOfRecords()I" new="ccHYcZ" s="201" e="201"/>
+   <method old="getSize()J" new="PPPPPp" s="183" e="183"/>
+   <field old="ZIP64_ENDOFF I" new="h"/>
+   <field old="ZIP64_ENDSIZ I" new="e"/>
+   <field old="ZIP64_ENDTOT I" new="H"/>
+   <field old="centralDirectoryLength J" new="E"/>
+   <field old="centralDirectoryOffset J" new="l"/>
+   <field old="locator Lorg/springframework/boot/loader/jar/CentralDirectoryEndRecord$Zip64Locator;" new="D"/>
+   <field old="numberOfRecords I" new="ppppPp"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.StringSequence" new="org.springframework.boot.loader.jar.IIiIII">
+   <method old="charAt(I)C" new="charAt" s="90" e="90"/>
+   <method old="equals(Ljava/lang/Object;)Z" new="equals" s="120" e="138"/>
+   <method old="hashCode()I" new="hashCode" s="143" e="150"/>
+   <method old="indexOf(C)I" new="ooOOoo" s="94" e="94"/>
+   <method old="indexOf(Ljava/lang/String;)I" new="PppPpp" s="98" e="98"/>
+   <method old="indexOf(Ljava/lang/String;I)I" new="ooooOO" s="102" e="102"/>
+   <method old="isEmpty()Z" new="xXXXXX" s="80" e="80"/>
+   <method old="length()I" new="length" s="85" e="85"/>
+   <method old="startsWith(Ljava/lang/String;)Z" new="IIiIII" s="106" e="106"/>
+   <method old="startsWith(Ljava/lang/String;I)Z" new="iiIiII" s="110" e="115"/>
+   <method old="subSequence(I)Lorg/springframework/boot/loader/jar/StringSequence;" new="PpPppP" s="56" e="56"/>
+   <method old="subSequence(II)Ljava/lang/CharSequence;" new="subSequence" s="28" e="28"/>
+   <method old="subSequence(II)Lorg/springframework/boot/loader/jar/StringSequence;" new="KpzwvB" s="61" e="72"/>
+   <method old="toString()Ljava/lang/String;" new="toString" s="155" e="155"/>
+   <field old="end I" new="l"/>
+   <field old="hash I" new="D"/>
+   <field old="source Ljava/lang/String;" new="ppPppp"/>
+   <field old="start I" new="E"/>
+  </class>
+  <class old="com.ruoyi.web.controller.system.SysMenuController" new="com.ruoyi.web.controller.system.SysMenuController">
+   <method old="add(Lcom/ruoyi/common/core/domain/entity/SysMenu;)Lcom/ruoyi/common/core/domain/R;" new="add" s="109" e="114"/>
+   <method old="basetreeselect()Lcom/ruoyi/common/core/domain/R;" new="basetreeselect" s="84" e="85"/>
+   <method old="edit(Lcom/ruoyi/common/core/domain/entity/SysMenu;)Lcom/ruoyi/common/core/domain/R;" new="edit" s="125" e="132"/>
+   <method old="getInfo(Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="getInfo" s="65" e="65"/>
+   <method old="list(Lcom/ruoyi/common/core/domain/entity/SysMenu;)Lcom/ruoyi/common/core/domain/R;" new="list" s="54" e="55"/>
+   <method old="remove(Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="remove" s="143" e="149"/>
+   <method old="roleMenuTreeselect(Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="roleMenuTreeselect" s="94" e="98"/>
+   <method old="treeselect(Lcom/ruoyi/common/core/domain/entity/SysMenu;)Lcom/ruoyi/common/core/domain/R;" new="treeselect" s="74" e="75"/>
+   <field old="menuService Lcom/ruoyi/system/service/ISysMenuService;" new="YkwgwS"/>
+  </class>
+  <class old="org.springframework.boot.loader.PropertiesLauncher" new="org.springframework.boot.loader.PropertiesLauncher">
+   <method old="AllatoriDecryptString(Ljava/lang/String;)Ljava/lang/String;" new="xxxXXX"/>
+   <method old="access$000(Lorg/springframework/boot/loader/PropertiesLauncher;)Ljava/util/List;" new="XXxxXx" s="77" e="77"/>
+   <method old="access$200(Lorg/springframework/boot/loader/PropertiesLauncher;Ljava/lang/String;)Ljava/lang/String;" new="umltes" s="77" e="77"/>
+   <method old="access$300(Lorg/springframework/boot/loader/PropertiesLauncher;Ljava/lang/String;)Ljava/lang/String;" new="i" s="77" e="77"/>
+   <method old="access$400(Lorg/springframework/boot/loader/PropertiesLauncher;)Ljava/io/File;" new="OOoOOO" s="77" e="77"/>
+   <method old="access$500(Lorg/springframework/boot/loader/PropertiesLauncher;Ljava/lang/String;)V" new="xXxxXx" s="77" e="77"/>
+   <method old="access$600()Ljava/lang/String;" new="HUWSjg" s="77" e="77"/>
+   <method old="access$700(Lorg/springframework/boot/loader/PropertiesLauncher;)Lorg/springframework/boot/loader/archive/Archive;" new="PppPpp" s="77" e="77"/>
+   <method old="capitalize(Ljava/lang/String;)Ljava/lang/String;" new="H" s="486" e="486"/>
+   <method old="cleanupPath(Ljava/lang/String;)Ljava/lang/String;" new="i" s="496" e="514"/>
+   <method old="close()V" new="iiIiII" s="518" e="524"/>
+   <method old="createArchive()Lorg/springframework/boot/loader/archive/Archive;" new="createArchive"/>
+   <method old="createClassLoader(Ljava/util/Iterator;)Ljava/lang/ClassLoader;" new="createClassLoader" s="351" e="363"/>
+   <method old="createClassLoader(Ljava/util/List;)Ljava/lang/ClassLoader;" new="createClassLoader"/>
+   <method old="createClassLoader([Ljava/net/URL;)Ljava/lang/ClassLoader;" new="createClassLoader"/>
+   <method old="createMainMethodRunner(Ljava/lang/String;[Ljava/lang/String;Ljava/lang/ClassLoader;)Lorg/springframework/boot/loader/MainMethodRunner;" new="createMainMethodRunner"/>
+   <method old="debug(Ljava/lang/String;)V" new="iiiIII" s="490" e="493"/>
+   <method old="exists(Ljava/net/URL;)Z" new="OhlsWO" s="283" e="303"/>
+   <method old="getArchive()Lorg/springframework/boot/loader/archive/Archive;" new="getArchive"/>
+   <method old="getArgs([Ljava/lang/String;)[Ljava/lang/String;" new="getArgs" s="329" e="337"/>
+   <method old="getClassPathArchives()Ljava/util/List;" new="getClassPathArchives"/>
+   <method old="getClassPathArchivesIterator()Ljava/util/Iterator;" new="getClassPathArchivesIterator" s="456" e="461"/>
+   <method old="getClasspathResource(Ljava/lang/String;)Ljava/io/InputStream;" new="m" s="246" e="251"/>
+   <method old="getFileResource(Ljava/lang/String;)Ljava/io/InputStream;" new="xxXXxx" s="255" e="260"/>
+   <method old="getHomeDirectory()Ljava/io/File;" new="getHomeDirectory" s="164" e="167"/>
+   <method old="getMainClass()Ljava/lang/String;" new="getMainClass" s="342" e="346"/>
+   <method old="getProperty(Ljava/lang/String;)Ljava/lang/String;" new="m" s="395" e="395"/>
+   <method old="getProperty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;" new="i" s="399" e="399"/>
+   <method old="getProperty(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;" new="pPPPpp" s="407" e="450"/>
+   <method old="getPropertyWithDefault(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;" new="IiiIiI" s="403" e="403"/>
+   <method old="getResource(Ljava/lang/String;)Ljava/io/InputStream;" new="d" s="218" e="225"/>
+   <method old="getURLResource(Ljava/lang/String;)Ljava/io/InputStream;" new="i" s="264" e="278"/>
+   <method old="handleUrl(Ljava/lang/String;)Ljava/lang/String;" new="d" s="229" e="238"/>
+   <method old="initializePaths()V" new="i" s="307" e="312"/>
+   <method old="initializeProperties()V" new="m" s="172" e="197"/>
+   <method old="isExploded()Z" new="isExploded"/>
+   <method old="isUrl(Ljava/lang/String;)Z" new="OjkgKB" s="242" e="242"/>
+   <method old="launch([Ljava/lang/String;)V" new="launch"/>
+   <method old="launch([Ljava/lang/String;Ljava/lang/String;Ljava/lang/ClassLoader;)V" new="launch"/>
+   <method old="loadResource(Ljava/io/InputStream;)V" new="IiIiii" s="200" e="215"/>
+   <method old="main([Ljava/lang/String;)V" new="main" s="465" e="468"/>
+   <method old="newClassLoader(Ljava/lang/Class;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/ClassLoader;" new="ItRixY" s="385" e="390"/>
+   <method old="parsePathsProperty(Ljava/lang/String;)Ljava/util/List;" new="ppPPPP" s="315" e="325"/>
+   <method old="toCamelCase(Ljava/lang/CharSequence;)Ljava/lang/String;" new="toCamelCase" s="471" e="482"/>
+   <method old="wrapWithCustomClassLoader(Ljava/lang/ClassLoader;Ljava/lang/String;)Ljava/lang/ClassLoader;" new="IIIIii" s="368" e="379"/>
+   <field old="ARGS Ljava/lang/String;" new="ARGS"/>
+   <field old="CONFIG_LOCATION Ljava/lang/String;" new="CONFIG_LOCATION"/>
+   <field old="CONFIG_NAME Ljava/lang/String;" new="CONFIG_NAME"/>
+   <field old="DEBUG Ljava/lang/String;" new="l"/>
+   <field old="HOME Ljava/lang/String;" new="HOME"/>
+   <field old="MAIN Ljava/lang/String;" new="MAIN"/>
+   <field old="NESTED_ARCHIVE_SEPARATOR Ljava/lang/String;" new="E"/>
+   <field old="NO_PARAMS [Ljava/lang/Class;" new="xXxxXx"/>
+   <field old="NO_URLS [Ljava/net/URL;" new="h"/>
+   <field old="PARENT_ONLY_PARAMS [Ljava/lang/Class;" new="C"/>
+   <field old="PATH Ljava/lang/String;" new="PATH"/>
+   <field old="SET_SYSTEM_PROPERTIES Ljava/lang/String;" new="SET_SYSTEM_PROPERTIES"/>
+   <field old="URLS_AND_PARENT_PARAMS [Ljava/lang/Class;" new="A"/>
+   <field old="WORD_SEPARATOR Ljava/util/regex/Pattern;" new="e"/>
+   <field old="classPathArchives Lorg/springframework/boot/loader/PropertiesLauncher$ClassPathArchives;" new="D"/>
+   <field old="home Ljava/io/File;" new="B"/>
+   <field old="parent Lorg/springframework/boot/loader/archive/Archive;" new="J"/>
+   <field old="paths Ljava/util/List;" new="H"/>
+   <field old="properties Ljava/util/Properties;" new="f"/>
+  </class>
+  <class old="com.ruoyi.web.controller.system.SysBusinessModuleController" new="com.ruoyi.web.controller.system.SysBusinessModuleController">
+   <method old="add(Lcom/ruoyi/system/domain/bo/SysBusinessModuleBo;)Lcom/ruoyi/common/core/domain/R;" new="add" s="104" e="104"/>
+   <method old="edit(Lcom/ruoyi/system/domain/bo/SysBusinessModuleBo;)Lcom/ruoyi/common/core/domain/R;" new="edit" s="116" e="116"/>
+   <method old="export(Lcom/ruoyi/system/domain/bo/SysBusinessModuleBo;Ljavax/servlet/http/HttpServletResponse;)V" new="export" s="72" e="74"/>
+   <method old="getInfo(Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="getInfo" s="85" e="90"/>
+   <method old="list(Lcom/ruoyi/system/domain/bo/SysBusinessModuleBo;Lcom/ruoyi/common/core/domain/PageQuery;)Lcom/ruoyi/common/core/page/TableDataInfo;" new="list" s="61" e="61"/>
+   <method old="remove([Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="remove" s="129" e="129"/>
+   <field old="iSysBusinessModuleService Lcom/ruoyi/system/service/ISysBusinessModuleService;" new="oOOOOO"/>
+   <field old="menuService Lcom/ruoyi/system/service/ISysMenuService;" new="E"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.Bytes" new="org.springframework.boot.loader.jar.XIrhEt">
+   <method old="littleEndianValue([BII)J" new="dPhKCB" s="30" e="34"/>
+  </class>
+  <class old="com.ruoyi.web.controller.system.SysNoticeController" new="com.ruoyi.web.controller.system.SysNoticeController">
+   <method old="add(Lcom/ruoyi/system/domain/SysNotice;)Lcom/ruoyi/common/core/domain/R;" new="add" s="61" e="61"/>
+   <method old="edit(Lcom/ruoyi/system/domain/SysNotice;)Lcom/ruoyi/common/core/domain/R;" new="edit" s="72" e="72"/>
+   <method old="getInfo(Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="getInfo" s="50" e="50"/>
+   <method old="list(Lcom/ruoyi/system/domain/SysNotice;Lcom/ruoyi/common/core/domain/PageQuery;)Lcom/ruoyi/common/core/page/TableDataInfo;" new="list" s="40" e="40"/>
+   <method old="remove([Ljava/lang/Long;)Lcom/ruoyi/common/core/domain/R;" new="remove" s="83" e="83"/>
+   <field old="noticeService Lcom/ruoyi/system/service/ISysNoticeService;" new="xXXxxx"/>
+  </class>
+  <class old="org.springframework.boot.loader.jar.JarFileEntries$EntryIterator" new="org.springframework.boot.loader.jar.E">
+   <method old="hasNext()Z" new="hasNext" s="413" e="414"/>
+   <method old="next()Ljava/lang/Object;" new="next" s="400" e="400"/>
+   <method old="next()Lorg/springframework/boot/loader/jar/JarEntry;" new="iiIiii" s="419" e="425"/>
+   <field old="index I" new="l"/>
+   <field old="this$0 Lorg/springframework/boot/loader/jar/JarFileEntries;" new="XxXxXX"/>
+   <field old="validator Ljava/lang/Runnable;" new="E"/>
+  </class>
+  <sources>
+   <source old="RuoYiApplication.java" new="cb"/>
+   <source old="RuoYiServletInitializer.java" new="wb"/>
+   <source old="UserCountLimitListener.java" new="db"/>
+   <source old="CaptchaController.java" new="tb"/>
+   <source old="CommonController.java" new="kb"/>
+   <source old="CacheController.java" new="gb"/>
+   <source old="SysLogininforController.java" new="eb"/>
+   <source old="SysOperlogController.java" new="mb"/>
+   <source old="SysUserOnlineController.java" new="ib"/>
+   <source old="SysBusinessModuleController.java" new="ba"/>
+   <source old="SysConfigController.java" new="fa"/>
+   <source old="SysDeptController.java" new="ka"/>
+   <source old="SysDictDataController.java" new="za"/>
+   <source old="SysDictTypeController.java" new="ga"/>
+   <source old="SysIndexController.java" new="wa"/>
+   <source old="SysLoginController.java" new="ca"/>
+   <source old="SysMenuController.java" new="va"/>
+   <source old="SysNoticeController.java" new="xa"/>
+   <source old="SysOssConfigController.java" new="ia"/>
+   <source old="SysOssController.java" new="da"/>
+   <source old="SysPostController.java" new="ma"/>
+   <source old="SysProfileController.java" new="aa"/>
+   <source old="SysRegisterController.java" new="ta"/>
+   <source old="SysRoleController.java" new="ja"/>
+   <source old="SysTenantController.java" new="sa"/>
+   <source old="SysUserController.java" new="ua"/>
+   <source old="ClassPathIndexFile.java" new="pa"/>
+   <source old="JarLauncher.java" new="ra"/>
+   <source old="LaunchedURLClassLoader.java" new="ya"/>
+   <source old="MainMethodRunner.java" new="ha"/>
+   <source old="PropertiesLauncher.java" new="ea"/>
+   <source old="WarLauncher.java" new="qa"/>
+   <source old="ExecutableArchiveLauncher.java" new="oa"/>
+   <source old="Launcher.java" new="la"/>
+   <source old="ExplodedArchive.java" new="na"/>
+   <source old="JarFileArchive.java" new="r"/>
+   <source old="RandomAccessDataFile.java" new="m"/>
+   <source old="AsciiBytes.java" new="k"/>
+   <source old="Bytes.java" new="a"/>
+   <source old="CentralDirectoryEndRecord.java" new="i"/>
+   <source old="CentralDirectoryFileHeader.java" new="o"/>
+   <source old="CentralDirectoryParser.java" new="w"/>
+   <source old="Handler.java" new="n"/>
+   <source old="JarEntry.java" new="b"/>
+   <source old="JarEntryCertification.java" new="u"/>
+   <source old="JarFile.java" new="x"/>
+   <source old="JarFileWrapper.java" new="l"/>
+   <source old="AbstractJarFile.java" new="z"/>
+   <source old="JarURLConnection.java" new="y"/>
+   <source old="StringSequence.java" new="q"/>
+   <source old="ZipInflaterInputStream.java" new="j"/>
+   <source old="JarModeLauncher.java" new="d"/>
+   <source old="TestJarMode.java" new="f"/>
+   <source old="SystemPropertyUtils.java" new="s"/>
+   <source old="Archive.java" new="g"/>
+   <source old="RandomAccessData.java" new="t"/>
+   <source old="FileHeader.java" new="p"/>
+   <source old="JarEntryFilter.java" new="e"/>
+   <source old="CentralDirectoryVisitor.java" new="v"/>
+   <source old="JarFileEntries.java" new="h"/>
+   <source old="JarMode.java" new="c"/>
+  </sources>
+  <lines>
+   <line l="42"/>
+   <line l="131"/>
+   <line l="599"/>
+   <line l="531"/>
+   <line l="642"/>
+   <line l="381"/>
+   <line l="633"/>
+   <line l="85"/>
+   <line l="510"/>
+   <line l="124"/>
+   <line l="483"/>
+   <line l="586"/>
+   <line l="142"/>
+   <line l="260"/>
+   <line l="121"/>
+   <line l="367"/>
+   <line l="526"/>
+   <line l="361"/>
+   <line l="308"/>
+   <line l="101"/>
+   <line l="62"/>
+   <line l="179"/>
+   <line l="409"/>
+   <line l="621"/>
+   <line l="596"/>
+   <line l="619"/>
+   <line l="86"/>
+   <line l="33"/>
+   <line l="186"/>
+   <line l="270"/>
+   <line l="13"/>
+   <line l="163"/>
+   <line l="220"/>
+   <line l="106"/>
+   <line l="306"/>
+   <line l="156"/>
+   <line l="289"/>
+   <line l="402"/>
+   <line l="562"/>
+   <line l="334"/>
+   <line l="486"/>
+   <line l="4"/>
+   <line l="83"/>
+   <line l="199"/>
+   <line l="374"/>
+   <line l="412"/>
+   <line l="360"/>
+   <line l="609"/>
+   <line l="455"/>
+   <line l="597"/>
+   <line l="54"/>
+   <line l="538"/>
+   <line l="550"/>
+   <line l="388"/>
+   <line l="49"/>
+   <line l="535"/>
+   <line l="87"/>
+   <line l="613"/>
+   <line l="200"/>
+   <line l="301"/>
+   <line l="591"/>
+   <line l="428"/>
+   <line l="618"/>
+   <line l="581"/>
+   <line l="168"/>
+   <line l="421"/>
+   <line l="73"/>
+   <line l="386"/>
+   <line l="408"/>
+   <line l="0"/>
+   <line l="614"/>
+   <line l="278"/>
+   <line l="267"/>
+   <line l="246"/>
+   <line l="433"/>
+   <line l="174"/>
+   <line l="605"/>
+   <line l="321"/>
+   <line l="160"/>
+   <line l="206"/>
+   <line l="625"/>
+   <line l="208"/>
+   <line l="566"/>
+   <line l="274"/>
+   <line l="489"/>
+   <line l="217"/>
+   <line l="293"/>
+   <line l="211"/>
+   <line l="198"/>
+   <line l="234"/>
+   <line l="327"/>
+   <line l="594"/>
+   <line l="350"/>
+   <line l="64"/>
+   <line l="359"/>
+   <line l="9"/>
+   <line l="322"/>
+   <line l="96"/>
+   <line l="180"/>
+   <line l="458"/>
+   <line l="21"/>
+   <line l="77"/>
+   <line l="571"/>
+   <line l="178"/>
+   <line l="135"/>
+   <line l="530"/>
+   <line l="187"/>
+   <line l="173"/>
+   <line l="411"/>
+   <line l="418"/>
+   <line l="441"/>
+   <line l="626"/>
+   <line l="294"/>
+   <line l="533"/>
+   <line l="161"/>
+   <line l="275"/>
+   <line l="255"/>
+   <line l="254"/>
+   <line l="376"/>
+   <line l="202"/>
+   <line l="508"/>
+   <line l="27"/>
+   <line l="257"/>
+   <line l="520"/>
+   <line l="363"/>
+   <line l="512"/>
+   <line l="231"/>
+   <line l="127"/>
+   <line l="517"/>
+   <line l="123"/>
+   <line l="232"/>
+   <line l="501"/>
+   <line l="299"/>
+   <line l="35"/>
+   <line l="102"/>
+   <line l="8"/>
+   <line l="564"/>
+   <line l="515"/>
+   <line l="522"/>
+   <line l="404"/>
+   <line l="277"/>
+   <line l="557"/>
+   <line l="528"/>
+   <line l="556"/>
+   <line l="81"/>
+   <line l="423"/>
+   <line l="403"/>
+   <line l="606"/>
+   <line l="60"/>
+   <line l="57"/>
+   <line l="492"/>
+   <line l="268"/>
+   <line l="457"/>
+   <line l="256"/>
+   <line l="568"/>
+   <line l="607"/>
+   <line l="521"/>
+   <line l="631"/>
+   <line l="66"/>
+   <line l="333"/>
+   <line l="477"/>
+   <line l="569"/>
+   <line l="534"/>
+   <line l="536"/>
+   <line l="166"/>
+   <line l="242"/>
+   <line l="507"/>
+   <line l="449"/>
+   <line l="16"/>
+   <line l="484"/>
+   <line l="537"/>
+   <line l="69"/>
+   <line l="518"/>
+   <line l="137"/>
+   <line l="548"/>
+   <line l="413"/>
+   <line l="407"/>
+   <line l="97"/>
+   <line l="450"/>
+   <line l="319"/>
+   <line l="541"/>
+   <line l="157"/>
+   <line l="3"/>
+   <line l="394"/>
+   <line l="203"/>
+   <line l="446"/>
+   <line l="314"/>
+   <line l="188"/>
+   <line l="346"/>
+   <line l="558"/>
+   <line l="410"/>
+   <line l="469"/>
+   <line l="75"/>
+   <line l="25"/>
+   <line l="171"/>
+   <line l="95"/>
+   <line l="323"/>
+   <line l="167"/>
+   <line l="438"/>
+   <line l="250"/>
+   <line l="196"/>
+   <line l="228"/>
+   <line l="575"/>
+   <line l="91"/>
+   <line l="5"/>
+   <line l="339"/>
+   <line l="454"/>
+   <line l="475"/>
+   <line l="172"/>
+   <line l="561"/>
+   <line l="74"/>
+   <line l="500"/>
+   <line l="307"/>
+   <line l="326"/>
+   <line l="305"/>
+   <line l="513"/>
+   <line l="467"/>
+   <line l="207"/>
+   <line l="612"/>
+   <line l="610"/>
+   <line l="490"/>
+   <line l="466"/>
+   <line l="302"/>
+   <line l="417"/>
+   <line l="401"/>
+   <line l="444"/>
+   <line l="34"/>
+   <line l="264"/>
+   <line l="583"/>
+   <line l="58"/>
+   <line l="592"/>
+   <line l="128"/>
+   <line l="545"/>
+   <line l="349"/>
+   <line l="204"/>
+   <line l="65"/>
+   <line l="565"/>
+   <line l="330"/>
+   <line l="622"/>
+   <line l="470"/>
+   <line l="629"/>
+   <line l="310"/>
+   <line l="218"/>
+   <line l="210"/>
+   <line l="11"/>
+   <line l="499"/>
+   <line l="30"/>
+   <line l="286"/>
+   <line l="464"/>
+   <line l="112"/>
+   <line l="181"/>
+   <line l="82"/>
+   <line l="149"/>
+   <line l="456"/>
+   <line l="623"/>
+   <line l="130"/>
+   <line l="154"/>
+   <line l="602"/>
+   <line l="341"/>
+   <line l="462"/>
+   <line l="46"/>
+   <line l="56"/>
+   <line l="555"/>
+   <line l="48"/>
+   <line l="219"/>
+   <line l="384"/>
+   <line l="183"/>
+   <line l="273"/>
+   <line l="600"/>
+   <line l="284"/>
+   <line l="311"/>
+   <line l="313"/>
+   <line l="400"/>
+   <line l="639"/>
+   <line l="110"/>
+   <line l="2"/>
+   <line l="93"/>
+   <line l="355"/>
+   <line l="424"/>
+   <line l="320"/>
+   <line l="249"/>
+   <line l="377"/>
+   <line l="479"/>
+   <line l="84"/>
+   <line l="345"/>
+   <line l="41"/>
+   <line l="358"/>
+   <line l="298"/>
+   <line l="574"/>
+   <line l="436"/>
+   <line l="23"/>
+   <line l="29"/>
+   <line l="422"/>
+   <line l="392"/>
+   <line l="281"/>
+   <line l="539"/>
+   <line l="547"/>
+   <line l="192"/>
+   <line l="317"/>
+   <line l="601"/>
+   <line l="215"/>
+   <line l="126"/>
+   <line l="598"/>
+   <line l="216"/>
+   <line l="519"/>
+   <line l="7"/>
+   <line l="328"/>
+   <line l="237"/>
+   <line l="148"/>
+   <line l="201"/>
+   <line l="134"/>
+   <line l="452"/>
+   <line l="357"/>
+   <line l="383"/>
+   <line l="494"/>
+   <line l="546"/>
+   <line l="71"/>
+   <line l="352"/>
+   <line l="405"/>
+   <line l="315"/>
+   <line l="380"/>
+   <line l="14"/>
+   <line l="628"/>
+   <line l="373"/>
+   <line l="147"/>
+   <line l="141"/>
+   <line l="223"/>
+   <line l="491"/>
+   <line l="170"/>
+   <line l="32"/>
+   <line l="443"/>
+   <line l="169"/>
+   <line l="144"/>
+   <line l="434"/>
+   <line l="353"/>
+   <line l="37"/>
+   <line l="140"/>
+   <line l="527"/>
+   <line l="222"/>
+   <line l="396"/>
+   <line l="419"/>
+   <line l="67"/>
+   <line l="99"/>
+   <line l="213"/>
+   <line l="584"/>
+   <line l="362"/>
+   <line l="162"/>
+   <line l="287"/>
+   <line l="391"/>
+   <line l="158"/>
+   <line l="563"/>
+   <line l="488"/>
+   <line l="248"/>
+   <line l="143"/>
+   <line l="431"/>
+   <line l="290"/>
+   <line l="615"/>
+   <line l="608"/>
+   <line l="356"/>
+   <line l="451"/>
+   <line l="632"/>
+   <line l="241"/>
+   <line l="175"/>
+   <line l="92"/>
+   <line l="150"/>
+   <line l="390"/>
+   <line l="603"/>
+   <line l="230"/>
+   <line l="98"/>
+   <line l="12"/>
+   <line l="398"/>
+   <line l="427"/>
+   <line l="261"/>
+   <line l="540"/>
+   <line l="448"/>
+   <line l="247"/>
+   <line l="221"/>
+   <line l="39"/>
+   <line l="193"/>
+   <line l="89"/>
+   <line l="511"/>
+   <line l="272"/>
+   <line l="155"/>
+   <line l="227"/>
+   <line l="582"/>
+   <line l="114"/>
+   <line l="389"/>
+   <line l="616"/>
+   <line l="480"/>
+   <line l="19"/>
+   <line l="229"/>
+   <line l="497"/>
+   <line l="325"/>
+   <line l="329"/>
+   <line l="122"/>
+   <line l="17"/>
+   <line l="643"/>
+   <line l="593"/>
+   <line l="366"/>
+   <line l="387"/>
+   <line l="45"/>
+   <line l="300"/>
+   <line l="588"/>
+   <line l="393"/>
+   <line l="159"/>
+   <line l="382"/>
+   <line l="269"/>
+   <line l="498"/>
+   <line l="100"/>
+   <line l="258"/>
+   <line l="465"/>
+   <line l="104"/>
+   <line l="578"/>
+   <line l="425"/>
+   <line l="282"/>
+   <line l="399"/>
+   <line l="406"/>
+   <line l="636"/>
+   <line l="567"/>
+   <line l="276"/>
+   <line l="506"/>
+   <line l="20"/>
+   <line l="190"/>
+   <line l="481"/>
+   <line l="63"/>
+   <line l="447"/>
+   <line l="523"/>
+   <line l="415"/>
+   <line l="292"/>
+   <line l="525"/>
+   <line l="40"/>
+   <line l="79"/>
+   <line l="416"/>
+   <line l="495"/>
+   <line l="324"/>
+   <line l="627"/>
+   <line l="482"/>
+   <line l="576"/>
+   <line l="635"/>
+   <line l="318"/>
+   <line l="195"/>
+   <line l="243"/>
+   <line l="611"/>
+   <line l="554"/>
+   <line l="624"/>
+   <line l="191"/>
+   <line l="370"/>
+   <line l="543"/>
+   <line l="238"/>
+   <line l="468"/>
+   <line l="113"/>
+   <line l="164"/>
+   <line l="266"/>
+   <line l="551"/>
+   <line l="107"/>
+   <line l="471"/>
+   <line l="375"/>
+   <line l="316"/>
+   <line l="194"/>
+   <line l="630"/>
+   <line l="309"/>
+   <line l="244"/>
+   <line l="378"/>
+   <line l="68"/>
+   <line l="429"/>
+   <line l="304"/>
+   <line l="331"/>
+   <line l="473"/>
+   <line l="544"/>
+   <line l="50"/>
+   <line l="111"/>
+   <line l="115"/>
+   <line l="348"/>
+   <line l="240"/>
+   <line l="280"/>
+   <line l="460"/>
+   <line l="342"/>
+   <line l="43"/>
+   <line l="461"/>
+   <line l="638"/>
+   <line l="24"/>
+   <line l="262"/>
+   <line l="76"/>
+   <line l="271"/>
+   <line l="176"/>
+   <line l="426"/>
+   <line l="351"/>
+   <line l="430"/>
+   <line l="226"/>
+   <line l="487"/>
+   <line l="152"/>
+   <line l="385"/>
+   <line l="337"/>
+   <line l="369"/>
+   <line l="133"/>
+   <line l="212"/>
+   <line l="354"/>
+   <line l="420"/>
+   <line l="94"/>
+   <line l="132"/>
+   <line l="637"/>
+   <line l="395"/>
+   <line l="312"/>
+   <line l="182"/>
+   <line l="579"/>
+   <line l="347"/>
+   <line l="70"/>
+   <line l="559"/>
+   <line l="397"/>
+   <line l="493"/>
+   <line l="303"/>
+   <line l="514"/>
+   <line l="295"/>
+   <line l="439"/>
+   <line l="437"/>
+   <line l="146"/>
+   <line l="80"/>
+   <line l="552"/>
+   <line l="55"/>
+   <line l="509"/>
+   <line l="595"/>
+   <line l="15"/>
+   <line l="336"/>
+   <line l="503"/>
+   <line l="105"/>
+   <line l="118"/>
+   <line l="297"/>
+   <line l="542"/>
+   <line l="259"/>
+   <line l="239"/>
+   <line l="263"/>
+   <line l="6"/>
+   <line l="36"/>
+   <line l="505"/>
+   <line l="368"/>
+   <line l="524"/>
+   <line l="265"/>
+   <line l="235"/>
+   <line l="47"/>
+   <line l="288"/>
+   <line l="590"/>
+   <line l="364"/>
+   <line l="88"/>
+   <line l="245"/>
+   <line l="153"/>
+   <line l="572"/>
+   <line l="51"/>
+   <line l="474"/>
+   <line l="129"/>
+   <line l="634"/>
+   <line l="620"/>
+   <line l="549"/>
+   <line l="26"/>
+   <line l="587"/>
+   <line l="136"/>
+   <line l="504"/>
+   <line l="151"/>
+   <line l="18"/>
+   <line l="485"/>
+   <line l="432"/>
+   <line l="617"/>
+   <line l="116"/>
+   <line l="414"/>
+   <line l="184"/>
+   <line l="44"/>
+   <line l="214"/>
+   <line l="253"/>
+   <line l="440"/>
+   <line l="560"/>
+   <line l="291"/>
+   <line l="109"/>
+   <line l="252"/>
+   <line l="640"/>
+   <line l="343"/>
+   <line l="31"/>
+   <line l="371"/>
+   <line l="145"/>
+   <line l="372"/>
+   <line l="340"/>
+   <line l="53"/>
+   <line l="604"/>
+   <line l="570"/>
+   <line l="1"/>
+   <line l="103"/>
+   <line l="577"/>
+   <line l="516"/>
+   <line l="283"/>
+   <line l="335"/>
+   <line l="435"/>
+   <line l="72"/>
+   <line l="580"/>
+   <line l="332"/>
+   <line l="296"/>
+   <line l="120"/>
+   <line l="496"/>
+   <line l="90"/>
+   <line l="442"/>
+   <line l="338"/>
+   <line l="476"/>
+   <line l="224"/>
+   <line l="52"/>
+   <line l="139"/>
+   <line l="644"/>
+   <line l="165"/>
+   <line l="478"/>
+   <line l="585"/>
+   <line l="59"/>
+   <line l="285"/>
+   <line l="10"/>
+   <line l="78"/>
+   <line l="453"/>
+   <line l="589"/>
+   <line l="138"/>
+   <line l="459"/>
+   <line l="205"/>
+   <line l="108"/>
+   <line l="344"/>
+   <line l="472"/>
+   <line l="445"/>
+   <line l="279"/>
+   <line l="365"/>
+   <line l="28"/>
+   <line l="225"/>
+   <line l="38"/>
+   <line l="119"/>
+   <line l="209"/>
+   <line l="177"/>
+   <line l="233"/>
+   <line l="61"/>
+   <line l="573"/>
+   <line l="197"/>
+   <line l="529"/>
+   <line l="502"/>
+   <line l="185"/>
+   <line l="236"/>
+   <line l="463"/>
+   <line l="251"/>
+   <line l="379"/>
+   <line l="189"/>
+   <line l="532"/>
+   <line l="117"/>
+   <line l="553"/>
+   <line l="125"/>
+   <line l="22"/>
+   <line l="641"/>
+   <line l="843"/>
+   <line l="724"/>
+   <line l="885"/>
+   <line l="784"/>
+   <line l="856"/>
+   <line l="659"/>
+   <line l="727"/>
+   <line l="661"/>
+   <line l="836"/>
+   <line l="651"/>
+   <line l="825"/>
+   <line l="815"/>
+   <line l="730"/>
+   <line l="729"/>
+   <line l="790"/>
+   <line l="759"/>
+   <line l="719"/>
+   <line l="718"/>
+   <line l="832"/>
+   <line l="677"/>
+   <line l="756"/>
+   <line l="754"/>
+   <line l="867"/>
+   <line l="706"/>
+   <line l="866"/>
+   <line l="818"/>
+   <line l="820"/>
+   <line l="880"/>
+   <line l="731"/>
+   <line l="765"/>
+   <line l="713"/>
+   <line l="777"/>
+   <line l="650"/>
+   <line l="778"/>
+   <line l="689"/>
+   <line l="847"/>
+   <line l="654"/>
+   <line l="707"/>
+   <line l="745"/>
+   <line l="841"/>
+   <line l="831"/>
+   <line l="871"/>
+   <line l="791"/>
+   <line l="763"/>
+   <line l="853"/>
+   <line l="821"/>
+   <line l="766"/>
+   <line l="881"/>
+   <line l="809"/>
+   <line l="774"/>
+   <line l="682"/>
+   <line l="743"/>
+   <line l="828"/>
+   <line l="692"/>
+   <line l="797"/>
+   <line l="668"/>
+   <line l="700"/>
+   <line l="855"/>
+   <line l="783"/>
+   <line l="645"/>
+   <line l="702"/>
+   <line l="833"/>
+   <line l="649"/>
+   <line l="704"/>
+   <line l="829"/>
+   <line l="740"/>
+   <line l="883"/>
+   <line l="736"/>
+   <line l="665"/>
+   <line l="772"/>
+   <line l="824"/>
+   <line l="732"/>
+   <line l="817"/>
+   <line l="801"/>
+   <line l="697"/>
+   <line l="811"/>
+   <line l="726"/>
+   <line l="781"/>
+   <line l="742"/>
+   <line l="870"/>
+   <line l="679"/>
+   <line l="712"/>
+   <line l="721"/>
+   <line l="877"/>
+   <line l="869"/>
+   <line l="695"/>
+   <line l="851"/>
+   <line l="652"/>
+   <line l="782"/>
+   <line l="886"/>
+   <line l="671"/>
+   <line l="769"/>
+   <line l="773"/>
+   <line l="716"/>
+   <line l="776"/>
+   <line l="837"/>
+   <line l="708"/>
+   <line l="840"/>
+   <line l="699"/>
+   <line l="830"/>
+   <line l="864"/>
+   <line l="663"/>
+   <line l="844"/>
+   <line l="858"/>
+   <line l="646"/>
+   <line l="761"/>
+   <line l="750"/>
+   <line l="758"/>
+   <line l="685"/>
+   <line l="850"/>
+   <line l="889"/>
+   <line l="767"/>
+   <line l="813"/>
+   <line l="648"/>
+   <line l="674"/>
+   <line l="812"/>
+   <line l="675"/>
+   <line l="805"/>
+   <line l="735"/>
+   <line l="852"/>
+   <line l="701"/>
+   <line l="749"/>
+   <line l="785"/>
+   <line l="854"/>
+   <line l="842"/>
+   <line l="819"/>
+   <line l="710"/>
+   <line l="734"/>
+   <line l="834"/>
+   <line l="738"/>
+   <line l="660"/>
+   <line l="715"/>
+   <line l="709"/>
+   <line l="687"/>
+   <line l="755"/>
+   <line l="768"/>
+   <line l="807"/>
+   <line l="737"/>
+   <line l="739"/>
+   <line l="683"/>
+   <line l="717"/>
+   <line l="857"/>
+   <line l="800"/>
+   <line l="753"/>
+   <line l="839"/>
+   <line l="882"/>
+   <line l="771"/>
+   <line l="684"/>
+   <line l="849"/>
+   <line l="741"/>
+   <line l="860"/>
+   <line l="703"/>
+   <line l="874"/>
+   <line l="662"/>
+   <line l="676"/>
+   <line l="823"/>
+   <line l="720"/>
+   <line l="725"/>
+   <line l="861"/>
+   <line l="873"/>
+   <line l="764"/>
+   <line l="838"/>
+   <line l="875"/>
+   <line l="786"/>
+   <line l="762"/>
+   <line l="878"/>
+   <line l="822"/>
+   <line l="859"/>
+   <line l="803"/>
+   <line l="814"/>
+   <line l="751"/>
+   <line l="802"/>
+   <line l="799"/>
+   <line l="887"/>
+   <line l="686"/>
+   <line l="681"/>
+   <line l="804"/>
+   <line l="711"/>
+   <line l="728"/>
+   <line l="672"/>
+   <line l="863"/>
+   <line l="714"/>
+   <line l="747"/>
+   <line l="748"/>
+   <line l="770"/>
+   <line l="752"/>
+   <line l="865"/>
+   <line l="723"/>
+   <line l="879"/>
+   <line l="872"/>
+   <line l="670"/>
+   <line l="788"/>
+   <line l="780"/>
+   <line l="760"/>
+   <line l="693"/>
+   <line l="688"/>
+   <line l="666"/>
+   <line l="862"/>
+   <line l="746"/>
+   <line l="673"/>
+   <line l="669"/>
+   <line l="757"/>
+   <line l="705"/>
+   <line l="655"/>
+   <line l="806"/>
+   <line l="678"/>
+   <line l="653"/>
+   <line l="794"/>
+   <line l="868"/>
+   <line l="816"/>
+   <line l="827"/>
+   <line l="848"/>
+   <line l="657"/>
+   <line l="698"/>
+   <line l="690"/>
+   <line l="733"/>
+   <line l="775"/>
+   <line l="810"/>
+   <line l="796"/>
+   <line l="691"/>
+   <line l="793"/>
+   <line l="789"/>
+   <line l="779"/>
+   <line l="888"/>
+   <line l="826"/>
+   <line l="787"/>
+   <line l="680"/>
+   <line l="808"/>
+   <line l="744"/>
+   <line l="658"/>
+   <line l="835"/>
+   <line l="795"/>
+   <line l="845"/>
+   <line l="798"/>
+   <line l="696"/>
+   <line l="876"/>
+   <line l="647"/>
+   <line l="667"/>
+   <line l="664"/>
+   <line l="884"/>
+   <line l="722"/>
+   <line l="846"/>
+   <line l="694"/>
+   <line l="656"/>
+   <line l="792"/>
+  </lines>
+ </mapping>
+</allatori>

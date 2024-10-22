@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysUserMapper">
+
+    <resultMap type="SysUser" id="SysUserResult">
+        <id property="userId" column="user_id"/>
+        <result property="userName" column="user_name"/>
+        <result property="nickName" column="nick_name"/>
+        <result property="userType" column="user_type"/>
+        <result property="email" column="email"/>
+        <result property="phonenumber" column="phonenumber"/>
+        <result property="sex" column="sex"/>
+        <result property="avatar" column="avatar"/>
+        <result property="password" column="password"/>
+        <result property="status" column="status"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="loginIp" column="login_ip"/>
+        <result property="loginDate" column="login_date"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="remark" column="remark"/>
+        <result property="tenantId" column="tenant_id"/>
+        <result property="secretLevel" column="secret_level"/>
+        <result property="jobNo" column="job_no"/>
+        <result property="passwordChange" column="password_change"/>
+        <result property="config" column="config"/>
+        <result property="resetPasswordTime" column="reset_password_time"/>
+        <result property="tenantAdmin" column="tenant_admin"/>
+        <result property="systemAdmin" column="system_admin"/>
+        <collection property="roles" javaType="java.util.List" resultMap="RoleResult"/>
+    </resultMap>
+
+    <resultMap id="deptResult" type="SysDept">
+        <id property="deptId" column="dept_id"/>
+        <result property="parentId" column="parent_id"/>
+        <result property="deptName" column="dept_name"/>
+        <result property="ancestors" column="ancestors"/>
+        <result property="orderNum" column="order_num"/>
+        <result property="leader" column="leader"/>
+        <result property="status" column="dept_status"/>
+    </resultMap>
+
+    <resultMap id="RoleResult" type="SysRole">
+        <id property="roleId" column="role_id"/>
+        <result property="roleName" column="role_name"/>
+        <result property="roleKey" column="role_key"/>
+        <result property="roleSort" column="role_sort"/>
+        <result property="dataScope" column="data_scope"/>
+        <result property="status" column="role_status"/>
+        <result property="draftPermission" column="draft_permission"/>
+        <result property="contractPermission" column="contract_permission"/>
+        <result property="dashboardPermission" column="dashboard_permission"/>
+        <result property="collabPermission" column="collab_permission"/>
+        <result property="ledgerPermission" column="ledger_permission"/>
+        <result property="stampPermission" column="stamp_permission"/>
+        <result property="planPermission" column="plan_permission"/>
+        <result property="comparePermission" column="compare_permission"/>
+        <result property="partnerPermission" column="partner_permission"/>
+        <result property="workPermission" column="work_permission"/>
+    </resultMap>
+
+    <sql id="selectUserVo">
+        select u.user_id,
+               u.user_name,
+               u.nick_name,
+               u.user_type,
+               u.email,
+               u.avatar,
+               u.phonenumber,
+               u.password,
+               u.sex,
+               u.status,
+               u.del_flag,
+               u.login_ip,
+               u.login_date,
+               u.create_by,
+               u.create_time,
+               u.remark,
+               u.tenant_id,
+               u.tenant_admin,
+               u.system_admin,
+               u.secret_level,
+               u.config,
+               u.job_no,
+               u.password_change,
+               u.reset_password_time,
+               r.role_id,
+               r.role_name,
+               r.role_key,
+               r.role_sort,
+               r.data_scope,
+               r.status as role_status,
+               r.draft_permission,
+               r.contract_permission,
+               r.dashboard_permission,
+               r.collab_permission,
+               r.ledger_permission,
+               r.stamp_permission,
+               r.plan_permission,
+               r.compare_permission,
+               r.partner_permission,
+               r.work_permission
+        from sys_user u
+            left join sys_user_role sur on u.user_id = sur.user_id
+            left join sys_role r on r.role_id = sur.role_id
+    </sql>
+
+    <select id="selectPageUserList" resultMap="SysUserResult">
+        select u.user_id,u.tenant_id,
+        u.tenant_admin,
+        u.secret_level,
+        u.config,
+        u.system_admin, u.nick_name, u.user_name, u.email, u.avatar, u.phonenumber, u.sex,
+        u.status, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark from
+        sys_user u
+        ${ew.getCustomSqlSegment}
+    </select>
+    
+    <select id="selectPageUserListWithP" resultMap="SysUserResult">
+        select u.user_id,u.tenant_id,
+        u.tenant_admin,
+        u.secret_level,
+        u.config,
+        u.system_admin, u.nick_name, u.user_name, u.email, u.avatar, u.phonenumber, u.sex,
+        u.status, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark from
+        sys_user u
+        ${ew.getCustomSqlSegment}
+    </select>
+
+    <select id="selectUserList" resultMap="SysUserResult">
+        select u.user_id, u.secret_level, u.config, u.nick_name, u.user_name, u.email, u.avatar, u.phonenumber, u.sex,
+        u.status, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark from
+        sys_user u
+        ${ew.getCustomSqlSegment}
+    </select>
+
+    <select id="selectAllocatedList" resultMap="SysUserResult">
+        select distinct u.user_id, u.secret_level, u.config, u.user_name, u.nick_name, u.email, u.phonenumber, u.status, u.create_time
+        from sys_user u
+             left join sys_user_role sur on u.user_id = sur.user_id
+             left join sys_role r on r.role_id = sur.role_id
+        ${ew.getCustomSqlSegment}
+    </select>
+
+    <select id="selectUnallocatedList" resultMap="SysUserResult">
+        select distinct u.user_id, u.secret_level, u.config, u.user_name, u.nick_name, u.email, u.phonenumber, u.status, u.create_time
+        from sys_user u
+             left join sys_user_role sur on u.user_id = sur.user_id
+             left join sys_role r on r.role_id = sur.role_id
+        ${ew.getCustomSqlSegment}
+    </select>
+
+    <select id="selectUserByUserName" parameterType="String" resultMap="SysUserResult">
+        <include refid="selectUserVo"/>
+        where u.del_flag = '0' and u.user_name = #{userName}
+    </select>
+
+    <select id="selectUserByPhonenumber" parameterType="String" resultMap="SysUserResult">
+        <include refid="selectUserVo"/>
+        where u.del_flag = '0' and u.phonenumber = #{phonenumber}
+    </select>
+
+    <select id="selectUserById" parameterType="Long" resultMap="SysUserResult">
+        <include refid="selectUserVo"/>
+        where u.del_flag = '0' and u.user_id = #{userId}
+    </select>
+
+	<select id="selectUserByUserNameAndTenantId" parameterType="map"
+		resultMap="SysUserResult">
+		<include refid="selectUserVo" />
+		where u.del_flag = '0' and u.user_name = #{userName} and u.tenant_id =
+		#{tenantId}
+	</select>
+	<update id="updateBatchByTenantIds"
+		parameterType="java.util.List">
+		update sys_user set del_flag = '2' where tenant_id in
+		(select tenant_id
+		from sys_tenant where id in
+		<foreach collection="tenantIds" open="(" close=")"
+			item="tenantId" separator=",">
+			#{tenantId}
+		</foreach>
+		)
+		and del_flag = '0'
+	</update>
+
+	<update id="updateTenantAdminByUserId" parameterType="SysUser">
+		update sys_user u
+		<trim prefix="set" suffixOverrides=",">
+			<if test="tenantAdmin!=null">
+				u.tenant_admin = #{tenantAdmin},
+			</if>
+			<if test="userName!=null">
+				u.user_name = #{userName},
+			</if>
+			<if test="nickName!=null">
+				u.nick_name = #{nickName},
+			</if>
+			<if test="phonenumber!=null">
+				u.phonenumber = #{phonenumber}
+			</if>
+		</trim>
+		where u.del_flag = '0' and u.user_id = #{userId}
+	</update>
+	
+	<select id="selectUserListByRoleKey" parameterType="String" resultMap="SysUserResult">
+		select * from sys_user where user_id in ( select user_id from sys_user_role where role_id = ( select role_id from sys_role where role_key = #{roleKey} and tenant_id = #{tenantId} ) )
+		and del_flag = '0'
+	</select>
+</mapper>
