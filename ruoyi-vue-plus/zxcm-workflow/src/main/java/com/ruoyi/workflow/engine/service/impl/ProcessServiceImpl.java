@@ -291,8 +291,6 @@ public class ProcessServiceImpl implements IProcessService {
 
 		//查询所有已经删除的合同，已经删除的合同不显示待办已办任务
 		List<String> instanceIds1 = contractDraftMapper.selectDeleteAuditInstanceIds();
-		List<String> instanceIds2 = contractDraftMapper.selectDeleteChangeInstanceIds();
-		instanceIds1.addAll(instanceIds2);
 		query.setExcludeInstanceId(instanceIds1);
 
 		PageHelper.startPage(query.getPageNum(), query.getPageSize());
@@ -429,8 +427,6 @@ public class ProcessServiceImpl implements IProcessService {
        
 		//查询所有已经删除的合同，已经删除的合同不显示待办已办任务
 		List<String> instanceIds1 = contractDraftMapper.selectDeleteAuditInstanceIds();
-		List<String> instanceIds2 = contractDraftMapper.selectDeleteChangeInstanceIds();
-		instanceIds1.addAll(instanceIds2);
 		query.setExcludeInstanceId(instanceIds1);
 
 		PageHelper.startPage(query.getPageNum(), query.getPageSize());
@@ -526,28 +522,23 @@ public class ProcessServiceImpl implements IProcessService {
 				||StringUtils.isNotEmpty(vo.getContractName())) {
 			
 			String audit_form_sql = "select instance_id from contract_audit_form where instance_id is not null ";
-			String change_form_sql = "select instance_id from contract_change_form where instance_id is not null ";
 			
 			if(StringUtils.isNotEmpty(vo.getApplyDeptName())) {
 				audit_form_sql += "and apply_dept_name = '"+vo.getApplyDeptName()+"' ";
-				change_form_sql += "and apply_dept_name = '"+vo.getApplyDeptName()+"' ";
 			}
 			
 			if(StringUtils.isNotEmpty(vo.getApplyName())) {
 				audit_form_sql += "and apply_user_name = '"+vo.getApplyName()+"' ";
-				change_form_sql += "and apply_user_name = '"+vo.getApplyName()+"' ";
 			}
 			
 			if(StringUtils.isNotEmpty(vo.getContractCode())) {
 				audit_form_sql += "and contract_code = '"+vo.getContractCode()+"' ";
-				change_form_sql += "and contract_code = '"+vo.getContractCode()+"' ";
 			}
 			
 			if(StringUtils.isNotEmpty(vo.getContractName())) {
 				audit_form_sql += "and contract_name like '%"+vo.getContractName()+"%' ";
-				change_form_sql += "and contract_name like '%"+vo.getContractName()+"%' ";
 			}
-			return audit_form_sql + " union " + change_form_sql;
+			return audit_form_sql ;
 		}
 			
 		return null;
@@ -677,7 +668,6 @@ public class ProcessServiceImpl implements IProcessService {
 		if(type.equals("audit")) {
 			asyncUpdateService.updateAuditTaskInfo(tasks);
 		}else if(type.equals("change")) {
-			asyncUpdateService.updateChangeTaskInfo(tasks);
 		}
 	}
 

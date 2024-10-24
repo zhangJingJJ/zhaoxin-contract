@@ -5,18 +5,18 @@
 	<parent>
 		<groupId>com.ruoyi</groupId>
 		<artifactId>ruoyi-vue-plus</artifactId>
-		<version>4.0.1</version>
+		<version>4.0.1s</version>
 	</parent>
 	<groupId>com.zhaoxinms</groupId>
 	<artifactId>zxcm-notify</artifactId>
-	<version>1.4.0</version>
+	<version>1.1.0s</version>
 
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-mail</artifactId>
 		</dependency>
-		<dependency>
+		<dependency>  
 			<groupId>com.ruoyi</groupId>
 			<artifactId>ruoyi-system</artifactId>
 		</dependency> 
@@ -25,7 +25,7 @@
 			<artifactId>sms4j-spring-boot-starter</artifactId>
 			<version>3.0.4</version>
 		</dependency>
-		<dependency>
+		<dependency> 
 			<groupId>org.freemarker</groupId>
 			<artifactId>freemarker</artifactId>
 		</dependency>
@@ -34,9 +34,9 @@
 			<artifactId>fastjson</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>com.zhaoxinms</groupId>
-			<artifactId>zxcm-syncData</artifactId>
-			<version>${zxcm.version}</version>
-		</dependency> 
+			<groupId>com.ruoyi</groupId>
+			<artifactId>ruoyi-framework</artifactId>
+			<version>4.0.1s</version>
+		</dependency>
 	</dependencies>
 </project>

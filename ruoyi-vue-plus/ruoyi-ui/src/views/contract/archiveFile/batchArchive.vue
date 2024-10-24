@@ -40,7 +40,7 @@
                 </el-form-item>
               </td>
             </tr>
-            <tr>
+            <!-- <tr>
               <td class="tdLabel" width="15%">合同归属部门</td>
               <td width="35%">
                 <el-form-item>
@@ -51,7 +51,7 @@
                   />
                 </el-form-item>
               </td>
-            </tr>
+            </tr> -->
             <tr>
               <td class="tdLabel" width="15%">合同类型</td>
               <td width="35%">
@@ -231,7 +231,6 @@ import CredentialTransfer from "@/components/CredentialTransfer";
 import CredentialSelect from "@/components/CredentialSelect";
 import { getContractType } from "@/api/conf/contractType";
 import { mapGetters } from "vuex";
-import ComSelectDept from "@/views/report/ComSelectDept/ComSelectDept.vue";
 import {
   batchArchiveStep1,
   batchArchiveStep2,
@@ -240,7 +239,6 @@ export default {
   components: {
     CredentialTransfer,
     CredentialSelect,
-    ComSelectDept,
   },
   data() {
     return {

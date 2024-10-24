@@ -22,29 +22,22 @@ import com.ruoyi.common.exception.ServiceException;
 import com.ruoyi.common.helper.LoginHelper;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.contract.domain.ContractAuditForm;
-import com.ruoyi.contract.domain.ContractChangeForm;
 import com.ruoyi.contract.domain.ContractDraft;
 import com.ruoyi.contract.domain.bo.ContractDraftFilesBo;
 import com.ruoyi.contract.mapper.ContractAuditFormMapper;
-import com.ruoyi.contract.mapper.ContractChangeFormMapper;
 import com.ruoyi.contract.mapper.ContractDraftMapper;
 import com.ruoyi.contract.service.IContractAuditService;
-import com.ruoyi.contract.service.IContractChangeFormService;
 import com.ruoyi.contract.service.impl.ContractDraftServiceImpl;
 import com.ruoyi.event.AuditFlowEvent;
-import com.ruoyi.event.ChangeFlowEvent;
 import com.ruoyi.system.domain.SysPosition;
-import com.ruoyi.system.domain.SysUserPost;
 import com.ruoyi.system.domain.vo.SysUserPostVo;
 import com.ruoyi.system.mapper.SysDeptMapper;
 import com.ruoyi.system.mapper.SysUserMapper;
 import com.ruoyi.system.service.ISysDeptService;
 import com.ruoyi.system.service.ISysPositionService;
-import com.ruoyi.workflow.engine.entity.TaskVo;
 import com.ruoyi.workflow.engine.service.IProcessService;
 import com.ruoyi.workflow.engine.service.impl.ProcessServiceImpl;
 import com.ruoyi.workflow.engine.util.FlowUtil;
-
 import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
@@ -58,10 +51,6 @@ public class FlowAuditService {
     private ContractAuditFormMapper contractAuditFormMapper;
     @Autowired
     private IContractAuditService contractAuditService;
-    @Autowired
-    private ContractChangeFormMapper contractChangeFormMapper;
-    @Autowired
-    private IContractChangeFormService contractChangeFormService;
     @Autowired
     private SysDeptMapper sysDeptMapper;
     @Autowired
@@ -176,100 +165,6 @@ public class FlowAuditService {
         }
     }
 
-    // 发起变更审批流程
-    @EventListener
-    public void startChange(ChangeFlowEvent event) {
-        if (event.getType().equals(ChangeFlowEvent.TYPE_START)) {
-            // 发起流程
-            Map<String, Object> variables = new HashMap<>();
-
-            // 封装合同基本信息，以实现排他网关的条件判断
-            variables.put("CONTRACT_ID", ""+event.getForm().getContractId());
-            variables.put("签约主体", event.getForm().getSubjectNames()); // 签约主体
-            variables.put("合作方", event.getForm().getPartnerNames()); // 相对方
-            variables.put("合同名", event.getForm().getContractName()); // 合同名
-            variables.put("收支类型", event.getForm().getInouttype()); // 收支类型
-            variables.put("合同金额", event.getForm().getAmount()); // 合同金额
-            variables.put("合同类型", event.getDraft().getContractTypeName());
-            variables.put("币种", event.getForm().getCurrency()); // 币种
-            variables.put("所属项目", event.getForm()); // 所属项目
-            variables.put("生效时间", event.getForm().getEffectiveTime()); // 生效时间
-            variables.put("截止时间", event.getForm().getEndTime()); // 截止时间
-            variables.put("印章类型", event.getForm().getStampType()); // 印章类型
-            variables.put("盖章顺序", event.getForm().getStampOrder()); // 盖章顺序
-            variables.put("apply", LoginHelper.getLoginUser().getUsername());
-            variables.put("applyName", LoginHelper.getLoginUser().getNickName());
-            variables.put("remarks", event.getForm().getChangeReason());
-            variables.put("applyTime", DateUtils.getTime());
-            variables.put("applyDeptName", event.getForm().getApplyDeptName());
-            variables.put("applyDept", event.getForm().getApplyDept());
-
-            // 注入deptLeader
-            SysUser deptUser = sysDeptService.getDeptLeader(event.getForm().getApplyDept().toString());
-            variables.put("deptLeader", deptUser.getUserName());// 部门负责人
-
-            try {
-                // 注入公司负责人
-                SysUser companyUser = sysDeptService.getCompanyLeader(event.getForm().getApplyDept().toString());
-                variables.put("companyLeader", companyUser.getUserName());// 公司负责人
-            } catch (Exception e) {
-                // 为了兼容旧系统，如果没有公司也允许通过
-            }
-
-            // 注入岗位信息
-            List<SysPosition> positions =
-                sysPositionService.getAllPositionByDept(event.getForm().getApplyDept().toString());
-            if(positions.size()>0) {
-                List<SysUserPostVo> users = sysPositionService
-                    .getPositionUser(positions.stream().map(SysPosition::getId).collect(Collectors.toList()));
-                Map<String, List<SysUserPostVo>> groupedUser =
-                    users.stream().collect(Collectors.groupingBy(SysUserPostVo::getPostId));
-                for (SysPosition p : positions) {
-                    List<SysUserPostVo> user = groupedUser.get(p.getId());
-                    if (user == null || user.size() == 0) {
-                        continue;
-                    }
-                    List<String> usernames = user.stream().map(SysUserPostVo::getUsername).collect(Collectors.toList());
-    
-                    variables.put("P_" + p.getFlowCode(), StringUtil.join(usernames, ",")); // 用于或签
-                    variables.put("P_" + p.getFlowCode() + "_LIST", usernames); // 用于会签
-                }
-            }
-
-            // 注入扩展字段
-            String extData = event.getForm().getExtData();
-            if (StringUtils.isNotEmpty(extData)) {
-                JSONObject object = JSONUtil.parseObj(extData);
-                for (String s : object.keySet()) {
-                    variables.put(s, object.getStr(s));
-                }
-            }
-            // flowUtil.validateFlow(event.getForm().getInstanceDefKey(), variables);
-            try {
-                ProcessInstance instance = processService.submitApply(event.getForm().getId(),
-                    event.getForm().getInstanceDefKey(), event.getForm().getContractName(),
-                    event.getForm().getContractCode(), event.getForm().getChangeCode(), "change", variables);
-                ContractChangeForm form = event.getForm();
-                form.setInstanceId(instance.getId());
-                // 业务表更新流程id
-                contractChangeFormMapper.updateById(form);
-                // 更新当前任务
-                List<org.activiti.engine.task.Task> tasks =
-                    taskService.createTaskQuery().processInstanceId(instance.getProcessInstanceId()).list();
-                asyncUpdateService.updateChangeTaskInfo(tasks);
-            } catch (ActivitiException ae) {
-                if (StringUtils.isNotEmpty(ae.getMessage()) && ae.getMessage().contains("Unknown property")) {
-                    throw new ServiceException("获取下一个审批人数据出错，请检查流程或者用户岗位配置信息");
-                }
-                throw new ServiceException("流程处理失败");
-            } catch (ServiceException e) {
-                throw new ServiceException(e.getMessage());
-            } catch (Exception e) {
-                e.printStackTrace();
-                throw new ServiceException("发起流程失败");
-            }
-        }
-    }
 
     // 审批成功
     public void auditSuccess(String type, String instanceId) {
@@ -280,14 +175,6 @@ public class FlowAuditService {
             lqw.eq(ContractAuditForm::getInstanceId, instanceId);
             ContractAuditForm form = contractAuditFormMapper.selectOne(lqw);
             contractAuditService.complete(form.getContractId());
-        }
-
-        if (type.equals("change")) {
-            // 设置合同变更单为审批成功
-            LambdaQueryWrapper<ContractChangeForm> lqw = Wrappers.lambdaQuery();
-            lqw.eq(ContractChangeForm::getInstanceId, instanceId);
-            ContractChangeForm form = contractChangeFormMapper.selectOne(lqw);
-            contractChangeFormService.auditSuccess(form.getId());
         }
     }
 
@@ -301,13 +188,6 @@ public class FlowAuditService {
             contractAuditService.reject(form.getContractId());
         }
 
-        if (type.equals("change")) {
-            // 设置合同变更单为审批失败
-            LambdaQueryWrapper<ContractChangeForm> lqw = Wrappers.lambdaQuery();
-            lqw.eq(ContractChangeForm::getInstanceId, instanceId);
-            ContractChangeForm form = contractChangeFormMapper.selectOne(lqw);
-            contractChangeFormService.auditFail(form.getId());
-        }
     }
 
     // 审批撤销
@@ -320,27 +200,10 @@ public class FlowAuditService {
             contractAuditService.cancel(form.getContractId());
         }
 
-        if (type.equals("change")) {
-            // 设置合同变更单为审批失败
-            LambdaQueryWrapper<ContractChangeForm> lqw = Wrappers.lambdaQuery();
-            lqw.eq(ContractChangeForm::getInstanceId, instanceId);
-            ContractChangeForm form = contractChangeFormMapper.selectOne(lqw);
-            contractChangeFormService.cancel(form.getId());
-        }
     }
 
     public Map<String, String> getAuditWorkFlowInfo(String contractAuditId) {
         ContractAuditForm form = contractAuditFormMapper.selectById(contractAuditId);
-        try {
-            return processService.richProcessField(form);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return new HashMap<String, String>();
-    }
-
-    public Map<String, String> getChangeWorkFlowInfo(String changeId) {
-        ContractChangeForm form = contractChangeFormMapper.selectById(changeId);
         try {
             return processService.richProcessField(form);
         } catch (Exception e) {

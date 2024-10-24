@@ -44,13 +44,6 @@ public interface IContractDraftService {
     ContractDraft insertByBo(ContractDraftBo bo) throws IOException;
     
     /**
-     * 合并提交合同
-     * 
-     * @throws IOException
-     */
-    ContractDraft insertByBatchBo(ContractDraftBo bo) throws IOException;
-
-    /**
      * 修改合同草拟
      */
     Boolean updateByBo(ContractDraftBo bo);
@@ -117,11 +110,4 @@ public interface IContractDraftService {
      */
     ContractDraftVo queryByCode(String contractCode);
 
-    /**
-     * 将合并提交的合同进行拆分
-     * 
-     * @param contractId
-     * @throws IllegalAccessException
-     */
-    List<ContractDraft>  splitBatchContract(String contractId) throws IllegalAccessException;
 }

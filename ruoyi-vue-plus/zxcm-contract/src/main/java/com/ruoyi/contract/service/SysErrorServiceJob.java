@@ -12,7 +12,6 @@ import com.ruoyi.system.service.ISysErrLogService;
 import com.ruoyi.system.service.ISysTenantService;
 import com.ruoyi.system.service.ISysUserService;
 import com.ruoyi.system.service.SysLoginService;
-import com.xxl.job.core.handler.annotation.XxlJob;
 
 /***
  * @ClassName SysErrorServiceJob
@@ -29,7 +28,7 @@ public class SysErrorServiceJob {
     @Autowired
     private ISysTenantService sysTenantService;
 
-    @XxlJob("errorMsgScheduleHandler")
+    //@XxlJob("errorMsgScheduleHandler")
     public void delBeforeData() {
 
         // 查询所有租户，如果是

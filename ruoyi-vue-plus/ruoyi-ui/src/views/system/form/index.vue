@@ -110,23 +110,6 @@
             @click="handleUpdate(scope.row)"
           >修改</el-button>
           <el-button
-            v-hasPermi="['system:form:edit']"
-            size="mini"
-            type="text"
-            icon="el-icon-tickets"
-            :disabled="isDisabled(scope.row)"
-            @click="showForm(scope.row)"
-          >表单预览</el-button>
-          <!--
-          <el-button
-            size="mini"
-            type="text"
-            icon="el-icon-plus"
-            @click="handleAdd(scope.row)"
-            v-hasPermi="['system:form:add']"
-          >新增</el-button>
-          -->
-          <el-button
             v-hasPermi="['system:form:remove']"
             size="mini"
             type="text"
@@ -136,17 +119,6 @@
         </template>
       </el-table-column>
     </el-table>
-
-    <!-- 添加或修改合同类型配置对话框 -->
-    <el-dialog
-      title="表单预览"
-      :visible.sync="formShow"
-      width="800px"
-      append-to-body
-      :close-on-click-modal="false"
-    >
-      <dynamicForm ref="dynamicForm" />
-    </el-dialog>
 
     <!-- 添加或修改合同类型配置对话框 -->
     <el-dialog
@@ -192,22 +164,6 @@
             placeholder="请输入排序字段"
           />
         </el-form-item>
-        <el-form-item label="选择元素">
-          <el-select
-            v-model="form.jsonArray"
-            filterable
-            multiple
-            placeholder="请选择"
-            style="width: 100%"
-          >
-            <el-option
-              v-for="item in fieldList"
-              :key="item.id"
-              :label="item.name"
-              :value="item.id"
-            />
-          </el-select>
-        </el-form-item>
         <el-form-item label="审批流程" prop="instanceDefKeyName">
           <el-input
             v-model="form.instanceDefKeyName"
@@ -223,24 +179,6 @@
               size="mini"
               icon="el-icon-plus"
               @click="selectFlow"
-            >选择</el-button>
-          </el-input>
-        </el-form-item>
-        <el-form-item label="变更流程" prop="changeInstanceDefKeyName">
-          <el-input
-            v-model="form.changeInstanceDefKeyName"
-            placeholder="请选择流程"
-            show-word-limit
-            maxlength="40"
-            width="100%"
-            :readonly="true"
-          >
-            <el-button
-              slot="append"
-              type="primary"
-              size="mini"
-              icon="el-icon-plus"
-              @click="selectChangeFlow"
             >选择</el-button>
           </el-input>
         </el-form-item>
@@ -271,13 +209,11 @@ import {
 import { listAllField } from '@/api/system/field'
 import Treeselect from '@riophae/vue-treeselect'
 import '@riophae/vue-treeselect/dist/vue-treeselect.css'
-import dynamicForm from '@/views/components/dynamicForm'
 import flowPane from '@/views/workflow/myApply/create'
 
 export default {
   components: {
     Treeselect,
-    dynamicForm,
     flowPane
   },
   data() {
@@ -374,9 +310,6 @@ export default {
     },
     showForm(row) {
       this.formShow = true
-      this.$nextTick(() => {
-        this.$refs.dynamicForm.init(row)
-      })
     },
     /** 转换合同类型配置数据结构 */
     normalizer(node) {

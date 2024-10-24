@@ -44,7 +44,6 @@ import com.ruoyi.template.domain.bo.TemplateContractBo;
 import com.ruoyi.template.domain.vo.TemplateContractVo;
 import com.ruoyi.template.enums.TemplateEnums;
 import com.ruoyi.template.service.ITemplateContractService;
-import com.ruoyi.verify.annotion.VLicense;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import io.swagger.annotations.Api;
@@ -121,7 +120,6 @@ public class ContractDraftController extends BaseController {
     @ApiOperation("查询合同草稿列表")
     @SaCheckPermission("contract:contractDraft:list")
     @GetMapping("/templateList")
-    @VLicense
     public TableDataInfo<TemplateContractVo> templateList(TemplateContractBo bo, PageQuery pageQuery) {
         bo.setStatus(TemplateEnums.TemplateContractStatusEnums.publish.getIndex());
         return iTemplateContractService.queryPageList(bo, pageQuery);
@@ -133,7 +131,6 @@ public class ContractDraftController extends BaseController {
     @ApiOperation("查询草拟列表")
     @SaCheckPermission("contract:contractDraft:list")
     @GetMapping("/list")
-    @VLicense
     public TableDataInfo<ContractDraftVo> list(ContractDraftBo bo, PageQuery pageQuery) {
         return iContractDraftService.queryPageList(bo, pageQuery);
     }
@@ -144,7 +141,6 @@ public class ContractDraftController extends BaseController {
     @ApiOperation("获取合同草拟详细信息")
     @SaCheckPermission("contract:contractDraft:query")
     @GetMapping("/getContractByCode")
-    @VLicense
     public R<ContractDraftVo> getInfoByCode(@RequestParam("contractCode") String contractCode) {
         return R.ok(iContractDraftService.queryByCode(contractCode));
     }
@@ -155,7 +151,6 @@ public class ContractDraftController extends BaseController {
     @ApiOperation("获取合同草拟详细信息")
     @SaCheckPermission("contract:contractDraft:query")
     @GetMapping("/{id}")
-    @VLicense
     public R<ContractDraftVo> getInfo(@ApiParam("主键") @NotNull(message = "主键不能为空") @PathVariable("id") String id) {
         return R.ok(iContractDraftService.queryById(id));
     }
@@ -170,7 +165,6 @@ public class ContractDraftController extends BaseController {
     @Log(title = "合同草拟", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping()
-    @VLicense
     public R<ContractDraft> add(@Validated(AddGroup.class) @RequestBody ContractDraftBo bo) throws IOException {
         return R.ok(iContractDraftService.insertByBo(bo));
     }
@@ -181,7 +175,6 @@ public class ContractDraftController extends BaseController {
     @PostMapping("/newVersion")
     @RepeatSubmit()
     @Transactional
-    @VLicense
     public R<ContractDraftFilesBo> addNewVersion(@RequestBody ContractDraftFilesBo bo) {
         return R.ok(iContractDraftService.addNewVersion(bo));
     }
@@ -194,7 +187,6 @@ public class ContractDraftController extends BaseController {
     @Log(title = "合同草拟", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping()
-    @VLicense
     public R<Void> edit(@Validated(EditGroup.class) @RequestBody ContractDraftBo bo) {
         return toAjax(iContractDraftService.updateByBo(bo) ? 1 : 0);
     }
@@ -209,33 +201,5 @@ public class ContractDraftController extends BaseController {
     public R<Void> remove(@ApiParam("主键串") @NotEmpty(message = "主键不能为空") @PathVariable String id) {
         iContractDraftService.deleteContract(id);
         return R.ok();
-    }
-
-    /**
-     * 锁定/解锁合同协同
-     * 
-     * @param bo
-     * @return
-     */
-    @ApiOperation("锁定/解锁合同协同")
-    @SaCheckPermission("contract:contractDraft:edit")
-    @Log(title = "锁定/解锁合同协同", businessType = BusinessType.UPDATE)
-    @PutMapping("/changeStatus")
-    @VLicense
-    public R<Void> lockCoordination(@RequestBody ContractStatusBo bo) {
-        ContractStatusBo model = new ContractStatusBo();
-        model.setId(bo.getId());
-        model.setCoordinationStatus(bo.getCoordinationStatus());
-        return toAjax(iContractDraftService.updateStstusByBo(bo) ? 1 : 0);
-    }
-
-
-    @ApiOperation("合同合并创建")
-    @SaCheckPermission("contract:contractDraft:edit")
-    @Log(title = "合同合并创建", businessType = BusinessType.UPDATE)
-    @PostMapping("/batchCreate")
-    @VLicense
-    public R<ContractDraft> batchCreate(@RequestBody ContractDraftBo bo) throws IOException {
-        return R.ok(iContractDraftService.insertByBatchBo(bo));
     }
 }

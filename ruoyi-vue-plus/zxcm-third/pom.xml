@@ -3,16 +3,12 @@
   <parent>
     <groupId>com.ruoyi</groupId>
     <artifactId>ruoyi-vue-plus</artifactId>
-    <version>4.0.1</version>
+    <version>4.0.1s</version>
   </parent>
   <groupId>com.zhaoxinms</groupId>
   <artifactId>zxcm-third</artifactId>
   <packaging>pom</packaging>
   <modules>
-  	<module>zxcm-api</module>
-  	<module>zxcm-qywx</module>
-  	<module>zxcm-qywx-demo</module>
   	<module>zxcm-excel</module>
-  	<module>zxcm-syncData</module>
   </modules>
 </project>

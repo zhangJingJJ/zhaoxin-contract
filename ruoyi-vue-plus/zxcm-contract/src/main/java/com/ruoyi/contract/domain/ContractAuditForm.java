@@ -8,7 +8,6 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.ruoyi.common.core.domain.BaseEntity;
-import com.ruoyi.contract.domain.bo.ContractQualificationApplyNotesBo;
 
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;

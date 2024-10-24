@@ -70,12 +70,10 @@ import com.ruoyi.conf.service.IConfProjectService;
 import com.ruoyi.contract.domain.ContractDraft;
 import com.ruoyi.contract.domain.bo.ContractDraftBo;
 import com.ruoyi.contract.domain.vo.ContractAuditFormVo;
-import com.ruoyi.contract.domain.vo.ContractChangeFormVo;
 import com.ruoyi.contract.domain.vo.ContractDraftVo;
 import com.ruoyi.contract.enums.ContractEnums;
 import com.ruoyi.contract.mapper.ContractDraftMapper;
 import com.ruoyi.contract.service.IContractAuditFormService;
-import com.ruoyi.contract.service.IContractChangeFormService;
 import com.ruoyi.form.service.IFormService;
 import com.ruoyi.system.mapper.SysDeptMapper;
 import com.ruoyi.system.mapper.SysUserMapper;
@@ -126,7 +124,6 @@ public class ActivitiProcessController extends WorkflowBaseController {
 	private UserTaskListener userTaskListener;
 	private ContractDraftMapper contractDraftMapper;
 	private IContractAuditFormService iContractAuditFormService;
-	private IContractChangeFormService iContractChangeFormService;
 	private final IConfProjectService iConfProjectService;
 	private final IFormService formService;
 	private final AsyncUpdateService asyncUpdateService;
@@ -686,63 +683,6 @@ public class ActivitiProcessController extends WorkflowBaseController {
 		return R.ok(map);
 	}
 
-	/**
-	 * 打印审批数据
-	 */
-	@ApiOperation("打印变更审批数据")
-	@Log(title = "打印变更审批数据", businessType = BusinessType.INSERT)
-	@GetMapping("/printChange")
-
-	public R<Map> printChange(String id) {
-		ContractChangeFormVo form = this.iContractChangeFormService.queryById(Long.valueOf(id));
-		ContractDraft draft = this.contractDraftMapper.selectById(form.getContractId());
-		List<TaskComment> list = processService.selectHistoryByInstanceId(form.getInstanceId());
-
-		List<TaskComment> result = new ArrayList<TaskComment>();
-		for (TaskComment comment : list) {
-			if (StringUtils.isNotEmpty(comment.getTaskName())) {
-				result.add(comment);
-			}
-		}
-
-		result.sort(new Comparator<TaskComment>() {
-
-			@Override
-			public int compare(TaskComment o1, TaskComment o2) {
-				long sub = o1.getTime().getTime() - o2.getTime().getTime();
-				return (int) sub;
-			}
-		});
-		SysUser user = userMapper.selectById(form.getApplyUserId());
-		SysDept dept = deptMapper.selectById(form.getApplyDept());
-
-		// 查询项目名称
-		String projectName = "";
-		if (form.getProjectId() != null) {
-			ConfProjectVo project = iConfProjectService.queryById("" + form.getProjectId());
-			projectName = project.getProjectName();
-		}
-
-		// 查询合同类型名
-		List<Long> contractTypes = JsonUtils.parseArray(draft.getContractType(), Long.class);
-		StringBuffer buffer1 = new StringBuffer();
-		for (Long l : contractTypes) {
-			buffer1.append(formService.queryById(l).getName());
-			buffer1.append("/");
-		}
-		String currency = dictService.getDictLabel("CONTRACT_CURRENCY", form.getCurrency());
-
-		Map map = new HashMap();
-		map.put("auditForm", form);
-		map.put("contract", draft);
-		map.put("tasks", result);
-		map.put("applyUser", user);
-		map.put("applyDept", dept);
-		map.put("projectName", projectName);
-		map.put("contractTypes", buffer1.substring(0, buffer1.length() - 1));
-		map.put("currency", currency);
-		return R.ok(map);
-	}
 
 	/**
 	 * 打印审批数据

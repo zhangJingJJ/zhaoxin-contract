@@ -8,31 +8,17 @@
         :loading="isSubmit || !pluginLoaded"
         @click="onCheckAudit"
       >提交审批</el-button>
-      <el-button
-        v-show="contract.contractTemplateId && templateMergeEnable == 'true'"
-        size="small"
-        type="primary"
-        :loading="isSubmit || !pluginLoaded"
-        @click="merge"
-      >文档合成</el-button>
       <el-button size="small" @click="goBack">返回编辑</el-button>
     </div>
     <div style="">
-      <officeEdit
-        ref="officeEdit"
-        office-height="calc(100vh - 140px)"
-        @officeLoaded="pluginLoaded = true"
-      />
     </div>
   </div>
 </template>
 <script>
-import officeEdit from '@/views/components/wps/templateMerge'
 import { beginAudit, getContractMergeData } from '@/api/contract/contractAudit'
 export default {
   name: 'ContractInfo',
   components: {
-    officeEdit
   },
   data() {
     return {
@@ -52,9 +38,6 @@ export default {
   mounted() {},
   methods: {
     onCheckAudit() {
-      if (this.$refs.onlyoffice) {
-        this.$refs.officeEdit.$refs.onlyoffice.forceSave()
-      }
 
       this.auditSubmit()
     },

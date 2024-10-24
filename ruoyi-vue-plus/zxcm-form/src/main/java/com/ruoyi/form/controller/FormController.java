@@ -51,7 +51,7 @@ public class FormController extends BaseController {
     private final IFormService iFormService;
 
     /**
-     * 查询合同类型配置列表
+     * 查询合同类型配置列表 
      */
     @ApiOperation("查询合同类型配置列表")
     //公用模块的列表不设置权限

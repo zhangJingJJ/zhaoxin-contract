@@ -1,6 +1,0 @@
-1.企业微信新增应用
-  1.1 应用主页 http://tree.zhaoxinms.com/wxLogin
-  1.2 配置应用 网页授权极JS-SDK配置
-  1.3 配置应用的 agentId和 secret
-  1.4 配置用户与组织架构同步的secret
-  1.5 配置企业微信同步的可信任ip

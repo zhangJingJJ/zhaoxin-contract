@@ -55,8 +55,6 @@ public class CommonController
 
     @Autowired
     private ServerConfig serverConfig;
-    @Value("${justauth.type.DINGTALK.enabled}")
-    private String dingEnabled;
     
     @GetMapping("/common/config")
     public R<Map<String, String>> getConfig() {
@@ -80,7 +78,6 @@ public class CommonController
     	map.put("reviseEnable", reviseEnable);
     	map.put("templateMergeEnable", templateMergeEnable);
     	map.put("drafterTask", drafterTask);
-    	map.put("dingEnabled", dingEnabled);
     	return R.ok(map);
     }
 

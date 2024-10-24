@@ -21,7 +21,7 @@ import org.springframework.stereotype.Component;
 @Component
 @ServerEndpoint("/websocket/message/{token}")
 public class WebSocketServer {
-	@OnOpen
+	@OnOpen 
 	public void onOpen(Session session, @PathParam("token") String token) {
 		WebSocketSessionManager.addUserSession(token, session);
 		//System.out.println("New connection opened for token: " + token + " - " + session.getId());

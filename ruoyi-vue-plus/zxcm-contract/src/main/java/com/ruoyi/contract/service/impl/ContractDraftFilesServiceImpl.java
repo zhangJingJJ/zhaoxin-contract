@@ -29,7 +29,6 @@ import com.ruoyi.contract.domain.vo.ContractDraftFilesVo;
 import com.ruoyi.contract.mapper.ContractDraftFilesMapper;
 import com.ruoyi.contract.model.ContractDraftFilesModel;
 import com.ruoyi.contract.service.IContractDraftFilesService;
-import com.ruoyi.onlyoffice.ChangeFileToPDFService;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.io.FileUtil;
@@ -47,7 +46,6 @@ public class ContractDraftFilesServiceImpl implements IContractDraftFilesService
 
     private final ContractDraftFilesMapper baseMapper;
     private final ConfFileMapper confFileMapper;
-    private final ChangeFileToPDFService changeService;
 
     /**
      * 查询合同文件
@@ -211,51 +209,4 @@ public class ContractDraftFilesServiceImpl implements IContractDraftFilesService
         query.orderByDesc("f.create_time");
         return this.baseMapper.listFilesWithUser(query);
     }
-    
-    //合同文档转pdf
-    public List<String> changeFileToPdf(String id) {
-        ContractDraftFiles files = this.baseMapper.selectById(id);
-        files.getMainFileId();
-        List<ContractDraftFilesModel> uploadFiles =
-            JsonUtil.getJsonToList(files.getFileGroupsJson(), ContractDraftFilesModel.class);
-        
-        List<String> pdfFiles = new ArrayList<String>();
-        //转主文件
-        ConfFile file = this.confFileMapper.selectById(files.getMainFileId());
-        String destFile = changeService.covertToPdf(file);
-        pdfFiles.add(destFile);
-        
-        for(ContractDraftFilesModel m:uploadFiles) {
-            ConfFile cf = this.confFileMapper.selectById(m.getUid());
-            String dest = changeService.covertToPdf(file);
-            pdfFiles.add(dest);
-        }
-        return pdfFiles;
-    }
-    
-    private String changeDocToPdf(ConfFile file) throws IOException {
-        String ext = FileUtil.getSuffix(file.getFileName());
-        String compareFile = "";
-        String filePath =
-            RuoYiConfig.getProfile() + StringUtils.substringAfter(file.getFileName(), Constants.RESOURCE_PREFIX);
-        // 判断文件夹是否存在，不存在就创建
-        File desc = new File(filePath);
-
-        if (!desc.exists()) {
-            if (!desc.getParentFile().exists()) {
-                desc.getParentFile().mkdirs();
-            }
-        }
-        // 如果文档是word或者excel文档，做文档格式转换
-        // 如果文档格式不支持，直接报错
-        if (ext.equals("doc") || ext.equals("docx") || ext.equals("xls") || ext.equals("xlsx")) {
-            compareFile = changeService.covertToPdf(file);
-        } else if (!ext.equals("pdf")) {
-            throw new ServiceException("该文档无法进行比对，请先转为可比对的格式");
-        } else {
-            compareFile = filePath;
-        }
-        return compareFile;
-    }
-    
 }

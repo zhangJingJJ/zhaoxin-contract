@@ -2,7 +2,6 @@ package com.ruoyi.form.domain.vo;
 
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
-import com.ruoyi.form.domain.FormField;
 
 import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
@@ -108,11 +107,6 @@ public class FormVo {
     @ApiModelProperty("变更流程名称")
     private String changeInstanceDefKeyName;
     
-    /**
-     * 扩展字段
-     */
-    @ApiModelProperty("扩展字段")
-    private List<FormField> fields; 
     /**
      * 可用状态 0可用 1不可用
      */

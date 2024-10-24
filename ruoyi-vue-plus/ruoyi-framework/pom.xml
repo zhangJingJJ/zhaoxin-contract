@@ -5,17 +5,18 @@
     <parent>
         <artifactId>ruoyi-vue-plus</artifactId>
         <groupId>com.ruoyi</groupId>
-        <version>4.0.1</version>
+        <version>4.0.1s</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>ruoyi-framework</artifactId>
+    <version>4.0.1s</version>
 
     <description>
         framework框架核心
     </description>
 
-    <dependencies>
+    <dependencies> 
 
         <!-- SpringBoot Web容器 -->
         <dependency>
@@ -80,15 +81,14 @@
 					<groupId>xml-apis</groupId>
 					<artifactId>xml-apis</artifactId>
 				</exclusion>
-			</exclusions>
+			</exclusions> 
         </dependency>
-        <dependency>
+        <dependency> 
             <groupId>com.ruoyi</groupId>
             <artifactId>ruoyi-tenant</artifactId>
-            <version>4.0.1</version>
-            <scope>compile</scope>
+            <version>4.0.1s</version>
         </dependency>
-
+ 
     </dependencies>
 
 </project>

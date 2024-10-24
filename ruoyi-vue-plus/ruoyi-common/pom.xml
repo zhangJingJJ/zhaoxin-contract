@@ -5,14 +5,14 @@
 	<parent>
 		<artifactId>ruoyi-vue-plus</artifactId>
 		<groupId>com.ruoyi</groupId>
-		<version>4.0.1</version>
+		<version>4.0.1s</version>
 	</parent>
 	<modelVersion>4.0.0</modelVersion>
 
 	<artifactId>ruoyi-common</artifactId>
 
 	<description>
-        common通用工具
+        common通用工具 
     </description>
 
 	<dependencies>

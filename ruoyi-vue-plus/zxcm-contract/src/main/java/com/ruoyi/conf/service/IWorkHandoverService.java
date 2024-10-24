@@ -10,9 +10,7 @@ import com.ruoyi.conf.domain.bo.WorkContractBo;
 import com.ruoyi.conf.domain.bo.WorkHandoverBo;
 import com.ruoyi.conf.domain.vo.WorkHandoverVo;
 import com.ruoyi.contract.domain.ContractDraft;
-import com.ruoyi.contract.domain.ContractFulfilTask;
 import com.ruoyi.contract.domain.vo.ContractDraftVo;
-import com.ruoyi.contract.domain.vo.ContractFulfilTaskVo;
 import com.ruoyi.system.domain.vo.SysUserWithDeprtAndPost;
 
 /**
@@ -31,7 +29,7 @@ public interface IWorkHandoverService {
     /**
      * 修改工作交接
      */
-    Boolean insertByBo(WorkHandoverBo bo, List<ContractDraft> contractDrafts, List<ContractFulfilTask> tasks,
+    Boolean insertByBo(WorkHandoverBo bo, List<ContractDraft> contractDrafts,
         List<WorkHandover> inserts);
 
     /**
@@ -53,19 +51,4 @@ public interface IWorkHandoverService {
 
     public List<ContractDraftVo> listContracts(Long userId, String[] contractIds);
 
-    /**
-     * 交接工作中，涉及到的任务列表查询
-     * 
-     * @param bo
-     * @return
-     */
-    public TableDataInfo<ContractFulfilTaskVo> listTasks(WorkContractBo bo, PageQuery pageQuery);
-
-    /**
-     * 交接工作中，涉及到的任务
-     * 
-     * @param taskId
-     * @return
-     */
-    public List<ContractFulfilTaskVo> listTasks(String[] taskId);
 }

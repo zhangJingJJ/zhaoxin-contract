@@ -5,11 +5,11 @@
 	<parent>
 		<groupId>com.ruoyi</groupId>
 		<artifactId>ruoyi-vue-plus</artifactId>
-		<version>4.0.1</version>
+		<version>4.0.1s</version>
 	</parent>
 	<groupId>com.zhaoxinms</groupId>
 	<artifactId>zxcm-contract</artifactId>
-	<version>1.4.0</version>
+	<version>1.1.0s</version>
 
 	<dependencies>  
 		<dependency> 
@@ -29,23 +29,13 @@
 		<dependency>
 			<groupId>com.zhaoxinms</groupId>
 			<artifactId>zxcm-excel</artifactId>
-			<version>4.0.1</version>
+			<version>4.0.1s</version>
 		</dependency>
 		<dependency>
 			<groupId>com.zhaoxinms</groupId>
 			<artifactId>zxcm-notify</artifactId>
 			<version>${zxcm.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>com.zhaoxinms</groupId>
-			<artifactId>license-verify</artifactId>
-			<version>${ruoyi-vue-plus.version}</version>
-		</dependency>
-		<!-- xxl-job-core -->
-		<dependency>
-			<groupId>com.xuxueli</groupId>
-			<artifactId>xxl-job-core</artifactId>
-		</dependency>
+		</dependency>  
 
 		<dependency>
 			<groupId>com.inversoft</groupId>

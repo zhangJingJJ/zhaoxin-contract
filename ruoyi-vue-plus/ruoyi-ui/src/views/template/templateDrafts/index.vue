@@ -262,14 +262,6 @@
                   @click="handleUpdate(scope.row)"
                 >编辑模板
                 </el-button>
-
-                <el-button
-                  v-if="templateMergeEnable == 'true'"
-                  icon="el-icon-edit"
-                  size="mini"
-                  type="text"
-                  @click="handleEditor(scope.row)"
-                >设计模板</el-button>
                 <el-button
                   v-hasPermi="['template:templateDrafts:remove']"
                   size="mini"
@@ -507,15 +499,6 @@ export default {
       })
       window.open(pathInfo.href, '_document')
     },
-    /** 编辑正文按钮操作 */
-    handleEditor(row) {
-      const pathInfo = this.$router.resolve({
-        path: '/WordEditor/TemplateDesign',
-        query: { id: row.id }
-      })
-      window.open(pathInfo.href, '_document')
-    },
-
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids

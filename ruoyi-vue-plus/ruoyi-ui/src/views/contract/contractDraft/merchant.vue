@@ -16,7 +16,6 @@ export default {
   data() {
     return {
       info: {
-        clauses: [],
         formJson: {},
         showCount: 2,
         base: {},

@@ -28,11 +28,8 @@ import com.ruoyi.conf.domain.vo.WorkHandoverVo;
 import com.ruoyi.conf.mapper.WorkHandoverMapper;
 import com.ruoyi.conf.service.IWorkHandoverService;
 import com.ruoyi.contract.domain.ContractDraft;
-import com.ruoyi.contract.domain.ContractFulfilTask;
 import com.ruoyi.contract.domain.vo.ContractDraftVo;
-import com.ruoyi.contract.domain.vo.ContractFulfilTaskVo;
 import com.ruoyi.contract.mapper.ContractDraftMapper;
-import com.ruoyi.contract.mapper.ContractFulfilTaskMapper;
 import com.ruoyi.system.domain.vo.SysUserDeptVo;
 import com.ruoyi.system.domain.vo.SysUserRoleVo;
 import com.ruoyi.system.domain.vo.SysUserWithDeprtAndPost;
@@ -67,8 +64,6 @@ public class WorkHandoverServiceImpl implements IWorkHandoverService {
     @Autowired
     private ContractDraftMapper contractDraftMapper;
 
-    @Autowired
-    private ContractFulfilTaskMapper contractFulfilTaskMapper;
     @Autowired
     private SysUserDeptMapper sysUserDeptMapper;
 
@@ -111,11 +106,10 @@ public class WorkHandoverServiceImpl implements IWorkHandoverService {
      */
     @Override
     @Transactional
-    public Boolean insertByBo(WorkHandoverBo bo, List<ContractDraft> contractDrafts, List<ContractFulfilTask> tasks,
+    public Boolean insertByBo(WorkHandoverBo bo, List<ContractDraft> contractDrafts,
         List<WorkHandover> inserts) {
         //
         contractDraftMapper.updateBatchById(contractDrafts);
-        contractFulfilTaskMapper.updateBatchById(tasks);
         return baseMapper.insertBatch(inserts, inserts.size());
     }
 
@@ -197,32 +191,4 @@ public class WorkHandoverServiceImpl implements IWorkHandoverService {
         }
         return list;
     }
-
-    public TableDataInfo<ContractFulfilTaskVo> listTasks(WorkContractBo bo, PageQuery pageQuery) {
-        QueryWrapper<ContractFulfilTask> lqw = Wrappers.query();
-        lqw.eq("TASK.ASSIGNEE_USER_ID", bo.getUserId());
-        if (StringUtils.isNotBlank(bo.getContractName())) {
-            lqw.and(queryWrapper -> queryWrapper.like("DRAFT.CONTRACT_NAME", bo.getContractName()).or()
-                .like("DRAFT.CONTRACT_CODE", bo.getContractName()));
-        }
-        Page<ContractFulfilTaskVo> page = contractFulfilTaskMapper.getPageJoinContract(pageQuery.build(), lqw);
-        return TableDataInfo.build(page);
-    }
-
-    public List<ContractFulfilTaskVo> listTasks(String[] taskIds) {
-        if (taskIds == null || taskIds.length == 0) {
-            return new ArrayList<ContractFulfilTaskVo>();
-        }
-
-        List<Long> ids =
-            Arrays.asList(taskIds).stream().map(s -> Long.parseLong(s.trim())).collect(Collectors.toList());
-        QueryWrapper<ContractFulfilTask> lqw = Wrappers.query();
-        lqw.in("TASK.id", ids);
-        PageQuery p2 = new PageQuery();
-        p2.setPageNum(1);
-        p2.setPageSize(10000);
-        Page<ContractFulfilTaskVo> page = contractFulfilTaskMapper.getPageJoinContract(p2.build(), lqw);
-        return page.getRecords();
-    }
-
 }

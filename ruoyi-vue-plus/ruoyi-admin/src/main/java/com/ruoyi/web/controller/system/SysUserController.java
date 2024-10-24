@@ -24,11 +24,6 @@ import com.ruoyi.common.excel.ExcelResult;
 import com.ruoyi.common.helper.LoginHelper;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.poi.ExcelUtil;
-import com.ruoyi.core.ex.CommonException;
-import com.ruoyi.core.model.LicenseResult;
-import com.ruoyi.core.model.LicenseVerifyManager;
-import com.ruoyi.core.result.ResultCode;
-import com.ruoyi.license.listener.UserCountLimitListener;
 import com.ruoyi.system.domain.SysUserDept;
 import com.ruoyi.system.domain.SysUserPost;
 import com.ruoyi.system.domain.vo.SysUserDeptVo;
@@ -41,7 +36,6 @@ import com.ruoyi.system.mapper.SysUserPostMapper;
 import com.ruoyi.system.service.ISysDeptService;
 import com.ruoyi.system.service.ISysRoleService;
 import com.ruoyi.system.service.ISysUserService;
-import com.ruoyi.verify.annotion.VLicense;
 
 import io.swagger.annotations.*;
 import lombok.RequiredArgsConstructor;
@@ -74,7 +68,6 @@ public class SysUserController extends BaseController {
     private final ISysUserService userService;
     private final ISysRoleService roleService;
     private final ISysDeptService deptService;
-    private final UserCountLimitListener userCountLimitListener;
     private final SysUserPostMapper sysUserPostMapper;
     private final SysUserDeptMapper sysUserDeptMapper;
 
@@ -84,7 +77,6 @@ public class SysUserController extends BaseController {
     //公用的查询用户，不做权限限制
     @ApiOperation("获取用户列表")
     @GetMapping("/list")
-    @VLicense
     public TableDataInfo<SysUser> list(SysUser user, PageQuery pageQuery) {
         return userService.selectPageUserList(user, pageQuery);
     }
@@ -92,7 +84,6 @@ public class SysUserController extends BaseController {
     //公用的查询用户，不做权限限制
     @ApiOperation("获取用户列表")
     @GetMapping("/listWithP")
-    @VLicense
     public TableDataInfo<SysUser> listWithP(SysUser user, PageQuery pageQuery) {
         return userService.selectPageUserListWithP(user, pageQuery);
     }
@@ -176,7 +167,7 @@ public class SysUserController extends BaseController {
     @Log(title = "用户管理", businessType = BusinessType.INSERT)
     @PostMapping
     @Transactional
-    public R<Void> add(@Validated @RequestBody SysUser user) throws CommonException {
+    public R<Void> add(@Validated @RequestBody SysUser user){
         if (UserConstants.NOT_UNIQUE.equals(userService.checkUserNameUnique(user.getUserName()))) {
             return R.fail("新增用户'" + user.getUserName() + "'失败，登录账号已存在");
         } else if (StringUtils.isNotEmpty(user.getPhonenumber())
@@ -188,7 +179,6 @@ public class SysUserController extends BaseController {
         }
         user.setPassword(BCrypt.hashpw(user.getPassword()));
         int result = userService.insertUser(user);
-        userCountLimitListener.addUserCheck();
         return toAjax(result);
     }
 
@@ -201,7 +191,7 @@ public class SysUserController extends BaseController {
     @Log(title = "用户管理", businessType = BusinessType.UPDATE)
     @PutMapping
     @Transactional
-    public R<Void> edit(@Validated @RequestBody SysUser user) throws CommonException {
+    public R<Void> edit(@Validated @RequestBody SysUser user){
         //userService.checkUserAllowed(user);
         userService.checkUserDataScope(user.getUserId());
         if (StringUtils.isNotEmpty(user.getPhonenumber())
@@ -212,7 +202,6 @@ public class SysUserController extends BaseController {
             return R.fail("修改用户'" + user.getUserName() + "'失败，邮箱账号已存在");
         }
         int result = userService.updateUser(user);
-        userCountLimitListener.addUserCheck();
         return toAjax(result);
     }
 
@@ -254,12 +243,11 @@ public class SysUserController extends BaseController {
     @Log(title = "用户管理", businessType = BusinessType.UPDATE)
     @PutMapping("/changeStatus")
     @Transactional
-    public R<Void> changeStatus(@RequestBody SysUser user) throws CommonException {
+    public R<Void> changeStatus(@RequestBody SysUser user){
         SysUser oldUserInfo = userService.selectUserById(user.getUserId());
         userService.checkUserAllowed(oldUserInfo);
         userService.checkUserDataScope(user.getUserId());
         int result = userService.updateUserStatus(user);
-        userCountLimitListener.addUserCheck();
         return toAjax(result);
     }
     
@@ -271,7 +259,7 @@ public class SysUserController extends BaseController {
     @Log(title = "配置管理", businessType = BusinessType.UPDATE)
     @PutMapping("/changeConfig")
     @Transactional
-    public R<Void> changeConfig(@RequestBody String config) throws CommonException {
+    public R<Void> changeConfig(@RequestBody String config) {
         userService.updateConfig(config);
         return toAjax(1);
     }

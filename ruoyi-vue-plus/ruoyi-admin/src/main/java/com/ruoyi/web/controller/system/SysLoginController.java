@@ -23,7 +23,7 @@ import com.ruoyi.system.service.ISysMenuService;
 import com.ruoyi.system.service.ISysUserService;
 import com.ruoyi.system.service.SysLoginService;
 import com.ruoyi.system.service.SysPermissionService;
-import com.ruoyi.verify.annotion.VLicense;
+import com.ruoyi.tenant.TenantProperties;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -63,12 +63,15 @@ public class SysLoginController {
      */
     @ApiOperation("登录方法")
     @PostMapping("/login")
-    @VLicense
     public R<Map<String, Object>> login(@Validated @RequestBody LoginBody loginBody) {
         Map<String, Object> ajax = new HashMap<>();
+        String tenantId = loginBody.getTenantId();
+        if(StringUtils.isEmpty(tenantId)) {
+            tenantId = TenantProperties.getInstance().getDefaultTenantId();
+        }
         // 生成令牌
         String token = loginService.login(loginBody.getUsername(), loginBody.getPassword(), loginBody.getCode(),
-            loginBody.getUuid(), loginBody.getTenantId());
+            loginBody.getUuid(), tenantId);
         ajax.put(Constants.TOKEN, token);
         return R.ok(ajax);
     }

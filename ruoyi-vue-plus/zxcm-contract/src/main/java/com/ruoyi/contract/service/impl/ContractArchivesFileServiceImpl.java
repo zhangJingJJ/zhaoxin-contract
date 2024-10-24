@@ -31,7 +31,6 @@ import com.ruoyi.contract.domain.ContractArchivesFile;
 import com.ruoyi.contract.domain.ContractAuditForm;
 import com.ruoyi.contract.domain.ContractDraft;
 import com.ruoyi.contract.domain.ContractDraftFiles;
-import com.ruoyi.contract.domain.ContractFulfilTaskMessage;
 import com.ruoyi.contract.domain.bo.ContractArchivesFileBo;
 import com.ruoyi.contract.domain.bo.ContractBatchArchiveBo;
 import com.ruoyi.contract.domain.bo.ContractDraftBo;
@@ -39,13 +38,11 @@ import com.ruoyi.contract.domain.bo.ContractDraftFilesBo;
 import com.ruoyi.contract.domain.vo.ContractArchivesFileVo;
 import com.ruoyi.contract.domain.vo.ContractDraftFilesVo;
 import com.ruoyi.contract.domain.vo.ContractDraftVo;
-import com.ruoyi.contract.domain.vo.ContractFulfilTaskMessageVo;
 import com.ruoyi.contract.enums.ContractEnums;
 import com.ruoyi.contract.mapper.ContractArchivesFileMapper;
 import com.ruoyi.contract.mapper.ContractAuditFormMapper;
 import com.ruoyi.contract.mapper.ContractDraftFilesMapper;
 import com.ruoyi.contract.mapper.ContractDraftMapper;
-import com.ruoyi.contract.mapper.ContractFulfilTaskMessageMapper;
 import com.ruoyi.contract.service.IContractArchivesFileService;
 import com.ruoyi.contract.service.IContractDraftFilesService;
 import com.ruoyi.event.ContractEvent;
@@ -75,8 +72,6 @@ public class ContractArchivesFileServiceImpl implements IContractArchivesFileSer
     private final ContractDraftMapper contractDraftMapper;
     @Autowired
     private final ContractDraftFilesMapper contractDraftFilesMapper;
-    @Autowired
-    private final ContractFulfilTaskMessageMapper contractFulfilTaskMessageMapper;
     @Autowired
     private IContractDraftFilesService iContractDraftFilesService;
     private final ContractAuditFormMapper contractAuditFormMapper;
@@ -204,12 +199,6 @@ public class ContractArchivesFileServiceImpl implements IContractArchivesFileSer
         auditLqw.in("DRAFT.ID", ids);
         List<ContractAuditForm> auditFilesList = contractAuditFormMapper.listAuditFiles(auditLqw);
 
-        // 查询履约
-        QueryWrapper<ContractFulfilTaskMessage> messageLwq = Wrappers.query();
-        messageLwq.in("task.CONTRACT_ID", ids);
-        messageLwq.eq("message.TYPE", 2);
-        List<ContractFulfilTaskMessageVo> messageVos = contractFulfilTaskMessageMapper.listByContract(messageLwq);
-
         for (String id : ids) {
             List<String> fileIds = new ArrayList<>();// 其他文件的所有目录
             for (ContractDraftFilesVo vo : filesList) {
@@ -230,11 +219,6 @@ public class ContractArchivesFileServiceImpl implements IContractArchivesFileSer
                         String uid = jo.getStr("uid");
                         fileIds.add(uid);
                     }
-                }
-            }
-            for (ContractFulfilTaskMessageVo vo : messageVos) {
-                if (StringUtils.equals(vo.getContractId(), id)) {
-                    fileIds.add(vo.getFileId().toString());
                 }
             }
             fileIds.removeAll(existFileIds);// 如果存在没 进archivesFile目录
@@ -334,26 +318,6 @@ public class ContractArchivesFileServiceImpl implements IContractArchivesFileSer
             lqw.eq(true, ContractArchivesFile::getContractFileType, "2");//
             List<ContractArchivesFileVo> list = baseMapper.selectVoList(lqw);
 
-            QueryWrapper<ContractFulfilTaskMessage> messageLwq = Wrappers.query();
-            messageLwq.eq("task.CONTRACT_ID", contractDraftId);
-            messageLwq.eq("message.TYPE", 2);
-            List<ContractFulfilTaskMessageVo> messageVos = contractFulfilTaskMessageMapper.listByContract(messageLwq);
-            if (messageVos != null && messageVos.size() > 0) {
-                for (ContractFulfilTaskMessageVo messageVo : messageVos) {
-                    if (!isArchiveFileContain(list, messageVo.getFileId().toString())) {
-                        ContractArchivesFileVo fileVo = new ContractArchivesFileVo();
-                        fileVo.setContractFileType("2");
-                        fileVo.setContractArchiveType(messageVo.getFileType());
-                        fileVo.setContractDraftId(contractDraftId);
-                        fileVo.setFileId(messageVo.getFileId());
-                        fileVo.setFileName(messageVo.getFileName());
-                        fileVo.setStatus("1");
-                        fileVo.setUploadUserName(sysUserService.getNameByLoginName(messageVo.getCreateBy()));
-                        fileVo.setOtherId(messageVo.getId().toString());
-                        list.add(fileVo);
-                    }
-                }
-            }
             return list;
         }
     }

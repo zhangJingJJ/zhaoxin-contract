@@ -33,7 +33,6 @@ import com.ruoyi.contract.listener.ContractStockImportListener;
 import com.ruoyi.contract.service.IContractAuditService;
 import com.ruoyi.contract.service.IContractStockService;
 import com.ruoyi.template.service.ITemplateContractService;
-import com.ruoyi.verify.annotion.VLicense;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import io.swagger.annotations.Api;
@@ -59,7 +58,6 @@ public class ContractStockController extends BaseController {
     @ApiOperation("查询存量合同列表")
     @SaCheckPermission("contract:contractDraft:list")
     @GetMapping("/list")
-    @VLicense
     public TableDataInfo<ContractDraftVo> list(ContractDraftBo bo, PageQuery pageQuery) {
         bo.setContractStock("1");
         return contractStockService.queryPageList(bo, pageQuery);
@@ -149,7 +147,6 @@ public class ContractStockController extends BaseController {
     @Log(title = "合同作废", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping("/cancelContract")
-    @VLicense
     public R<Void> cancelContract(@RequestBody ContractDraftBo draft) {
         iContractAuditService.cancelStockContract(draft);
         return R.ok();

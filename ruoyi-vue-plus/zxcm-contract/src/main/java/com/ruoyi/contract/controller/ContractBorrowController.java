@@ -45,7 +45,6 @@ import com.ruoyi.contract.domain.vo.ContractBorrowDetail;
 import com.ruoyi.contract.domain.vo.ContractBorrowExportVo;
 import com.ruoyi.contract.domain.vo.ContractBorrowVo;
 import com.ruoyi.contract.domain.vo.ContractDraftVo;
-import com.ruoyi.contract.domain.vo.ContractSaelNotesExportVo;
 import com.ruoyi.contract.service.IContractAuditFormService;
 import com.ruoyi.contract.service.IContractBorrowService;
 import com.ruoyi.contract.service.IContractDraftService;

@@ -8,8 +8,6 @@ import org.springframework.boot.context.metrics.buffering.BufferingApplicationSt
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
-import com.github.shuaidd.autoconfigure.EnableWeChat;
-
 /**
  * 启动程序
  *
@@ -23,7 +21,6 @@ import com.github.shuaidd.autoconfigure.EnableWeChat;
     org.springframework.boot.actuate.autoconfigure.security.servlet.ManagementWebSecurityAutoConfiguration.class
 })
 @ComponentScan(basePackages = {"com.ruoyi"})
-@EnableWeChat
 @EnableScheduling//license
 public class RuoYiApplication {
 

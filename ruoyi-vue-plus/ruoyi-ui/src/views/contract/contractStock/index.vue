@@ -179,14 +179,6 @@
               >修改</el-button>
               <el-button
                 v-if="scope.row.contractStatus != '0'"
-                v-hasPermi="['contract:contractStock:changeFile']"
-                size="mini"
-                type="text"
-                icon="el-icon-upload2"
-                @click="changeSealFile(scope.row)"
-              >变更文件</el-button>
-              <el-button
-                v-if="scope.row.contractStatus != '0'"
                 v-hasPermi="['contract:contractStock:download']"
                 size="mini"
                 type="text"
@@ -292,7 +284,6 @@
       @close="showApplyForm = false"
       @refresh="refresh"
     />
-    <changeSealFile ref="changeSealFile" @refresh="getList" />
     <doc-dialog ref="triggerDocDialog" />
     <contract-cancel ref="contractCancel" @refresh="refresh" />
   </div>
@@ -307,7 +298,6 @@ import createContract from '@/views/contract/contractDraft/createContract.vue'
 import applyForm from '@/views/contract/contractDraft/apply.vue'
 import request from '@/utils/request'
 import docManage from '@/views/conf/document'
-import changeSealFile from '@/views/contract/contractTask/changeSealFile.vue'
 import contractCancel from '@/views/contract/contractStock/contractCancel.vue'
 import {
   delContractDraft
@@ -315,7 +305,7 @@ import {
 export default {
   dicts: ['CONTRACT_REVIEW_STATUS', 'CONTRACT_STATUS'],
 
-  components: { docDialog, contractInfoDialog, createContract, applyForm, docManage, changeSealFile, contractCancel },
+  components: { docDialog, contractInfoDialog, createContract, applyForm, docManage, contractCancel },
   data() {
     return {
       showApplyForm: false,
@@ -523,10 +513,6 @@ export default {
       this.$refs.upload.submit()
     },
 
-    // 更新双章
-    changeSealFile(row) {
-      this.$refs.changeSealFile.showDialog(row)
-    },
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids

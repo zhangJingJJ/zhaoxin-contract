@@ -7,8 +7,6 @@ import java.util.List;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.ruoyi.contract.domain.ContractAuditForm;
-import com.ruoyi.contract.domain.ContractChangeForm;
-import com.ruoyi.contract.domain.ContractDisputeNode;
 import com.ruoyi.contract.domain.ContractRemarks;
 
 import io.swagger.annotations.ApiModel;
@@ -275,20 +273,10 @@ public class ContractBookVo {
     private String relatedContractCode;
 
     /**
-     * 变更记录
-     */
-    private List<ContractChangeForm> changeForm;
-
-    /**
      * 备注记录
      */
     private List<ContractRemarks> contractRemarks;
     
-    /**
-     * 纠纷信息
-     */
-    private ContractDisputeNode dispute;
-
     /**
      * 是否我方模板
      */

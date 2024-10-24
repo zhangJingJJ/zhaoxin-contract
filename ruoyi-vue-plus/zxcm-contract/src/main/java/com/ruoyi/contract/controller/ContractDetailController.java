@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
@@ -36,43 +35,31 @@ import com.ruoyi.conf.domain.vo.ConfProjectVo;
 import com.ruoyi.conf.domain.vo.WorkHandoverVo;
 import com.ruoyi.conf.service.IConfArchivesService;
 import com.ruoyi.conf.service.IConfProjectService;
-import com.ruoyi.conf.service.IConfSealService;
 import com.ruoyi.conf.service.ITContractCounterpartService;
 import com.ruoyi.conf.service.ITSigningSubjectService;
 import com.ruoyi.conf.service.IWorkHandoverService;
 import com.ruoyi.contract.domain.ContractAuditForm;
-import com.ruoyi.contract.domain.ContractChangeForm;
 import com.ruoyi.contract.domain.ContractDraft;
 import com.ruoyi.contract.domain.bo.ContractBorrowBo;
-import com.ruoyi.contract.domain.bo.ContractChangeFormBo;
 import com.ruoyi.contract.domain.bo.ContractDraftFilesBo;
 import com.ruoyi.contract.domain.vo.ContractArchivesFileVo;
 import com.ruoyi.contract.domain.vo.ContractBookVo;
 import com.ruoyi.contract.domain.vo.ContractBorrowVo;
-import com.ruoyi.contract.domain.vo.ContractChangeFormVo;
 import com.ruoyi.contract.domain.vo.ContractDraftFilesVo;
 import com.ruoyi.contract.enums.ContractEnums;
 import com.ruoyi.contract.mapper.ContractAuditFormMapper;
-import com.ruoyi.contract.mapper.ContractChangeFormMapper;
 import com.ruoyi.contract.mapper.ContractDraftMapper;
-import com.ruoyi.contract.model.ContractDetailSealModel;
 import com.ruoyi.contract.service.IContractArchivesFileService;
 import com.ruoyi.contract.service.IContractAuditService;
 import com.ruoyi.contract.service.IContractBorrowService;
-import com.ruoyi.contract.service.IContractChangeFormService;
 import com.ruoyi.contract.service.IContractDraftFilesService;
-import com.ruoyi.contract.service.IContractSealService;
 import com.ruoyi.contract.service.impl.ContractDraftServiceImpl;
 import com.ruoyi.event.ContractEvent;
 import com.ruoyi.event.ContractEventEnum;
 import com.ruoyi.form.domain.Form;
-import com.ruoyi.form.domain.FormField;
-import com.ruoyi.form.domain.vo.FormVo;
-import com.ruoyi.form.service.IFormFieldService;
 import com.ruoyi.form.service.IFormService;
 import com.ruoyi.system.mapper.SysUserMapper;
 import com.ruoyi.system.service.ISysUserService;
-import com.ruoyi.verify.annotion.VLicense;
 
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.json.JSONArray;
@@ -98,21 +85,16 @@ public class ContractDetailController extends BaseController {
     private final ContractAuditFormMapper contractAuditFormMapper;
     private final IConfProjectService iConfProjectService;
     private final IConfArchivesService iConfArchiveService;
-    private final IConfSealService iConfSealService;
     private final ITContractCounterpartService iTContractCounterpartService;
     private final ITSigningSubjectService iTSigningSubjectService;
     private final IFormService formService;
     private final DictService dictService;
     private final IContractDraftFilesService contractDraftFilesService;
-    private final IContractChangeFormService contractChangeFormService;
     private final SysUserMapper userMapper;
     private final IContractAuditService iContractAuditService;
-    private final IContractSealService iContractSealService;
     private final IFormService iFormService;
-    private final IFormFieldService iformFieldService;
     private final IContractArchivesFileService contractArchivesFileService;
     private final IWorkHandoverService workHandoverServiceImpl;
-    private final ContractChangeFormMapper contractChangeFormMapper;
     private final ISysUserService userService;
     private final IContractBorrowService contractBorrowService;
     @Autowired
@@ -127,7 +109,6 @@ public class ContractDetailController extends BaseController {
      */
     @ApiOperation("查询合同明细")
     @GetMapping()
-    @VLicense
     @Log(title = "查看合同明细", businessType = BusinessType.OTHER)
     public R<Map<String, Object>> contractDetail(Long contractId) {
         ContractDraft draft = contractDraftMapper.selectById(contractId);
@@ -187,18 +168,6 @@ public class ContractDetailController extends BaseController {
             SysUser user = userMapper.selectUserById(Long.valueOf(draft.getContractChargeId()));
             draft.setContractChargeName(user == null ? "-" : user.getNickName());
 
-            // 查询合同变更信息
-            ContractChangeFormBo changeBo = new ContractChangeFormBo();
-            changeBo.setContractId(Long.valueOf(draft.getId()));
-            List<ContractChangeFormVo> changes = contractChangeFormService.queryList(changeBo);
-
-            List<ContractDetailSealModel> sealList =
-                iContractSealService.queryUseSealByContractId(contractId.toString());
-
-            // 解析扩展字段数据
-            Form dynamicForm = JsonUtils.parseObject(draft.getExtForm(), Form.class);
-            FormVo formVo = getFormDetail(dynamicForm);
-
             // 获取档案信息
             if (StringUtils.isNotEmpty(draft.getContractArchivesId())) {
                 archive = iConfArchiveService.queryById(draft.getContractArchivesId());
@@ -224,14 +193,11 @@ public class ContractDetailController extends BaseController {
             result.put("form", form);
             result.put("applyUser", applyUser != null ? applyUser.getNickName() : "");
             result.put("auditForms", auditForms);
-            result.put("changeForms", changes);
             result.put("files", reviewFiles == null ? draftFiles : reviewFiles);
             result.put("contractType", buffer1.substring(0, buffer1.length() - 1));
             result.put("project", project);
             result.put("currencyName", currencyName);
             result.put("stamps", stamps.length() != 0 ? stamps.substring(0, stamps.length() - 1) : stamps);
-            result.put("sealList", sealList);
-            result.put("dynamicForm", formVo);
             result.put("archive", archive);
             result.put("archiveContractFiles", archiveContractFiles);
             result.put("archiveTaskFiles", archiveTaskFiles);
@@ -307,7 +273,6 @@ public class ContractDetailController extends BaseController {
      */
     @ApiOperation("查询合同明细")
     @GetMapping("/audit")
-    @VLicense
     public R<Map<String, Object>> contractAuditDetail(String instanceId, String contractId) {
         LambdaQueryWrapper<ContractAuditForm> lqw = Wrappers.lambdaQuery();
         lqw.eq(ContractAuditForm::getInstanceId, instanceId);
@@ -323,7 +288,6 @@ public class ContractDetailController extends BaseController {
 
         // 解析扩展字段数据
         Form dynamicForm = JsonUtils.parseObject(draft.getExtForm(), Form.class);
-        FormVo formVo = getFormDetail(dynamicForm);
 
         // 获取applyUser
         SysUser applyUser = userService.selectUserById(Long.valueOf(form.getApplyUserId()));
@@ -335,7 +299,6 @@ public class ContractDetailController extends BaseController {
             draft.getEndTime(), draft.getContractChangeStatus()));
         result.put("form", form);
         result.put("applyUser", applyUser != null ? applyUser.getNickName() : "");
-        result.put("dynamicForm", formVo);
         return R.ok(result);
     }
 
@@ -346,7 +309,6 @@ public class ContractDetailController extends BaseController {
      */
     @ApiOperation("查询合同明细")
     @GetMapping("/mobileDetail")
-    @VLicense
     public R<Map<String, Object>> contractMobileDetail(String id) {
         ContractDraft draft = contractDraftMapper.selectById(id);
         ContractAuditForm form = contractAuditFormMapper.selectById(draft.getAuditId());
@@ -366,7 +328,6 @@ public class ContractDetailController extends BaseController {
      */
     @ApiOperation("查询合同明细")
     @GetMapping("/auditMobile")
-    @VLicense
     public R<Map<String, Object>> contractAuditMobileDetail(String instanceId, String contractId) {
         LambdaQueryWrapper<ContractAuditForm> lqw = Wrappers.lambdaQuery();
         lqw.eq(ContractAuditForm::getInstanceId, instanceId);
@@ -440,7 +401,6 @@ public class ContractDetailController extends BaseController {
 
         // 解析扩展字段数据
         Form dynamicForm = JsonUtils.parseObject(draft.getExtForm(), Form.class);
-        FormVo formVo = getFormDetail(dynamicForm);
 
         // 项目查询
         ConfProjectVo project = iConfProjectService.queryById("" + form.getProjectId());
@@ -456,7 +416,6 @@ public class ContractDetailController extends BaseController {
             draft.getEndTime(), draft.getContractChangeStatus()));
         result.put("form", form);
         result.put("applyUser", applyUser != null ? applyUser.getNickName() : "");
-        result.put("dynamicForm", formVo);
         result.put("project", project);
         result.put("chargeUser", chargeUser);
         return result;
@@ -473,7 +432,6 @@ public class ContractDetailController extends BaseController {
 
     @ApiOperation("查询合同文件明细")
     @GetMapping("/contractFiles")
-    @VLicense
     public R<Map<String, Object>> contractFiles(Long contractId, String versionName, String contractCode) {
 
         if (contractId == null && StringUtils.isEmpty(contractCode)) {
@@ -515,64 +473,6 @@ public class ContractDetailController extends BaseController {
         result.put("form", form);
         result.put("draftFiles", draftFiles);
         result.put("files", reviewFiles == null ? draftFiles : reviewFiles);
-        return R.ok(result);
-    }
-
-    @ApiOperation("查询变更单文件")
-    @GetMapping("/changeFiles")
-    @VLicense
-    public R<Map<String, Object>> changeFiles(Long changeId) {
-        // TODO 考虑权限问题
-        ContractChangeForm changeForm = contractChangeFormMapper.selectById(changeId);
-        Map<String, Object> result = new HashMap<String, Object>();
-        result.put("files", changeForm.getUploadFile());
-        return R.ok(result);
-    }
-
-    private FormVo getFormDetail(Form form) {
-        FormVo formVo = new FormVo();
-        formVo.setId(form.getId());
-        formVo.setCode(form.getCode());
-        formVo.setName(form.getName());
-        formVo.setVueModule(form.getVueModule());
-        formVo.setJson(form.getJson());
-        formVo.setJsonArray(JSONUtil.parseArray(form.getJson()));
-        List<FormField> fields = iformFieldService.getAll();
-        Map<Long, FormField> dbFields =
-            fields.stream().collect(Collectors.toMap(FormField::getId, FormField -> FormField));
-
-        List<Long> fieldIds = JsonUtils.parseArray(formVo.getJson(), Long.class);
-        List<FormField> realField = new ArrayList<FormField>();
-        for (Long fieldId : fieldIds) {
-            realField.add(dbFields.get(fieldId));
-        }
-        formVo.setFields(realField);
-        iFormService.getFormField(dbFields, formVo);
-        return formVo;
-    }
-
-    /**
-     * 查询合同印章明细
-     *
-     * @return
-     */
-    @ApiOperation("查询合同印章明细")
-    @GetMapping("sealList")
-    @Log(title = "查看合同印章明细", businessType = BusinessType.OTHER)
-    public R<Map<String, Object>> sealList(Long contractId) {
-        ContractDraft draft = contractDraftMapper.selectById(contractId);
-
-        if (!this.PermissionCheck(draft)) {
-            throw new ServiceException("您没有权限查阅该文档");
-        }
-
-        List<ContractDetailSealModel> sealList = iContractSealService.queryUseSealByContractId(contractId.toString());
-
-        Map<String, Object> result = new HashMap<String, Object>();
-        result.put("draft", draft);
-        result.put("fulfilStatus", ContractDraftServiceImpl.getFulfilStatus(draft.getEffectiveTime(),
-            draft.getEndTime(), draft.getContractChangeStatus()));
-        result.put("sealList", sealList);
         return R.ok(result);
     }
 }

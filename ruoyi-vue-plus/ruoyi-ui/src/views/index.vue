@@ -40,14 +40,6 @@
                 <div>
                   <div style="padding-left: 10px">
                     <el-tabs v-model="activeName">
-                      <!--
-                      <el-tab-pane v-if="checkPermi(['contract:draftCoordination:query'])" label="我的合同">
-                        <span slot="label">
-                          我的合同
-                        </span>
-                        <myContract class="indexTabItem"/>
-                      </el-tab-pane>
-                      -->
                       <el-tab-pane
                         v-if="checkPermi(['contract:workflow:query'])"
                         label="待审批"
@@ -67,40 +59,6 @@
                           @updateCount="updateCount"
                         />
                       </el-tab-pane>
-                      <el-tab-pane
-                        v-if="checkPermi(['contract:draftCoordination:query'])"
-                        label="协同任务"
-                        name="coordination"
-                      >
-                        <span slot="label">
-                          待协同
-                          <el-badge
-                            v-if="todoCount.coordinationCount > 0"
-                            :value="todoCount.coordinationCountShow"
-                            class="item"
-                          />
-                        </span>
-                        <coordinationList
-                          v-if="activeName == 'coordination'"
-                          class="indexTabItem"
-                          @updateCount="updateCount"
-                        />
-                      </el-tab-pane>
-                      <el-tab-pane label="待归档" name="uploadSeal">
-                        <span slot="label">
-                          待归档
-                          <el-badge
-                            v-if="todoCount.uploadSealCount > 0"
-                            :value="todoCount.uploadSealCountShow"
-                            class="item"
-                          />
-                        </span>
-                        <uploadSealList
-                          v-if="activeName == 'uploadSeal'"
-                          class="indexTabItem"
-                          @updateCount="updateCount"
-                        />
-                      </el-tab-pane>
                       <el-tab-pane label="即将到期" name="remind">
                         <span slot="label">
                           即将到期
@@ -112,63 +70,6 @@
                         </span>
                         <remindList
                           v-if="activeName == 'remind'"
-                          class="indexTabItem"
-                          @updateCount="updateCount"
-                        />
-                      </el-tab-pane>
-                      <el-tab-pane
-                        :disabled="!checkPermi(['contract:seal:list'])"
-                        label="待用印"
-                        name="seal"
-                      >
-                        <span slot="label">
-                          待用印
-                          <el-badge
-                            v-if="todoCount.sealCount > 0"
-                            :value="todoCount.sealCountShow"
-                            class="item"
-                          />
-                        </span>
-                        <seal
-                          v-if="activeName == 'seal'"
-                          class="indexTabItem"
-                          @updateCount="updateCount"
-                        />
-                      </el-tab-pane>
-                      <el-tab-pane
-                        :disabled="!checkPermi(['contract:review:list'])"
-                        label="待复核"
-                        name="review"
-                      >
-                        <span slot="label">
-                          待复核
-                          <el-badge
-                            v-if="todoCount.reviewCount > 0"
-                            :value="todoCount.reviewCountShow"
-                            class="item"
-                          />
-                        </span>
-                        <reviewList
-                          v-if="activeName == 'review'"
-                          class="indexTabItem"
-                          @updateCount="updateCount"
-                        />
-                      </el-tab-pane>
-                      <el-tab-pane
-                        v-if="checkPermi(['contract:fulfilTask:edit'])"
-                        label="履约任务"
-                        name="task"
-                      >
-                        <span slot="label">
-                          履约任务
-                          <el-badge
-                            v-if="todoCount.taskCount > 0"
-                            :value="todoCount.taskCountShow"
-                            class="item"
-                          />
-                        </span>
-                        <taskList
-                          v-if="activeName == 'task'"
                           class="indexTabItem"
                           @updateCount="updateCount"
                         />
@@ -204,11 +105,6 @@
         </el-col>
       </el-row>
     </div>
-    <!-- <archives-dialog ref="triggerArchivesDialog" />
-    <director-dialog ref="triggerDirectorDialog" />
-    <doc-dialog ref="triggerDocDialog" />
-    <task-dialog ref="triggerTaskDialog" />
-    <contractInfo-dialog v-if="showContractInfo" ref="triggerContractDialog" /> -->
   </div>
 </template>
 
@@ -216,38 +112,26 @@
 import archivesDialog from "./components/BizDialog/ArchivesDialog/inedx.vue";
 import directorDialog from "./components/BizDialog/DirectorDialog/index.vue";
 import docDialog from "./components/BizDialog/DocDialog/index.vue";
-import taskDialog from "./components/BizDialog/TaskDialog/index.vue";
 import contractInfoDialog from "./components/BizDialog/ContractInfoDialog/index.vue";
 import dataList from "./dashboard/dataList";
-import taskList from "./dashboard/task";
 import borrowList from "./dashboard/borrow";
-import coordinationList from "./dashboard/coordination";
 import myContract from "./dashboard/myContract";
-import seal from "./dashboard/seal";
-import reviewList from "./dashboard/review";
 import todo from "./dashboard/todo";
 import request from "@/utils/request";
 import { checkPermi } from "@/utils/permission"; // 权限判断函数
 import functionList from "./dashboard/function.vue";
 import remindList from "./dashboard/remindList.vue";
-import uploadSealList from "./dashboard/uploadSealList.vue";
 export default {
   components: {
     archivesDialog,
     directorDialog,
     docDialog,
-    taskDialog,
     contractInfoDialog,
     dataList,
-    taskList,
     borrowList,
-    coordinationList,
-    seal,
-    reviewList,
     todo,
     functionList,
     myContract,
-    uploadSealList,
     remindList,
   },
   data() {

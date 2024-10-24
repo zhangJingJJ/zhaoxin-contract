@@ -8,3 +8,4 @@ public class WebSocketMessage {
 	String content;
 	String title;
 }
+ 

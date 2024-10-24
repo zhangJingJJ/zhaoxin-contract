@@ -1,7 +1,6 @@
 package com.ruoyi.form.service;
 
 import com.ruoyi.form.domain.Form;
-import com.ruoyi.form.domain.FormField;
 import com.ruoyi.form.domain.vo.FormVo;
 import com.ruoyi.form.domain.bo.FormBo;
 
@@ -42,12 +41,6 @@ public interface IFormService {
      * 校验并批量删除合同类型配置信息
      */
     Boolean deleteWithValidByIds(Collection<Long> ids, Boolean isValid);
-
-    /**
-     * 转换数据结构
-     */
-	void getFormField(Map<Long, FormField> dbFields, FormVo vo);
-
 
 	Boolean updateStauts(FormBo bo);
 }

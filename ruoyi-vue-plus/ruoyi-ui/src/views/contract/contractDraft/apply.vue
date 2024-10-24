@@ -432,9 +432,7 @@
                           </el-select>
                         </el-form-item>
                       </td>
-                      <td class="tdLabel" style="width: 15%">
-                        资质信息
-                      </td>
+                      <td class="tdLabel" style="width: 15%">资质信息</td>
                       <td>
                         <el-form-item
                           label="申请资质明细"
@@ -565,9 +563,6 @@
                     </tr> -->
                   </table>
                 </div>
-                <h3 v-if="hasExt">扩展信息:</h3>
-                <dynamic-form ref="dynamicForm" />
-                <clause v-show="contractInfo.contractTemplateId" ref="clause" />
                 <h3 v-show="contractInfo.contractStock != '1'">
                   发起人&流程信息:
                 </h3>
@@ -636,59 +631,6 @@
                     </tr>
                   </table>
                 </div>
-                <!-- <h3>履约任务管理:</h3>
-              <el-form-item label="" prop="" style="padding-bottom: 100px">
-                <el-button size="mini" type="primary" @click="createTask()"
-                  >任务管理</el-button
-                >
-                <el-table
-                  :data="taskData"
-                  style="width: 100%; margin-bottom: 20px"
-                  row-key="taskId"
-                  border
-                  default-expand-all
-                  :tree-props="{
-                    children: 'children',
-                    hasChildren: 'hasChildren',
-                  }"
-                >
-                  <el-table-column prop="label" label="名称" width="250">
-                    <template slot-scope="scope">
-                      <i
-                        class="el-icon-s-order text-primary"
-                        v-if="scope.row.type == 'task'"
-                      />{{ scope.row.label }}
-                    </template>
-                  </el-table-column>
-                  <el-table-column prop="deadline" label="截止时间" width="180">
-                    <template slot-scope="scope">
-                      {{ parseTime(scope.row.deadline, "{y}-{m}-{d}") }}
-                    </template>
-                  </el-table-column>
-                  <el-table-column
-                    label="金额"
-                    align="right"
-                    prop="inOutCash"
-                    width="200"
-                  >
-                    <template slot-scope="scope">
-                      <span v-if="scope.row.type == 'task'">
-                        <el-tag type="success" v-if="scope.row.taskType == 1"
-                          >收</el-tag
-                        >
-                        <el-tag
-                          type="danger"
-                          v-else-if="scope.row.taskType == 2"
-                          >支</el-tag
-                        >
-                        <el-tag v-else>非收支</el-tag>
-                      </span>
-                      {{ moneyFormat(scope.row.amount) }}
-                    </template>
-                  </el-table-column>
-                </el-table>
-                <fulfil-form ref="fulfilForm" @refresh="searchTask" />
-              </el-form-item> -->
               </el-form>
             </div>
           </el-tab-pane>
@@ -710,7 +652,6 @@
           @refresh="applySuccess"
         />
       </div>
-      
     </div>
   </transition>
 </template>
@@ -726,8 +667,6 @@ import {
 import orgSelect from "@/components/OrgSelect";
 import flowPane from "@/views/workflow/myApply/create";
 import { getContractDraft } from "@/api/contract/contractDraft";
-import dynamicForm from "@/views/components/dynamicForm";
-import fulfilForm from "../fulfilTask/fulfilForm.vue";
 import { mapGetters } from "vuex";
 import { getTaskJson } from "@/api/contract/fulfilTask";
 import { firstErrorFocus } from "@/utils/validate";
@@ -741,23 +680,19 @@ import {
   highPrecisionDiv,
 } from "@/utils/math";
 import merchant from "./merchant.vue";
-import clause from "./clause.vue";
 import contractInfo from "./info/index.vue";
 import { getAmountChinese } from "@/utils/activiti";
 import { getMyDept } from "@/api/system/dept";
 import flowShow from "@/views/contract/contractDraft/flowShow.vue";
 export default {
   components: {
-    dynamicForm,
-    fulfilForm,
     flowPane,
     selectContractDialog,
     merchant,
-    clause,
     contractInfo,
     CredentialTransfer,
     CredentialSelect,
-    flowShow
+    flowShow,
   },
   dicts: [
     "CONTRACT_CURRENCY",
@@ -834,7 +769,7 @@ export default {
         taxAmount: "0",
         excludeTaxAmount: "0",
         tax: "0",
-        stampOrder: '0',
+        stampOrder: "0",
         invoiceType: "special",
         remarks: "",
         projectId: "",
@@ -843,7 +778,6 @@ export default {
         renewalText: undefined,
         projectManager: undefined,
         moneyPeriod: "",
-        clauses: "",
         merchant: "",
         amountCN: "",
         qualifications: [],
@@ -981,8 +915,6 @@ export default {
             this.contractInfo.auditForm.qualificationsArray
           );
         }
-
-        var oldDynamicForm = undefined;
         const code = response.data.form.instanceDefKey;
         if (code != null) {
           this.getWorkflowName(code);
@@ -1061,17 +993,11 @@ export default {
           this.form.stampOrder = this.contractInfo.auditForm.stampOrder;
           this.form.inouttype = this.contractInfo.auditForm.inouttype;
           this.form.remarks = this.contractInfo.auditForm.remarks;
-          // 解析条款
-          if (this.contractInfo.auditForm.clauses) {
-            this.form.clauses = this.contractInfo.auditForm.clauses;
-          }
 
           // 解析签约方
           if (this.contractInfo.auditForm.merchant) {
             this.form.merchant = this.contractInfo.auditForm.merchant;
           }
-
-          oldDynamicForm = JSON.parse(this.contractInfo.auditForm.extForm);
         }
         this.form.contractTypeId = this.contractInfo.form.id;
         this.form.contractName = this.contractInfo.contractName;
@@ -1080,7 +1006,6 @@ export default {
         this.form.relatedContractName = this.contractInfo.relatedContractName;
         this.form.relatedType = this.contractInfo.relatedType;
         this.pageLoading = false;
-        this.$refs.dynamicForm.init(this.contractInfo.form);
         this.$refs.moneyInput.init(this.form.amount);
         this.$refs.moneyInput2.init(this.form.excludeTaxAmount);
 
@@ -1090,29 +1015,6 @@ export default {
           this.contractInfo.form.jsonArray.length > 0
         ) {
           this.hasExt = true;
-        }
-
-        if (
-          oldDynamicForm != undefined &&
-          JSON.stringify(oldDynamicForm.json) ==
-            JSON.stringify(this.contractInfo.form.json)
-        ) {
-          this.$refs.dynamicForm.setData(
-            JSON.parse(this.contractInfo.auditForm.extData)
-          );
-        }
-
-        if (this.contractInfo.contractTemplateId) {
-          // 首先需要是模板合同
-          if (this.form.clauses) {
-            if (this.$refs.clause) {
-              this.$refs.clause.setValue(JSON.parse(this.form.clauses));
-            }
-          } else {
-            if (this.$refs.clause) {
-              this.$refs.clause.getClause(this.contractInfo.contractTemplateId);
-            }
-          }
         }
 
         if (this.contractInfo.merchant) {
@@ -1220,9 +1122,6 @@ export default {
 
         this.$refs.moneyInput.init(this.form.amount);
         this.$refs.moneyInput2.init(this.form.excludeTaxAmount);
-        this.$refs.dynamicForm.setData(
-          JSON.parse(this.contractInfo.auditForm.extData)
-        );
       }
     },
     projectChange(data) {
@@ -1249,51 +1148,27 @@ export default {
         );
       }
 
-      // 获取条款信息
-      if (this.contractInfo.contractTemplateId) {
-        if (this.$refs.clause) {
-          this.form.clauses = JSON.stringify(this.$refs.clause.getValue());
-        }
-      }
       localStorage.setItem(
         "contract" + this.form.contractId,
         JSON.stringify(this.form)
       );
-
-      this.$refs.dynamicForm.$refs.generateForm.getData(false).then((data) => {
-        // 保存动态表单
-        localStorage.setItem(
-          "contract_form" + this.form.contractId,
-          JSON.stringify(data)
-        );
-      });
       this.$modal.msgSuccess("保存成功");
     },
     browserRemove() {
       localStorage.removeItem("contract" + this.form.contractId);
-      localStorage.removeItem("contract_form" + this.form.contractId);
     },
     browserGet() {
       var contract = localStorage.getItem("contract" + this.form.contractId);
-      var data = localStorage.getItem("contract_form" + this.form.contractId);
       if (contract) {
         contract = JSON.parse(contract);
         if (contract.merchant) {
           this.$refs.merchant.setValue(JSON.parse(contract.merchant));
-        }
-        if (contract.clauses) {
-          if (this.$refs.clause) {
-            this.$refs.clause.setValue(JSON.parse(contract.clauses));
-          }
         }
         this.form = contract;
         if (this.$refs.moneyInput) this.$refs.moneyInput.init(this.form.amount);
         if (this.$refs.moneyInput2) {
           this.$refs.moneyInput2.init(this.form.excludeTaxAmount);
         }
-      }
-      if (data) {
-        this.$refs.dynamicForm.setData(JSON.parse(data));
       }
     },
     createTask() {
@@ -1304,7 +1179,6 @@ export default {
         amount: this.form.amount,
         inOut: this.form.inoutType,
       };
-      this.$refs.fulfilForm.init(data);
     },
     goBack() {
       this.$emit("close");
@@ -1330,63 +1204,41 @@ export default {
         return;
       }
 
-      // 获取条款信息
-      if (this.contractInfo.contractTemplateId) {
-        if (this.$refs.clause) {
-          this.form.clauses = JSON.stringify(this.$refs.clause.getValue());
-        }
-      }
-
-      // 验证动态表单
-      this.$refs.dynamicForm.$refs.generateForm.getData(true).then((data) => {
-        // 啥也不干
-      });
       this.$refs["form"].validate((valid) => {
         if (valid) {
           const that = this;
 
-          // 验证动态表单
-          this.$refs.dynamicForm.$refs.generateForm
-            .getData(true)
-            .then((data) => {
-              that.isSubmit = true;
-              // 封装动态表单字段
-              const form = that.$refs.dynamicForm.getForm();
-              that.form.extForm = JSON.stringify(form);
-              that.form.extData = JSON.stringify(data);
-              that.form.subjects = JSON.stringify(that.form.subjectsArray);
-              that.form.partners = JSON.stringify(that.form.partnersArray);
-              that.form.stampType = JSON.stringify(that.form.stampTypeArray);
-              that.form.certificateType = JSON.stringify(
-                that.form.certificateTypeArray
-              );
-              that.form.qualificationsArray = JSON.stringify(
-                that.form.qualifications
-              );
-              that.form.uploadFile = JSON.stringify(that.form.uploadFileArray);
+          that.isSubmit = true;
 
-              // 提交数据
-              addContractAudit(that.form)
-                .then((res) => {
-                  that.isSubmit = false;
-                  this.browserRemove();
+          that.form.subjects = JSON.stringify(that.form.subjectsArray);
+          that.form.partners = JSON.stringify(that.form.partnersArray);
+          that.form.stampType = JSON.stringify(that.form.stampTypeArray);
+          that.form.certificateType = JSON.stringify(
+            that.form.certificateTypeArray
+          );
+          that.form.qualificationsArray = JSON.stringify(
+            that.form.qualifications
+          );
+          that.form.uploadFile = JSON.stringify(that.form.uploadFileArray);
 
-                  if (this.fileEdit) {
-                    that.step = 2;
-                    that.$refs.contractInfo.loadDoc(that.contractInfo);
-                  } else {
-                    that.$modal.msgSuccess("数据保存成功");
-                    that.$emit("refresh");
-                  }
-                  //通知刷新待办
-                  this.$EventBus.$emit("updateTipCount");
-                })
-                .catch(function (reason) {
-                  that.isSubmit = false;
-                });
+          // 提交数据
+          addContractAudit(that.form)
+            .then((res) => {
+              that.isSubmit = false;
+              this.browserRemove();
+
+              if (this.fileEdit) {
+                that.step = 2;
+                that.$refs.contractInfo.loadDoc(that.contractInfo);
+              } else {
+                that.$modal.msgSuccess("数据保存成功");
+                that.$emit("refresh");
+              }
+              //通知刷新待办
+              this.$EventBus.$emit("updateTipCount");
             })
             .catch(function (reason) {
-              firstErrorFocus();
+              that.isSubmit = false;
             });
         } else {
           firstErrorFocus();
@@ -1472,7 +1324,6 @@ export default {
         );
       }
     },
-
   },
 };
 </script>

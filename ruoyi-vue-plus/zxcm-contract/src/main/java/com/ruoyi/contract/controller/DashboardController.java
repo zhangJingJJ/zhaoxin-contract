@@ -25,26 +25,15 @@ import com.ruoyi.common.helper.DataPermissionHelper;
 import com.ruoyi.common.helper.LoginHelper;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.contract.domain.ContractDraft;
-import com.ruoyi.contract.domain.ContractFulfilTask;
-import com.ruoyi.contract.domain.ContractReview;
 import com.ruoyi.contract.domain.bo.ContractBorrowBo;
 import com.ruoyi.contract.domain.bo.ContractDraftBo;
-import com.ruoyi.contract.domain.bo.ContractQualificationApplyBo;
 import com.ruoyi.contract.domain.vo.ContractBorrowVo;
 import com.ruoyi.contract.domain.vo.ContractDraftVo;
-import com.ruoyi.contract.domain.vo.ContractQualificationApplyVo;
 import com.ruoyi.contract.enums.ContractEnums;
 import com.ruoyi.contract.mapper.ContractDraftMapper;
-import com.ruoyi.contract.mapper.ContractFulfilTaskMapper;
-import com.ruoyi.contract.mapper.ContractReviewMapper;
 import com.ruoyi.contract.service.IContractBorrowService;
 import com.ruoyi.contract.service.IContractDraftService;
-import com.ruoyi.contract.service.IContractQualificationApplyService;
-import com.ruoyi.contract.service.IContractReviewService;
-import com.ruoyi.contract.service.IContractSealService;
 import com.ruoyi.contract.service.WorkflowService;
-import com.ruoyi.contract.service.impl.ContractFulfilTaskServiceImpl;
-import com.ruoyi.coordinate.service.IContractCollabUsersService;
 
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.date.DateUtil;
@@ -67,14 +56,8 @@ public class DashboardController extends BaseController {
 
     private final IContractDraftService iContractDraftService;
     private final ContractDraftMapper contractDraftMapper;
-    private final IContractSealService contractSealService;
-    private final IContractReviewService contractReviewService;
-    private final IContractCollabUsersService collabService;
-    private final IContractSealService sealService;
     private final WorkflowService workflowService;
-    private final IContractQualificationApplyService iContractQualificationApplyService;
     private final IContractBorrowService iContractBorrowService;
-    private final ContractFulfilTaskMapper contractFulfilTaskMapper;
 
     /**
      * 查询我的首页数据
@@ -170,44 +153,12 @@ public class DashboardController extends BaseController {
     @ApiOperation("查询我的首页数据")
     @GetMapping("/todoCount")
     public R<Map> todoCount() {
-        //待我协同数量
-        int coorCount = collabService.getMyTodoCount();
         
-        //待我用印数量
-        int sealCount = sealService.getMytodoCount();
-        //待我上传双章数量
-        //contractStatus == '4' && contractStampedStatus == '2'  用完印的
-        //contractStatus == '5' && contractReviewStatus == '5'  复核失败的
-        LambdaQueryWrapper<ContractDraft> lqw = new LambdaQueryWrapper<ContractDraft>();
-        List<String> status = new ArrayList<String>();
-        status.add(ContractEnums.ContractStatusEnums.signing.getIndex());
-        status.add(ContractEnums.ContractStatusEnums.signed.getIndex());
-        lqw.in(ContractDraft::getContractStatus, status);
-        
-        lqw.and(wq-> 
-            wq.and( wq1 -> wq1.eq(ContractDraft::getContractStampedStatus, ContractEnums.StampStatusEnums.pass.getIndex())
-                .eq(ContractDraft::getContractStatus, ContractEnums.ContractStatusEnums.signing.getIndex()))
-            .or( wq1 -> wq1.eq(ContractDraft::getContractReviewStatus, ContractEnums.ReviewStatusEnums.fail.getIndex())
-                .eq(ContractDraft::getContractStatus, ContractEnums.ContractStatusEnums.signed.getIndex())));
-        
-
-        lqw.eq(ContractDraft::getDelFlag, "0");
-        lqw.eq(ContractDraft::getDrafterId, LoginHelper.getLoginUser().getUserId());
-        Long uploadSealCount = contractDraftMapper.countNum(lqw);
-        
-        //待复核数量
-        long toReviewCount = 0;
-        if (StpUtil.hasPermission("contract:review:list")) {
-            toReviewCount = contractReviewService.getToReviewCount();
-        }
-        
-        //待我修订数量
-        long myEditCount = workflowService.getMyEditCount();
         //待我审批数量
         long myAuditCount = workflowService.getMyTodoCount();
         //即将到期合同数量,并且未设置续约
-        lqw = new LambdaQueryWrapper<ContractDraft>();
-        status = new ArrayList<String>();
+        LambdaQueryWrapper<ContractDraft> lqw = new LambdaQueryWrapper<ContractDraft>();
+        List<String> status = new ArrayList<String>();
         status.add(ContractEnums.ContractStatusEnums.fulfil.getIndex());
         status.add(ContractEnums.ContractStatusEnums.suspend.getIndex());
         lqw.in(ContractDraft::getContractStatus, status);
@@ -223,16 +174,6 @@ public class DashboardController extends BaseController {
         lqw.last(s);
         Long remindCount = contractDraftMapper.countNum(lqw);
         
-        //待我审批的资质
-        long qaTotal = 0;
-        if (StpUtil.hasPermission("contract:qualificationApply:applySign")) {
-            ContractQualificationApplyBo bo = new ContractQualificationApplyBo();
-            bo.setQualificationApplyStatus("1");
-            PageQuery pageQuery = new PageQuery();
-            TableDataInfo<ContractQualificationApplyVo> qa = iContractQualificationApplyService.queryPageList(bo, pageQuery);
-            qaTotal = qa.getTotal();
-        }
-        
         //待我审批的档案
         long aaTotal = 0;
         if (StpUtil.hasPermission("contract:borrow:check")) {
@@ -242,27 +183,11 @@ public class DashboardController extends BaseController {
             TableDataInfo<ContractBorrowVo> aa = iContractBorrowService.pageBorrow(bb, pageQuery);
             aaTotal = aa.getTotal();
         }
-
-        
-        //我的待办任务
-        LambdaQueryWrapper<ContractFulfilTask> queryWrapper = new LambdaQueryWrapper<ContractFulfilTask>();
-        queryWrapper.eq(ContractFulfilTask::getTaskStatus, ContractFulfilTaskServiceImpl.STATUS_UNDO)
-        .eq(ContractFulfilTask::getAssigneeUserId, LoginHelper.getUserId())
-        .isNotNull(ContractFulfilTask::getDeadline)
-        .eq(ContractFulfilTask::getType, "task");
-        Long todoTaskCount = contractFulfilTaskMapper.selectCount(queryWrapper);
         
         Map map = new HashMap();
-        map.put("coorCount", coorCount);
-        map.put("sealCount", sealCount);
-        map.put("uploadSealCount", uploadSealCount);
-        map.put("toReviewCount", toReviewCount);
-        map.put("myEditCount", myEditCount);
         map.put("myAuditCount", myAuditCount);
         map.put("remindCount", remindCount);
-        map.put("qualificationAuditCount", qaTotal);
         map.put("borrowAuditCount", aaTotal);
-        map.put("todoTaskCount", todoTaskCount);
         return R.ok(map);
     }
     

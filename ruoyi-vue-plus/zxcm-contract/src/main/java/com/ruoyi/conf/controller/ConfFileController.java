@@ -37,7 +37,6 @@ import com.ruoyi.conf.domain.vo.ConfFileVo;
 import com.ruoyi.conf.service.IConfFileService;
 import com.ruoyi.event.ContractEvent;
 import com.ruoyi.event.ContractEventEnum;
-import com.ruoyi.onlyoffice.ChangeFileToPDFService;
 import com.ruoyi.util.ZipDownloadUtil;
 
 import cn.dev33.satoken.temp.SaTempUtil;
@@ -64,8 +63,6 @@ public class ConfFileController extends BaseController {
     @Autowired
     private ApplicationEventPublisher applicationEventPublisher;
     private static final String[] OFFICE_EXTENSIONS = {".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx"};
-    @Autowired
-    private ChangeFileToPDFService changeService;
 
     // 判断文件是否为Office文件的方法
     public static boolean isOfficeFile(String extension) {
@@ -130,28 +127,6 @@ public class ConfFileController extends BaseController {
         FileUtils.writeBytes(downloadPath, response.getOutputStream());
     }
 
-    @ApiOperation("企业微信获取文件信息")
-    @Log(title = "企业微信获取文件信息", businessType = BusinessType.DOWNLOAD)
-    @GetMapping("/info/{fileId}")
-    public R<Map<String, String>> info(@ApiParam("文件id") @PathVariable Long fileId, HttpServletResponse response)
-        throws IOException {
-        ConfFile confFile = iConfFileService.getById(fileId);
-        if (ObjectUtil.isNull(confFile)) {
-            throw new ServiceException("文件数据不存在!");
-        }
-        // 本地资源路径
-        String localPath = RuoYiConfig.getProfile();
-        // 数据库资源地址
-        String downloadPath = localPath + StringUtils.substringAfter(confFile.getUrl(), Constants.RESOURCE_PREFIX);
-        File file = new File(downloadPath);
-        Map<String, String> map = new HashMap<String, String>();
-        map.put("size", "" + file.length());
-        String token = SaTempUtil.createToken(fileId, 200);
-        map.put("token", token);
-
-        return R.ok(map);
-    }
-
     @ApiOperation("合同文件打包下载")
     @Log(title = "合同文件打包下载", businessType = BusinessType.DOWNLOAD)
     @PostMapping("/downloadZip")
@@ -171,90 +146,5 @@ public class ConfFileController extends BaseController {
         response.setContentType(MediaType.APPLICATION_OCTET_STREAM_VALUE);
         FileUtils.setAttachmentResponseHeader(response, "合同文件.zip");
         FileUtils.writeBytes(path, response.getOutputStream());
-    }
-    
-    @ApiOperation("合同文件pdf下载")
-    @Log(title = "合同文件pdf下载", businessType = BusinessType.DOWNLOAD)
-    @RequestMapping(value="/downloadPdf" ,method = {RequestMethod.POST, RequestMethod.GET})
-    public void downloadPdf(@RequestParam Long fileId, @RequestParam("contractId") String id,
-        @RequestParam("contractName") String name,
-        // @RequestParam("scene") String scene,
-        HttpServletResponse response) throws IOException {
-
-        ConfFile file = this.iConfFileService.getById(fileId);
-        if(file.getFileSuffix().equals(".doc") || file.getFileSuffix().equals(".docx")) {
-            
-        } else {
-            throw new ServiceException("文档格式错误");
-        }
-        
-        ContractEvent logEvent = new ContractEvent(this, id, ContractEventEnum.download);
-        applicationEventPublisher.publishEvent(logEvent);
-        
-        String destFile = changeService.covertToPdf(file);
-        // 下载名称
-        String downloadName = file.getOriginalName().replaceAll(".doc", "").replaceAll(".docx", "")+".pdf";
-        response.setContentType(MediaType.APPLICATION_OCTET_STREAM_VALUE);
-        FileUtils.setAttachmentResponseHeader(response, downloadName);
-        FileUtils.writeBytes(destFile, response.getOutputStream());
-    }
-    
-    @ApiOperation("移动端文档预览")
-    @Log(title = "移动端文档预览", businessType = BusinessType.DOWNLOAD)
-    @RequestMapping(value="/mobilePreview" ,method = {RequestMethod.POST, RequestMethod.GET})
-    public void mobilePreview(@RequestParam Long fileId, @RequestParam("contractId") String id,
-        @RequestParam("contractName") String name,
-        // @RequestParam("scene") String scene,
-        HttpServletResponse response) throws IOException {
-
-        ConfFile file = this.iConfFileService.getById(fileId);
-        String destFile = "";
-        if(file.getFileSuffix().equals(".doc") || file.getFileSuffix().equals(".docx") 
-            || file.getFileSuffix().equals(".xls") || file.getFileSuffix().equals(".xlsx")) {
-            destFile = changeService.covertToPdf(file);
-        } else if (file.getFileSuffix().equals(".pdf")) {
-            // 本地资源路径
-            String localPath = RuoYiConfig.getProfile();
-            destFile = localPath + StringUtils.substringAfter(file.getUrl(), Constants.RESOURCE_PREFIX);
-        } else {
-            throw new ServiceException("文档格式错误");
-        }
-        
-        ContractEvent logEvent = new ContractEvent(this, id, ContractEventEnum.download);
-        applicationEventPublisher.publishEvent(logEvent);
-        
-        // 下载名称
-        String downloadName = file.getOriginalName().replaceAll(".doc", "").replaceAll(".docx", "")+".pdf";
-        response.setContentType(MediaType.APPLICATION_OCTET_STREAM_VALUE);
-        FileUtils.setAttachmentResponseHeader(response, downloadName);
-        FileUtils.writeBytes(destFile, response.getOutputStream());
-    }
-
-    @ApiOperation("企业微信文件下载")
-    @GetMapping("/qywx/download/{fileId}")
-    public void wxDownload(@ApiParam("文件id") @PathVariable String fileId, HttpServletResponse response, String token)
-        throws IOException {
-        if (StringUtils.isEmpty(token)) {
-            throw new ServiceException("验证用户信息失败");
-        }
-        // 验证token
-        String result = SaTempUtil.parseToken(token, String.class);
-        if (!fileId.equals(result)) {
-            throw new ServiceException("验证用户信息失败");
-        }
-
-        ConfFile confFile = iConfFileService.getById(Long.valueOf(fileId));
-        if (ObjectUtil.isNull(confFile)) {
-            throw new ServiceException("文件数据不存在!");
-        }
-        // 本地资源路径
-        String localPath = RuoYiConfig.getProfile();
-        // 数据库资源地址
-        String downloadPath = localPath + StringUtils.substringAfter(confFile.getUrl(), Constants.RESOURCE_PREFIX);
-        // 下载名称
-        String downloadName = StringUtils.substringAfterLast(downloadPath, "/");
-        response.setContentType(MediaType.APPLICATION_OCTET_STREAM_VALUE);
-        FileUtils.setAttachmentResponseHeader(response, downloadName);
-        FileUtils.writeBytes(downloadPath, response.getOutputStream());
     }
 }

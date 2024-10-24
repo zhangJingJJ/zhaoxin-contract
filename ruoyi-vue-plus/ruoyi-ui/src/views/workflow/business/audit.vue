@@ -342,8 +342,6 @@
           </tr> -->
         </table>
       </div>
-      <h3 v-if="hasExt">扩展信息:</h3>
-      <dynamic-form ref="dynamicForm" />
       <h3>发起人信息:</h3>
       <div class="applyForm" style="">
         <table style="width: 100%" cellspacing="0">

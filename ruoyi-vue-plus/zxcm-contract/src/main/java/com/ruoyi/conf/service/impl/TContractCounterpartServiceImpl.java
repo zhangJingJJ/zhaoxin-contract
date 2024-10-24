@@ -56,9 +56,6 @@ public class TContractCounterpartServiceImpl implements ITContractCounterpartSer
     private ApplicationEventPublisher applicationEventPublisher;
     @Autowired
     private ConfArchivesMapper confArchivesMapper;
-    @Value("${tianyancha.url}")
-    private String tianyanchaUrl;
-    private String tianyanchaToken;
 
     /**
      * 查询相对方
@@ -167,23 +164,6 @@ public class TContractCounterpartServiceImpl implements ITContractCounterpartSer
         return flag;
     }
     
-    protected JSONObject executeGet(String url) {
-        String u = tianyanchaUrl;
-        u = u + url;
-        HttpRequest httpRequest = HttpUtil.createGet(u);
-        httpRequest.auth(tianyanchaToken);
-        try {
-            HttpResponse response = httpRequest.execute();
-            if (response.getStatus() != 200) {
-                throw new ServiceException("读取报错" + response.getStatus() + ", " + response.body());
-            }
-            JSONObject jo = JSONUtil.parseObj(response.body());
-            return jo;
-        } catch(Exception e) {
-            throw new ServiceException("请求天眼查失败，请联系管理员");
-        }
-    }
-
     /**
      * 修改相对方
      */

@@ -13,7 +13,6 @@ import com.ruoyi.common.annotation.DataColumn;
 import com.ruoyi.common.annotation.DataPermission;
 import com.ruoyi.common.core.mapper.BaseMapperPlus;
 import com.ruoyi.common.enums.permissionType.DataPermissionResource;
-import com.ruoyi.contract.domain.ContractChangeForm;
 import com.ruoyi.contract.domain.ContractDraft;
 import com.ruoyi.contract.domain.ContractRemarks;
 import com.ruoyi.contract.domain.vo.ContractBookVo;
@@ -180,25 +179,6 @@ public interface ContractDraftMapper extends BaseMapperPlus<ContractDraftMapper,
     public List<ContractBookVo> bookList(@Param("ew") Wrapper wrapper);
 
     /**
-     * 查询合同变更数据
-     * 
-     * @param page
-     * @param wrapper
-     * @return
-     */
-    @DataPermission(value = {@DataColumn(key = "userId", value = "a.contract_charge_id")},
-        resource = DataPermissionResource.ledgerPermission)
-    @Select("SELECT c.*, "
-        + "b.partner_names as \"auditForm.partnerNames\", b.subject_names as \"auditForm.subjectNames\", "
-        + "b.currency as \"auditForm.currency\", b.inouttype as \"auditForm.inouttype\", b.contract_name as \"auditForm.contractName\", b.amount as \"auditForm.amount\", b.EFFECTIVE_TIME as \"auditForm.effectiveTime\", b.END_TIME as \"auditForm.endTime\", "
-        + "b.apply_user_name as \"auditForm.applyUserName\", b.apply_dept_name as \"auditForm.applyDeptName\","
-        + "b.create_time as \"auditForm.createTime\", " + "p.project_name as \"projectName\""
-        + "from CONTRACT_CHANGE_FORM c INNER JOIN "
-        + "CONTRACT_DRAFT a on a.id = c.contract_id LEFT JOIN CONTRACT_AUDIT_FORM b on a.audit_id = b.id "
-        + "LEFT JOIN CONF_PROJECT p on p.id = b.project_id " + "${ew.customSqlSegment}")
-    public List<ContractChangeForm> bookChangeList(@Param("ew") Wrapper wrapper);
-
-    /**
      * 查询合同备注
      * 
      * @param page
@@ -219,9 +199,6 @@ public interface ContractDraftMapper extends BaseMapperPlus<ContractDraftMapper,
 
     @Select("SELECT c.instance_id from CONTRACT_AUDIT_FORM c LEFT JOIN CONTRACT_DRAFT a on a.id = c.contract_id where a.del_flag='2' and instance_id !=null ")
     public List<String> selectDeleteAuditInstanceIds();
-
-    @Select("SELECT c.instance_id from CONTRACT_CHANGE_FORM c LEFT JOIN CONTRACT_DRAFT a on a.id = c.contract_id where a.del_flag='2' and instance_id !=null ")
-    public List<String> selectDeleteChangeInstanceIds();
 
     // 通过id查询合同，忽略租户
     @InterceptorIgnore(tenantLine = "true")

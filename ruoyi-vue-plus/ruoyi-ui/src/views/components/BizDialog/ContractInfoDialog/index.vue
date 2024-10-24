@@ -180,20 +180,6 @@
                 {{ contractDetail.draft.renewalText }}
               </el-descriptions-item> -->
             </el-descriptions>
-            <el-descriptions
-              v-show="showExt"
-              v-if="contractDetail.draft.contractStock == '0'"
-              title="扩展信息"
-              direction="vertical"
-              :colon="false"
-              label-class-name="custom-label"
-              content-class-name="custom-content"
-            />
-            <dynamic-form
-              v-show="showExt"
-              v-if="contractDetail.draft.contractStock == '0'"
-              ref="dynamicForm"
-            />
 
             <el-descriptions
               title="合同文件"
@@ -238,102 +224,7 @@
                   </el-row>
                 </div>
               </el-descriptions-item>
-              <!-- <el-descriptions-item label="附件(无需要用印)">
-                <template>
-                  <el-row
-                    v-for="(item, index) of auditFiles"
-                    :key="index"
-                    style="padding-right: 10px; padding-bottom: 5px"
-                  >
-                    <el-col :span="3">
-                      <el-button type="danger" size="mini">F</el-button>
-                    </el-col>
-                    <el-col :span="21">
-                      <el-link
-                        :underline="false"
-                        type="primary"
-                        @click="editDoc(item.uid)"
-                        >{{ item.name }}</el-link
-                      >
-                    </el-col>
-                  </el-row>
-                </template>
-              </el-descriptions-item> -->
             </el-descriptions>
-            <!-- <el-descriptions
-              title="合同任务"
-              direction="vertical"
-              :colon="false"
-              label-class-name="custom-label"
-              content-class-name="custom-content"
-            >
-            </el-descriptions>
-            <el-table
-              :data="taskData"
-              style="width: 100%; margin-bottom: 20px"
-              row-key="taskId"
-              border
-              default-expand-all
-              :tree-props="{
-                children: 'children',
-                hasChildren: 'hasChildren',
-              }"
-            >
-              <el-table-column prop="label" label="名称" width="250">
-                <template slot-scope="scope">
-                  <i
-                    class="el-icon-s-order text-primary"
-                    v-if="scope.row.type == 'task'"
-                  />{{ scope.row.label }}
-                </template>
-              </el-table-column>
-              <el-table-column
-                prop="deadline"
-                label="截止时间"
-                align="center"
-                width="120"
-              >
-                <template slot-scope="scope">
-                  {{ parseTime(scope.row.deadline, "{y}-{m}-{d}") }}
-                </template>
-              </el-table-column>
-              <el-table-column
-                label="金额"
-                align="right"
-                prop="inOutCash"
-                width="200"
-              >
-                <template slot-scope="scope">
-                  <span v-if="scope.row.type == 'task'">
-                    <el-tag type="success" v-if="scope.row.taskType == 1"
-                      >收</el-tag
-                    >
-                    <el-tag type="danger" v-else-if="scope.row.taskType == 2"
-                      >支</el-tag
-                    >
-                    <el-tag v-else>非收支</el-tag>
-                  </span>
-                  {{ moneyFormat(scope.row.amount) }}
-                </template>
-              </el-table-column>
-              <el-table-column label="执行状态" align="center" width="200">
-                <template slot-scope="scope">
-                  <el-tag :type="getTaskStatusColor(scope.row.status)">
-                    {{ getTaskStatus(scope.row.status) }}
-                  </el-tag>
-                </template>
-              </el-table-column>
-              <el-table-column
-                prop="doneTime"
-                align="center"
-                label="完成时间"
-                width="180"
-              >
-                <template slot-scope="scope">
-                  {{ parseTime(scope.row.doneTime) }}
-                </template>
-              </el-table-column>
-            </el-table> -->
             <el-descriptions
               v-if="contractDetail.draft.contractStock == '0'"
               title="审批流转记录"
@@ -355,12 +246,6 @@
             />
           </template>
         </el-tab-pane-ext>
-        <!--
-      <el-tab-pane-ext label="协同记录" name="third" :disabled="contractDetail.coordinationStatus=='0'">
-        <span slot="label"><i class="el-icon-share"></i> 协同记录</span>
-        <template v-slot:content> </template>
-      </el-tab-pane-ext>
-      -->
         <el-tab-pane-ext label="审批记录" name="four" :disabled="!auditShow">
           <span
             slot="label"
@@ -428,200 +313,6 @@
                 </template>
               </el-table-column>
             </JTable>
-          </template>
-        </el-tab-pane-ext>
-        <el-tab-pane-ext label="变更记录" name="five" :disabled="!changeShow">
-          <span slot="label"><i class="el-icon-refresh" /> 变更记录</span>
-          <template #content>
-            <JTable :data="contractDetail.changeForms" style="width: 100%">
-              <el-table-column
-                label="变更单编号"
-                align="center"
-                prop="changeCode"
-              />
-              <el-table-column
-                label="变更类型"
-                align="center"
-                prop="taskName"
-                width="100"
-              >
-                <template slot-scope="scope">
-                  <dict-tag
-                    :options="dict.type.CONTRACT_CHANGE_TYPE"
-                    :value="scope.row.changeType"
-                  />
-                </template>
-              </el-table-column>
-              <el-table-column
-                label="状态"
-                align="center"
-                prop="changeStatus"
-                width="80"
-              >
-                <template slot-scope="scope">
-                  <el-tag
-                    v-if="scope.row.changeStatus == '0'"
-                    type="info"
-                  >拟定中</el-tag>
-                  <el-tag
-                    v-if="scope.row.changeStatus == '2'"
-                    type="warning"
-                  >已作废</el-tag>
-                  <el-tag v-if="scope.row.changeStatus == '3'">审批中</el-tag>
-                  <el-tag v-if="scope.row.changeStatus == '4'">待签署</el-tag>
-                  <el-tag v-if="scope.row.changeStatus == '5'">已签署</el-tag>
-                  <el-tag
-                    v-if="scope.row.changeStatus == '8'"
-                    type="success"
-                  >已结束</el-tag>
-                </template>
-              </el-table-column>
-              <el-table-column
-                label="申请时间"
-                align="center"
-                prop="time"
-                width="150"
-              >
-                <template slot-scope="scope">
-                  {{ parseTime(scope.row.createTime) }}
-                </template>
-              </el-table-column>
-              <el-table-column
-                label="操作"
-                align="center"
-                prop="time"
-                width="230"
-              >
-                <template slot-scope="scope">
-                  <el-button
-                    icon="el-icon-info"
-                    size="mini"
-                    type="text"
-                    @click="showDetail(scope.row)"
-                  >审批记录</el-button>
-                  <el-button
-                    icon="el-icon-s-check"
-                    size="mini"
-                    type="text"
-                    @click="showSeal(scope.row)"
-                  >用印记录</el-button>
-                  <el-button
-                    icon="el-icon-printer"
-                    size="mini"
-                    type="text"
-                    @click="handleChangePrint(scope.row)"
-                  >打印</el-button>
-                </template>
-              </el-table-column>
-            </JTable>
-          </template>
-        </el-tab-pane-ext>
-        <el-tab-pane-ext label="用印记录" name="six" :disabled="!stampShow">
-          <span slot="label"><i class="el-icon-coordinate" /> 用印记录</span>
-          <template #content>
-            <el-collapse v-model="activeSeal">
-              <el-collapse-item
-                v-for="(item, index) of contractDetail.sealList"
-                :key="index"
-                title=""
-                :name="index"
-              >
-                <template slot="title">
-                  <el-col :span="21">
-                    <span>申请时间:{{
-                      parseTime(item.createTime, "{y}-{m}-{d} {h}:{i}:{s}")
-                    }}</span>
-                  </el-col>
-                  <el-col :span="3">
-                    <el-tag
-                      v-if="item.sealSignStatus == '1'"
-                    ><i class="el-icon-s-claim" />待签署</el-tag>
-                    <el-tag
-                      v-if="item.sealSignStatus == '2'"
-                      type="success"
-                    ><i class="el-icon-circle-check" />已签署</el-tag>
-                    <el-tag
-                      v-if="item.sealSignStatus == '3'"
-                      type="danger"
-                    ><i class="el-icon-circle-close" />已拒绝</el-tag>
-                  </el-col>
-                </template>
-                <el-table
-                  :data="item.sealDetailList"
-                  border
-                  style="width: 100%"
-                >
-                  <el-table-column
-                    label="公司名称"
-                    align="center"
-                    prop="signingSubjectName"
-                    width="200px"
-                  />
-                  <el-table-column label="印章信息">
-                    <template slot-scope="scope">
-                      <el-table border :data="scope.row.sealList">
-                        <el-table-column
-                          label="印章类型"
-                          align="center"
-                          prop="sealType"
-                          width="100px"
-                        >
-                          <template slot-scope="scope">
-                            <dict-tag
-                              :options="dict.type.SEAL_TYPE"
-                              :value="scope.row.sealType"
-                            />
-                          </template>
-                        </el-table-column>
-                        <!-- <el-table-column
-                          label="印章名称"
-                          align="center"
-                          prop="sealName"
-                        /> -->
-                        <el-table-column
-                          label="盖章部门"
-                          align="center"
-                          prop="custodyDepartmentName"
-                        />
-                        <el-table-column
-                          label="盖章人"
-                          align="center"
-                          prop="sealStampedName"
-                        />
-                        <el-table-column
-                          label="签署状态"
-                          align="center"
-                          prop="sealSignStatus"
-                          width="100px"
-                        >
-                          <template slot-scope="scope">
-                            <dict-tag
-                              :options="dict.type.CONTRACT_SEAL_STATUS"
-                              :value="scope.row.sealSignStatus"
-                            />
-                          </template>
-                        </el-table-column>
-                        <el-table-column
-                          label="用印登记时间"
-                          align="center"
-                          prop="sealUseTime"
-                          width="180"
-                        >
-                          <template slot-scope="scope">
-                            <span>{{
-                              parseTime(
-                                scope.row.sealUseTime,
-                                "{y}-{m}-{d} {h}:{i}:{s}"
-                              )
-                            }}</span>
-                          </template>
-                        </el-table-column>
-                      </el-table>
-                    </template>
-                  </el-table-column>
-                </el-table>
-              </el-collapse-item>
-            </el-collapse>
           </template>
         </el-tab-pane-ext>
         <el-tab-pane-ext
@@ -806,11 +497,6 @@
         </el-tab-pane-ext>
       </el-tabs>
     </el-drawer>
-    <detail-form
-      v-if="showDetailForm"
-      ref="detailForm"
-      @close="showDetailForm = false"
-    />
     <auditDialog ref="auditDialog" />
     <auditPrint ref="Print" />
     <changePrint ref="changePrint" />
@@ -820,9 +506,6 @@
 <script>
 import request from '@/utils/request'
 import recordList from '@/views/workflow/form/RecordList'
-import dynamicForm from '@/views/components/dynamicForm'
-import { getTaskJson } from '@/api/contract/fulfilTask'
-import detailForm from '@/views/contract/changeForm/detailDialog.vue'
 import auditDialog from '@/views/workflow/form/AuditDialog.vue'
 import auditPrint from '@/views/printTemplate/auditPrint.vue'
 import changePrint from '@/views/printTemplate/changePrint.vue'
@@ -843,8 +526,6 @@ export default {
     'RENEWED_STATUS'
   ],
   components: {
-    dynamicForm,
-    detailForm,
     auditDialog,
     auditPrint,
     changePrint,
@@ -861,7 +542,6 @@ export default {
       // 加载状态
       loading: false,
       loaded: false,
-      showDetailForm: false,
       // 遮罩层
       drawerVisible: false,
       // 活动tab key
@@ -927,13 +607,6 @@ export default {
           } else {
             this.auditShow = false
           }
-          if (this.contractDetail.changeForms.length > 0) {
-            this.changeShow = true
-          }
-          if (this.contractDetail.sealList.length > 0) {
-            //console.log("----");
-            this.stampShow = true
-          }
           if (this.contractDetail.draft.contractArchivesId) {
             this.archiveShow = true
           }
@@ -944,19 +617,6 @@ export default {
 
           this.loading = false
           this.loaded = true
-          // 初始化动态表
-          this.$nextTick(() => {
-            if (that.$refs.dynamicForm) {
-              that.$refs.dynamicForm.init(res.data.dynamicForm)
-              that.$refs.dynamicForm.setData(JSON.parse(res.data.draft.extData))
-              that.$refs.dynamicForm.setDisabled(true)
-            }
-
-            if (res.data.dynamicForm.jsonArray.length > 0) {
-              this.showExt = true
-            }
-          })
-          this.searchTask(res.data.draft.id)
           if (res.data.draft.contractStock == '0') {
             this.searchHis(res.data.form.instanceId)
           }
@@ -1001,60 +661,6 @@ export default {
         query: { id: this.contractDetail.draft.id, file: file }
       })
       window.open(pathInfo.href, '_document')
-    },
-    // 显示合同变更单
-    showDetail(row) {
-      const data = {
-        processDefinitionKey: '',
-        instanceId: row.instanceId,
-        contractId: row.contractId,
-        taskId: '',
-        taskDefKey: '',
-        flowType: 'change'
-      }
-      this.$nextTick(() => {
-        this.formVisible = true
-        this.$nextTick(() => {
-          this.$refs.auditDialog.init(data)
-        })
-      })
-    },
-    showSeal(row) {
-      this.showDetailForm = true
-      this.$nextTick(() => {
-        this.$refs.detailForm.init(this.contractDetail.draft.id, row.id)
-      })
-    },
-    searchTask(id) {
-      //   getTaskJson(id).then((response) => {
-      //     this.taskData = response.data;
-      //   });
-    },
-    getTaskStatusColor(status) {
-      if (status == '0') {
-        return 'primary'
-      } else if (status == '1') {
-        return 'primary'
-      } else if (status == '2') {
-        return 'success'
-      } else if (status == '3') {
-        return 'info'
-      } else if (status == '4') {
-        return 'warning'
-      }
-    },
-    getTaskStatus(status) {
-      if (status == '0') {
-        return '预创建'
-      } else if (status == '1') {
-        return '未完成'
-      } else if (status == '2') {
-        return '已完成'
-      } else if (status == '3') {
-        return '已关闭'
-      } else if (status == '4') {
-        return '已挂起'
-      }
     },
     showAuditDetail(row) {
       const data = {

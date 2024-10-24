@@ -36,21 +36,17 @@ import com.ruoyi.common.exception.ServiceException;
 import com.ruoyi.common.utils.BeanCopyUtils;
 import com.ruoyi.common.utils.JsonUtils;
 import com.ruoyi.common.utils.StringUtils;
-import com.ruoyi.contract.domain.ContractChangeForm;
 import com.ruoyi.contract.domain.ContractDraft;
 import com.ruoyi.contract.domain.ContractRemarks;
 import com.ruoyi.contract.domain.bo.ContractBookBo;
 import com.ruoyi.contract.domain.vo.ContractBookVo;
 import com.ruoyi.contract.domain.vo.ContractDraftVo;
-import com.ruoyi.contract.enums.ChangeEnums;
 import com.ruoyi.contract.enums.ContractEnums;
 import com.ruoyi.contract.enums.ContractEnums.FulfilStatusEnums;
 import com.ruoyi.contract.mapper.ContractDraftMapper;
 import com.ruoyi.contract.service.IContractDraftService;
-import com.ruoyi.form.domain.FormField;
 import com.ruoyi.form.domain.bo.FormBo;
 import com.ruoyi.form.domain.vo.FormVo;
-import com.ruoyi.form.service.IFormFieldService;
 import com.ruoyi.form.service.IFormService;
 import com.ruoyi.system.service.ISysConfigService;
 import com.ruoyi.system.service.ISysDictTypeService;
@@ -76,24 +72,11 @@ import lombok.RequiredArgsConstructor;
 public class ContractBookController extends BaseController {
 
     private final IContractDraftService iContractDraftService;
-    private final IFormFieldService formFieldServiceImpl;
     private final ContractDraftMapper contractDraftMapper;
     private final DictService dictService;
     private final IFormService formService;
     private final ISysConfigService sysConfigService;
     private final ISysDictTypeService sysDictTypeService;
-
-    /**
-     * 查询所有字段
-     */
-    @ApiOperation("所有可以显示的字段")
-    @SaCheckPermission("contract:report:list")
-    @GetMapping("/field")
-    public void field() {
-        // 封装扩展字段
-        List<FormField> fields = formFieldServiceImpl.getAll();
-        // 封装基础字段
-    }
 
     /**
      * 查询合同台账
@@ -269,25 +252,7 @@ public class ContractBookController extends BaseController {
             }
         }
 
-        // 搜索变更记录
-        List<String> changeStatus = new ArrayList<String>();
-        changeStatus.add(ChangeEnums.ChangeStatusEnums.audit.getIndex());
-        changeStatus.add(ChangeEnums.ChangeStatusEnums.signed.getIndex());
-        changeStatus.add(ChangeEnums.ChangeStatusEnums.signing.getIndex());
-        changeStatus.add(ChangeEnums.ChangeStatusEnums.done.getIndex());
-
-        lqw.in("c.change_status", changeStatus);
-
-        List<ContractChangeForm> changes = contractDraftMapper.bookChangeList(lqw);
-        Map<Long, List<ContractChangeForm>> changeMaps =
-            changes.stream().collect(Collectors.groupingBy(ContractChangeForm::getContractId));
-
         this.packageData(list);
-        for (ContractBookVo vo : list) {
-            if (changeMaps.containsKey(Long.valueOf(vo.getId()))) {
-                vo.setChangeForm(changeMaps.get(Long.valueOf(vo.getId())));
-            }
-        }
         long end = System.currentTimeMillis();
         // 1.获取excel模板
         Workbook workbook = this.createExcel(list).getWorkbook();
@@ -314,9 +279,6 @@ public class ContractBookController extends BaseController {
             }
             if (subjects.length > maxSubject) {
                 maxSubject = subjects.length;
-            }
-            if (vo.getChangeForm() != null && vo.getChangeForm().size() > maxChange) {
-                maxChange = vo.getChangeForm().size();
             }
         }
 
@@ -459,21 +421,6 @@ public class ContractBookController extends BaseController {
             eb.addOneCell(vo.getContractDisputeStatus(), row, currentIndex);
             eb.addOneCell(vo.getContractDisputesReason(), row, currentIndex + 1);
             eb.addOneCell(DateUtils.format(vo.getDisputesRegisterTime(), "yyyy-MM-dd"), row, currentIndex + 2);
-
-            // 添加change字段
-            currentIndex = currentIndex + disputeHeader.length;
-            int offset = 0;
-            if (vo.getChangeForm() != null) {
-                for (ContractChangeForm form : vo.getChangeForm()) {
-                    eb.addOneCell(form.getChangeCode(), row, currentIndex + offset);
-                    eb.addOneCell(ChangeEnums.ChangeTypeEnums.findEnumByindex(form.getChangeType()).getName(), row,
-                        currentIndex + offset + 1);
-                    eb.addOneCell(form.getChangeReason(), row, currentIndex + offset + 2);
-                    eb.addOneCell(ChangeEnums.ChangeStatusEnums.findEnumByindex(form.getChangeStatus()).getName(), row,
-                        currentIndex + offset + 3);
-                    offset += 4;
-                }
-            }
 
             // 添加归属档案
             currentIndex = currentIndex + change.size();

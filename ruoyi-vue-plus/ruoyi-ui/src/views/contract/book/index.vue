@@ -157,11 +157,11 @@
               </el-select>
             </el-form-item>
           </el-col>
-          <el-col :span="6" v-if="searchBtnShow" style="height: 47px">
+          <!-- <el-col :span="6" v-if="searchBtnShow" style="height: 47px">
             <el-form-item label="部门" prop="drafterDepartArray">
               <ComSelectDept ref="ComSelectDept" v-model="queryParams.drafterDepartArray" @change="handleQuery"/>
             </el-form-item>
-          </el-col>
+          </el-col> -->
           <el-col :span="6" style="height: 47px">
             <el-form-item>
               <el-button type="text" size="mini" @click="showAllBtn">
@@ -351,32 +351,6 @@
             width="100"
           />
           <el-table-column
-            label="拟稿人"
-            align="center"
-            prop="drafterName"
-            width="100"
-          />
-          <!-- <el-table-column label="有无自动续签" align="center" width="100">
-            <template slot-scope="scope">
-              <dict-tag
-                :options="dict.type.sys_yes_no"
-                :value="scope.row.renewal"
-              />
-            </template>
-          </el-table-column> -->
-          <!-- <el-table-column
-            label="押金、保证金"
-            align="center"
-            prop="drafterName"
-            width="100"
-          >
-            <template slot-scope="scope">
-              <span v-if="scope.row.extData">{{
-                moneyFormat(getExtData(scope.row.extData, "ext_deposit"))
-              }}</span>
-            </template>
-          </el-table-column> -->
-          <el-table-column
             label="关联合同"
             align="center"
             prop="drafterName"
@@ -435,9 +409,8 @@ import { listAllArchives } from '@/api/conf/archives.js'
 import { getContractType } from '@/api/conf/contractType'
 import contractInfoDialog from '@/views/components/BizDialog/ContractInfoDialog/index.vue'
 import docDialog from '@/views/components/BizDialog/DocDialog/index.vue'
-import ComSelectDept from '@/views/report/ComSelectDept/ComSelectDept.vue'
 export default {
-  components: { contractInfoDialog, docDialog, ComSelectDept },
+  components: { contractInfoDialog, docDialog },
   dicts: ['CONTRACT_IN_OUT_CASH', 'CONTRACT_STATUS', 'sys_yes_no','RENEWED_STATUS'],
   data() {
     return {

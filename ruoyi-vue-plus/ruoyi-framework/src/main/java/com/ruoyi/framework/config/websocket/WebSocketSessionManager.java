@@ -20,7 +20,7 @@ public class WebSocketSessionManager {
 	private static final ConcurrentHashMap<String, CopyOnWriteArrayList<Session>> userSessions = new ConcurrentHashMap<>();
 	//待推送消息
     private static final ConcurrentHashMap<String, ScheduledFuture<?>> userTasks = new ConcurrentHashMap<>();
-    //推送线程
+    //推送线程 
 	private static final ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(20); // 根据需要调整线程池大小
 
 	public static void addUserSession(String token, Session session) {

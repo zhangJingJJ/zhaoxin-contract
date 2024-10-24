@@ -72,16 +72,6 @@ export const constantRoutes = [
     hidden: true
   },
   {
-    path: '/pdfCompare',
-    component: () => import('@/views/tool/pdfCompare'),
-    hidden: true
-  },
-  {
-    path: '/showTwoPdf',
-    component: () => import('@/views/tool/pdfCompare/showTwoPdf'),
-    hidden: true
-  },
-  {
     path: '',
     component: Layout,
     redirect: "/index",
@@ -93,42 +83,6 @@ export const constantRoutes = [
         meta: { title: '首页', icon: 'dashboard', affix: true }
       },
     ]
-  },
-  {
-    path: '/contractFileEdit',
-    component: () => import('@/views/components/wps/contractFileEdit'),
-    meta: { title: '文档在线协同', icon: 'document' },
-    hidden: true
-  },
-  {
-    path: '/contractFileView',
-    component: () => import('@/views/components/wps/contractFileView'),
-    meta: { title: '文档在线预览', icon: 'document' },
-    hidden: true
-  },
-  {
-    path: '/contractFileRevise',
-    component: () => import('@/views/components/wps/contractFileRevise'),
-    meta: { title: '文档在线修订', icon: 'document' },
-    hidden: true
-  },
-  {
-    path: '/fileView',
-    component: () => import('@/views/components/wps/fileView'),
-    meta: { title: '文档在线预览', icon: 'document' },
-    hidden: true
-  },
-  {
-    path: '/WordEditor/TemplateDesign',
-    hidden: true,
-    component: () => import('@/views/components/wps/TemplateDesign'),
-    name: 'templateEditor',
-  },
-  {
-    path: '/WordEditor/Synergy',
-    hidden: true,
-    component: () => import('@/views/contract/collab/Synergy'),
-    name: 'WordEditorSynergy',
   },
   {
     path: '/user',

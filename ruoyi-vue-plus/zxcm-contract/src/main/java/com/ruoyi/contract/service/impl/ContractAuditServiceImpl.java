@@ -34,63 +34,39 @@ import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.JsonUtils;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.conf.domain.ConfFile;
-import com.ruoyi.conf.domain.ConfSeal;
 import com.ruoyi.conf.domain.bo.TContractCounterpartBo;
 import com.ruoyi.conf.domain.vo.BankInfo;
-import com.ruoyi.conf.domain.vo.ConfSealVo;
 import com.ruoyi.conf.domain.vo.ContactInfo;
 import com.ruoyi.conf.domain.vo.TSigningSubjectVo;
 import com.ruoyi.conf.mapper.ConfFileMapper;
-import com.ruoyi.conf.mapper.ConfSealMapper;
 import com.ruoyi.conf.service.IConfBillRuleService;
 import com.ruoyi.conf.service.IConfFileService;
 import com.ruoyi.conf.service.ITContractCounterpartService;
 import com.ruoyi.conf.service.ITSigningSubjectService;
 import com.ruoyi.conf.util.JsonUtil;
 import com.ruoyi.contract.domain.ContractAuditForm;
-import com.ruoyi.contract.domain.ContractCertificateNotes;
-import com.ruoyi.contract.domain.ContractChangeForm;
 import com.ruoyi.contract.domain.ContractDraft;
 import com.ruoyi.contract.domain.ContractDraftPartnerids;
-import com.ruoyi.contract.domain.ContractFulfilTask;
-import com.ruoyi.contract.domain.ContractReview;
-import com.ruoyi.contract.domain.ContractSaelNotes;
-import com.ruoyi.contract.domain.ContractSeal;
-import com.ruoyi.contract.domain.bo.ContractCertificateBo;
 import com.ruoyi.contract.domain.bo.ContractDraftBo;
 import com.ruoyi.contract.domain.bo.ContractDraftFilesBo;
-import com.ruoyi.contract.domain.bo.ContractQualificationApplyBo;
-import com.ruoyi.contract.domain.bo.ContractQualificationApplyNotesBo;
-import com.ruoyi.contract.domain.bo.ContractReviewBo;
 import com.ruoyi.contract.domain.bo.ContractSealBo;
 import com.ruoyi.contract.domain.vo.ContractDraftFilesVo;
 import com.ruoyi.contract.domain.vo.ContractDraftVo;
 import com.ruoyi.contract.enums.ContractEnums;
 import com.ruoyi.contract.enums.ContractEnums.StampStatusEnums;
 import com.ruoyi.contract.mapper.ContractAuditFormMapper;
-import com.ruoyi.contract.mapper.ContractCertificateNotesMapper;
-import com.ruoyi.contract.mapper.ContractChangeFormMapper;
 import com.ruoyi.contract.mapper.ContractDraftMapper;
 import com.ruoyi.contract.mapper.ContractDraftPartneridsMapper;
-import com.ruoyi.contract.mapper.ContractSaelNotesMapper;
 import com.ruoyi.contract.model.ContractCertificateModel;
 import com.ruoyi.contract.model.ContractCollaborators;
 import com.ruoyi.contract.model.ContractDraftFilesModel;
-import com.ruoyi.contract.model.ContractUseSealModel;
 import com.ruoyi.contract.service.IContractAuditService;
-import com.ruoyi.contract.service.IContractCertificateService;
 import com.ruoyi.contract.service.IContractDraftFilesService;
 import com.ruoyi.contract.service.IContractDraftService;
-import com.ruoyi.contract.service.IContractFulfilTaskService;
-import com.ruoyi.contract.service.IContractQualificationApplyService;
-import com.ruoyi.contract.service.IContractReviewService;
-import com.ruoyi.contract.service.IContractSealService;
 import com.ruoyi.event.AuditFlowEvent;
 import com.ruoyi.event.ContractEvent;
 import com.ruoyi.event.ContractEventEnum;
-import com.ruoyi.form.domain.vo.FormFieldVo;
 import com.ruoyi.form.domain.vo.FormVo;
-import com.ruoyi.form.service.IFormFieldService;
 import com.ruoyi.form.service.IFormService;
 import com.ruoyi.notify.util.PushNotifyUtil;
 import com.ruoyi.report.domain.bo.ContractDraftDetailSign;
@@ -125,16 +101,10 @@ public class ContractAuditServiceImpl implements IContractAuditService {
     private final ContractDraftMapper contractDraftMapper;
     private final ITContractCounterpartService iTContractCounterpartService;
     private final ITSigningSubjectService iTSigningSubjectService;
-    private final ConfSealMapper confSealMapper;
     private final ContractAuditFormMapper contractAuditFormMapper;
-    private final IContractSealService contractSealService;
-    private final ContractSaelNotesMapper contractSaelNotesMapper;
-    private final IContractReviewService contractReviewService;
     private final IContractDraftFilesService contractDraftFilesService;
-    private final IContractFulfilTaskService contractFulfilTaskService;
     public static final String BILL_CODE = "APPROVE_ORDER_RULE";
     private final IConfBillRuleService confBillRuleService;
-    private final ContractChangeFormMapper contractChangeFormMapper;
     @Autowired
     private PushNotifyUtil pushNotifyUtil;
     @Autowired
@@ -142,8 +112,6 @@ public class ContractAuditServiceImpl implements IContractAuditService {
     private final ISysUserService iSysUserService;
     @Autowired
     private ISysDictDataService iSysDictDataService;
-    private final IContractCertificateService contractCertificateService;
-    private final ContractCertificateNotesMapper contractCertificateNotesMapper;
     private final ContractDraftPartneridsMapper contractDraftPartneridsMapper;
     private final ISysDeptService sysDeptService;
     /**
@@ -160,10 +128,8 @@ public class ContractAuditServiceImpl implements IContractAuditService {
     private ConfFileMapper confFileMapper;
     private final IConfFileService confFileServiceImpl;
     private final ITemplateElementService templateElementService;
-    private final IFormFieldService formFieldService;
     private final DictService dictService;
     private final IContractDraftService contractDraftService;
-    private final IContractQualificationApplyService ContractQualificationApplyService;
 
     /**
      * 查询我的审批中的合同
@@ -197,42 +163,6 @@ public class ContractAuditServiceImpl implements IContractAuditService {
         return TableDataInfo.build(result);
     }
     
-    /**
-     * 查询我的待上传双章的合同
-     */
-    @Override
-    public TableDataInfo<ContractDraftVo> queryUploadSealPageList(ContractDraftBo bo, PageQuery pageQuery) {
-        QueryWrapper<ContractDraft> lqw = new QueryWrapper<ContractDraft>();
-
-        lqw.like(StringUtils.isNotBlank(bo.getContractName()), "a.contract_name", bo.getContractName());
-        lqw.like(StringUtils.isNotBlank(bo.getPartnerNames()), "a.partner_names", bo.getPartnerNames());
-        lqw.like(StringUtils.isNotBlank(bo.getContractCode()), "a.contract_code", bo.getContractCode());
-        lqw.eq(StringUtils.isNotBlank(bo.getContractType()), "a.contract_type", bo.getContractType());
-        lqw.like(StringUtils.isNotEmpty(bo.getDrafterName()), "a.drafter_name", bo.getDrafterName());
-        if (bo.getCreateTimeRange() != null && bo.getCreateTimeRange().size() == 2) {
-            lqw.between("b.create_time", new Date(bo.getCreateTimeRange().get(0)),
-                new Date(bo.getCreateTimeRange().get(1)));
-        }
-
-        lqw.orderByDesc("b.create_time");
-
-        List<String> status = new ArrayList<String>();
-        status.add(ContractEnums.ContractStatusEnums.signing.getIndex());
-        status.add(ContractEnums.ContractStatusEnums.signed.getIndex());
-
-        lqw.in("a.contract_status", status);
-        lqw.and(wq-> 
-            wq.and( wq1 -> wq1.eq("a.contract_stamped_status", ContractEnums.StampStatusEnums.pass.getIndex())
-                .eq("a.contract_status", ContractEnums.ContractStatusEnums.signing.getIndex()))
-            .or( wq1 -> wq1.eq("a.contract_review_status", ContractEnums.ReviewStatusEnums.fail.getIndex())
-                .eq("a.contract_status", ContractEnums.ContractStatusEnums.signed.getIndex())));
-        lqw.eq("a.del_flag", "0");
-        lqw.eq("a.drafter_id", LoginHelper.getLoginUser().getUserId());
-        Page<ContractDraftVo> result = draftMapper.selectDraftAuditPage(pageQuery.build(), lqw);
-
-        return TableDataInfo.build(result);
-    }
-
     @Override
     @Transactional
     public boolean saveForm(ContractAuditForm form) {
@@ -674,216 +604,6 @@ public class ContractAuditServiceImpl implements IContractAuditService {
         }
     }
 
-    // 合同主文件合成数据生成
-    @Override
-    public List<Map> getContractMergeData(String contractId) {
-        ContractDraft contract = contractDraftMapper.selectById(contractId);
-        if (StringUtils.isNotBlank(contract.getContractTemplateId())) {
-            TemplateElementBo elementBo = new TemplateElementBo();
-            elementBo.setTemplateId(contract.getContractTemplateId());
-            List<TemplateElementVo> list = templateElementService.queryList(elementBo);
-            List<Map> result = new ArrayList<>();
-            Map<Long, FormFieldVo> fields = formFieldService.getAllInputType().stream()
-                .collect(Collectors.toMap(FormFieldVo::getId, FormFieldVo -> FormFieldVo));
-            Map<Long, FormFieldVo> subjectFields = formFieldService.getSubjectField().stream()
-                .collect(Collectors.toMap(FormFieldVo::getId, FormFieldVo -> FormFieldVo));
-            for (TemplateElementVo elementVo : list) {
-                if (StringUtils.equals(elementVo.getElementType(), "0")) {// 基本信息
-                    String content = "";
-                    FormFieldVo formField = fields.get(Long.valueOf(elementVo.getObjectCode()));
-                    if (Long.valueOf(elementVo.getObjectCode()) < 100) {
-                        // id小于100的是基础字段，单独处理
-                        if (formField.getKeyId().equals("base_contractName")) {
-                            content = contract.getContractName();
-                        } else if (formField.getKeyId().equals("base_contractCode")) {
-                            content = contract.getContractCode();
-                        } else if (formField.getKeyId().equals("base_inouttype")) {
-                            content = dictService.getDictLabel("CONTRACT_IN_OUT_CASH", contract.getInouttype());
-                        } else if (formField.getKeyId().equals("base_amount")) {
-                            content = contract.getAmount();
-                        } else if (formField.getKeyId().equals("base_amountB")) {
-                            content = Convert.digitToChinese(new Double(contract.getAmount()));
-                        } else if (formField.getKeyId().equals("base_project")) {
-                            content = contract.getProjectName();
-                        } else if (formField.getKeyId().equals("base_effectiveTime")) {
-                            content = DateUtils.parseDateToStr("yyyy-MM-dd", contract.getEffectiveTime());
-                        } else if (formField.getKeyId().equals("base_deadline")) {
-                            content = DateUtils.parseDateToStr("yyyy-MM-dd", contract.getEndTime());
-                        }
-
-                    } else {
-                        // id大于100的是扩展字段，从json中解析
-                        JSONObject extend = JSONUtil.parseObj(contract.getExtData());
-                        content = extend.getStr(formField.getKeyId());
-                    }
-
-                    Map<String, String> map = new HashMap<>();
-                    map.put("docId", elementVo.getDocId());
-                    map.put("content", content == null ? "" : content);
-                    result.add(map);
-                } else if (StringUtils.equals(elementVo.getElementType(), "1")) {// 条款信息
-                    String clauseStr = contract.getClauses();
-                    List<ContractDraftDetailClause> clauses =
-                        JSON.parseArray(clauseStr, ContractDraftDetailClause.class);
-                    for (ContractDraftDetailClause clause : clauses) {
-                        if (StringUtils.equals(clause.getSelect().getClauseCode(), elementVo.getObjectCode())) {
-                            Map<String, String> map = new HashMap<>();
-                            map.put("docId", elementVo.getDocId());
-                            map.put("content", clause.getSelect().getClauseContent());
-                            result.add(map);
-                            break;
-                        }
-
-                        // 如果是自定义条款
-                        if (elementVo.getObjectType().equals("0")) {
-                            Map<String, String> map = new HashMap<>();
-                            map.put("docId", elementVo.getDocId());
-                            map.put("content", clause.getSelect().getClauseContent());
-                            result.add(map);
-                        }
-                    }
-                } else if (StringUtils.equals(elementVo.getElementType(), "2")) {// 签约方信息
-                    replaceByQY(elementVo, contract, result);
-                }
-            }
-
-            // 将包含input的content转为多段文字
-            for (Map contentControl : result) {
-                if (contentControl.get("content") != null) {
-                    contentControl.put("contentList", DocMergeUtil.parseHTML(contentControl.get("content").toString()));
-                } else {
-                    contentControl.put("contentList", new ArrayList<DocContent>());
-                }
-            }
-
-            return result;
-        }
-        return null;
-    }
-
-    /**
-     * 签约方信息的文本替换
-     *
-     * @param elementVo
-     */
-    private void replaceByQY(TemplateElementVo elementVo, ContractDraft contract, List<Map> result) {
-        List<FormFieldVo> list = formFieldService.getSubjectField();
-        ContractDraftDetailSign sign = JsonUtil.getJsonToBean(contract.getMerchant(), ContractDraftDetailSign.class);
-        Map<String, FormFieldVo> fieldVoMap =
-            list.stream().collect(Collectors.toMap(FormFieldVo::getKeyId, FormFieldVo -> FormFieldVo));
-
-        Map<String, String> map = new HashMap<>();
-        map.put("docId", elementVo.getDocId());
-
-        for (TSigningSubjectExBo s : sign.getSfs()) {
-            if (StringUtils.equals(s.getSignType(), elementVo.getObjectType())) {
-                FormFieldVo vo = fieldVoMap.get(elementVo.getObjectCode());
-                if (vo != null) {
-                    replaceBySubject(vo, s, map);
-                }
-                break;
-            }
-        }
-
-        for (TContractCounterpartExBo cBo : sign.getCfs()) {
-            if (StringUtils.equals(cBo.getSignType(), elementVo.getObjectType())) {
-                FormFieldVo vo = fieldVoMap.get(elementVo.getObjectCode());
-                if (vo != null) {
-                    replaceByPartner(vo, cBo, map);
-                }
-                break;
-            }
-        }
-
-        result.add(map);
-    }
-
-    private void replaceBySubject(FormFieldVo vo, TSigningSubjectExBo bo, Map map) {
-        String contact = bo.getContacts();
-        String bank = bo.getBankJson();
-        List<ContactInfo> contactInfo = JsonUtil.getJsonToList(contact, ContactInfo.class);
-        List<BankInfo> banks = JsonUtil.getJsonToList(bank, BankInfo.class);
-        if (StringUtils.equals(vo.getKeyId(), "subject_name")) {// 基本信息
-            map.put("content", bo.getSigningSubjectName());
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_uscc")) {
-            map.put("content", bo.getUscc());
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_contactName")) {
-            map.put("content", contactInfo.get(0).getName());
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_contactTel")) {
-            map.put("content", contactInfo.get(0).getTel());
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_address")) {
-            map.put("content", bo.getAddress());
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_cardNo")) {
-            map.put("content", banks.get(0).getCardNo());
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_bankName")) {
-            map.put("content", banks.get(0).getBankName());
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_contractLegalPerson")) {
-            // 法人姓名
-            map.put("content", bo.getLegalPersonName());
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_contractLegalPersonId")) {
-            // 法人身份证
-            map.put("content", bo.getLegalPersonIdCard());
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_contractEmail")) {
-            // 联系人邮箱
-            map.put("content", contactInfo.get(0).getEmail());
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_contractAddr")) {
-            // 联系人地址,系统中现在没有联系人地址，请添加。
-            // TODO 完善联系人地址
-            map.put("content", contactInfo.get(0).getRemarks());
-        }
-    }
-
-    private void replaceByPartner(FormFieldVo vo, TContractCounterpartExBo bo, Map map) {
-        String contact = bo.getContacts();
-        String bank = bo.getBankJson();
-        List<ContactInfo> contactInfo = JsonUtil.getJsonToList(contact, ContactInfo.class);
-        List<BankInfo> banks = JsonUtil.getJsonToList(bank, BankInfo.class);
-        if (StringUtils.equals(vo.getKeyId(), "subject_name")) {// 基本信息
-            map.put("content", bo.getContractCounterpartName());
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_uscc")) {
-            map.put("content", bo.getUscc());
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_contactName")) {
-            if (contactInfo == null || contactInfo.size() == 0) {
-                map.put("content", "");
-            } else {
-                map.put("content", contactInfo.get(0).getName());
-            }
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_contactTel")) {
-            if (contactInfo == null || contactInfo.size() == 0) {
-                map.put("content", "");
-            } else {
-                map.put("content", contactInfo.get(0).getTel());
-            }
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_address")) {
-            map.put("content", bo.getAddress());
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_cardNo")) {
-            if (banks == null || banks.size() == 0) {
-                map.put("content", "");
-            } else {
-                map.put("content", banks.get(0).getCardNo());
-            }
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_bankName")) {
-            if (banks == null || banks.size() == 0) {
-                map.put("content", "");
-            } else {
-                map.put("content", banks.get(0).getBankName());
-            }
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_contractLegalPerson")) {
-            // 法人姓名
-            map.put("content", bo.getLegalPersonName());
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_contractLegalPersonId")) {
-            // 法人身份证
-            map.put("content", bo.getLegalPersonIdCard());
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_contractEmail")) {
-            // 联系人邮箱
-            map.put("content", contactInfo.get(0).getEmail());
-        } else if (StringUtils.equals(vo.getKeyId(), "subject_contractAddr")) {
-            // 联系人地址,系统中现在没有联系人地址，请添加。
-            // TODO 完善联系人地址
-            map.put("content", contactInfo.get(0).getRemarks());
-        }
-    }
-
     @Override
     @Transactional
     public void complete(Long contractId) {
@@ -970,31 +690,6 @@ public class ContractAuditServiceImpl implements IContractAuditService {
 
         ContractEvent event = new ContractEvent(this, contract.getId(), ContractEventEnum.auditPass);
         applicationEventPublisher.publishEvent(event);
-
-        // 是否自动发起盖章
-        String stampApplyAuto = sysConfigService.selectConfigByKey("sys.stampApply.auto");
-        if ("true".equals(stampApplyAuto)) {
-            try {
-                this.applyStamp(form, contract.getDrafterId(), contract.getDrafterName());
-            } catch (Exception e) {
-                // 发起盖章失败，不影响主流程
-            }
-        }
-        // 发起资质申请
-        String defaultDuration = sysConfigService.selectConfigByKey("qualification.default.duration");
-        List<ContractQualificationApplyNotesBo> qualificationsList =
-            JsonUtils.parseArray(form.getQualificationsArray(), ContractQualificationApplyNotesBo.class);
-        if (!qualificationsList.isEmpty() && StringUtils.isNotEmpty(defaultDuration)) {
-            ContractQualificationApplyBo bo = new ContractQualificationApplyBo();
-            bo.setQualificationsArray(qualificationsList);
-            bo.setQualificationApplyDays(form.getQualificationApplyDays());
-            bo.setContractId(contract.getId());
-            bo.setBackPreTime(DateUtil.offsetDay(new Date(), Integer.valueOf(defaultDuration)));
-            bo.setQualificationApplyUser(form.getApplyUserId());
-            String remarkContent = "合同编号：" + form.getContractCode() + "、合同名：" + form.getContractName();
-            bo.setRemarks(remarkContent);
-            ContractQualificationApplyService.insertByBo(bo, "contract");
-        }
     }
 
     @Override
@@ -1058,97 +753,6 @@ public class ContractAuditServiceImpl implements IContractAuditService {
         this.backToDraft(contractId);
     }
 
-    /**
-     * 发起签章
-     * 
-     * @param form
-     */
-    @Transactional
-    @Override
-    public void applyStamp(ContractAuditForm form, String applyUserId, String applyUserName) {
-        ContractDraft contract = contractDraftMapper.selectById("" + form.getContractId());
-
-        if (contract == null) {
-            throw new ServiceException("未找到对应的合同信息");
-        }
-
-        // 审批状态是通过
-        if (!contract.getContractApproveStatus().equals(ContractEnums.ApproveStatusEnums.pass.getIndex())) {
-            throw new ServiceException("当前合同状态不正确");
-        }
-
-        if (!contract.getContractStatus().equals(ContractEnums.ContractStatusEnums.audit.getIndex())) {
-            throw new ServiceException("当前合同不处于审批中的状态");
-        }
-
-        if (contract.getAuditId() == null || StringUtils.isBlank(contract.getAuditId().toString())) {
-            throw new ServiceException("当前合同不存在审批单");
-        }
-
-        validateSeal(contract.getAuditId().toString());
-
-        // TODO 发起签署后生成用印审批数据并发送通知
-        ContractSealBo sealBo = new ContractSealBo();
-        Date applySealTime = new Date();
-        sealBo.setContractDraftId(form.getContractId().toString());
-        sealBo.setApplyType(ContractSeal.APPLY_TYPE_CONTRACT);// 合同用印
-        sealBo.setApplySealTime(applySealTime);
-        sealBo.setTakeEffectStatus("0");// 生效状态
-        sealBo.setSealApplicant(applyUserId);// 用印申请人
-
-        ContractAuditForm contractAuditForm = contractAuditFormMapper
-            .selectOne(new LambdaQueryWrapper<ContractAuditForm>().eq(ContractAuditForm::getId, form.getId()));
-
-        if (contractAuditForm == null) {
-            throw new ServiceException("未找到对应的审批单");
-        }
-
-        List<String> subjectlist = JsonUtils.parseArray(contractAuditForm.getSubjects(), String.class);
-        List<String> stampTypeList = JsonUtils.parseArray(contractAuditForm.getStampType(), String.class);
-        List<String> certificateTypeList = JsonUtils.parseArray(contractAuditForm.getCertificateType(), String.class);
-
-        LambdaQueryWrapper<ConfSeal> lqw = Wrappers.lambdaQuery();
-        lqw.in(ConfSeal::getSigningSubjectId, subjectlist);
-        lqw.in(ConfSeal::getSealType, stampTypeList);
-        lqw.eq(ConfSeal::getDelFlag, "0");
-        lqw.eq(ConfSeal::getSealStatus, "0");
-
-        List<ConfSealVo> list = confSealMapper.selectVoList(lqw);
-        List<String> sealStampedList = list.stream().map(ConfSealVo::getStampedById).collect(Collectors.toList());
-
-        sealBo.setSealStampedIds(JsonUtils.toJsonString(sealStampedList));// 盖章人
-        sealBo.setSealSignStatus(ContractEnums.StampStatusEnums.signing.getIndex());// 合同印章签署状态“签署中”
-        sealBo.setAuditId(contractAuditForm.getId().toString());// 审批单id
-
-        contract.setContractStatus(ContractEnums.ContractStatusEnums.signing.getIndex());
-        contract.setContractStampedStatus(ContractEnums.StampStatusEnums.signing.getIndex());
-
-        ContractAuditForm auditForm = this.baseMapper.selectById(contract.getAuditId());
-        auditForm.setCurrentTask("印章负责人审批");
-        auditForm.setCurrentAssignee("印章负责人");
-        this.baseMapper.updateById(auditForm);
-
-        contractSealService.insertByBo(sealBo);
-        list.forEach(seal -> {
-            ContractSaelNotes contractSaelNotes = new ContractSaelNotes();
-            contractSaelNotes.setContractDraftId(form.getContractId().toString());
-            contractSaelNotes.setContractSealId(sealBo.getId());
-            contractSaelNotes.setConfSealId(seal.getId());
-            // TODO 发起盖章时,对登记时间是否进行存储？
-            contractSaelNotes.setSealSignStatus(ContractEnums.StampStatusEnums.signing.getIndex());
-            contractSaelNotes.setSigningSubjectName(seal.getSigningSubjectName());// TODO 使用当时的名称还是历史名称？
-            contractSaelNotes.setSigningSubjectId(seal.getSigningSubjectId());
-            contractSaelNotes.setSealApplicantName(applyUserName);
-            contractSaelNotes.setSealApplicantId(applyUserId);
-            contractSaelNotes.setSealStampedId(seal.getStampedById());
-            contractSaelNotes.setApplyType(ContractSeal.APPLY_TYPE_CONTRACT);
-            contractSaelNotesMapper.insert(contractSaelNotes);
-        });
-        contractDraftMapper.updateById(contract);
-
-        ContractEvent event1 = new ContractEvent(this, contract.getId(), ContractEventEnum.seal);
-        applicationEventPublisher.publishEvent(event1);
-    }
 
     private LambdaQueryWrapper<ContractDraft> buildQueryWrapper(ContractDraftBo bo) {
         Map<String, Object> params = bo.getParams();
@@ -1201,18 +805,6 @@ public class ContractAuditServiceImpl implements IContractAuditService {
             throw new ServiceException("合同还未到截止时间，不能关闭");
         }
 
-        // 合同下的任务如果未完成，则关闭
-        List<ContractFulfilTask> tasks = contractFulfilTaskService.getTaskByContract(contractId);
-        for (ContractFulfilTask task : tasks) {
-            if (task.getTaskStatus().equals(ContractFulfilTaskServiceImpl.STATUS_DONE)
-                || task.getTaskStatus().equals(ContractFulfilTaskServiceImpl.STATUS_CLOSE)) {
-                // 啥也不做
-            } else {
-                // 关闭任务
-                contractFulfilTaskService.statusToClose(task);
-            }
-        }
-
         // 合同如果在变更，提示变更中不能关闭
         if (contract.getContractChangeStatus().equals(ContractEnums.ContractStatusEnums.audit.getIndex())) {
             throw new ServiceException("该合同正在变更中关闭失败");
@@ -1224,7 +816,6 @@ public class ContractAuditServiceImpl implements IContractAuditService {
         ContractEvent event1 = new ContractEvent(this, contract.getId(), ContractEventEnum.closeContract);
         applicationEventPublisher.publishEvent(event1);
     }
-    
     
     /**
      * 续约设置
@@ -1241,284 +832,7 @@ public class ContractAuditServiceImpl implements IContractAuditService {
         }
         this.contractDraftMapper.updateById(contract);
     }
-    /**
-     * 根据合同中的签约主体和印章类型查询需要用印情况
-     */
-    @Override
-    public List<ContractUseSealModel> queryUseSealByAuditId(String id) {
 
-        ContractAuditForm contractAuditForm = contractAuditFormMapper
-            .selectOne(new LambdaQueryWrapper<ContractAuditForm>().eq(ContractAuditForm::getId, id));
-
-        List<String> subjectlist = JsonUtils.parseArray(contractAuditForm.getSubjects(), String.class);
-        List<String> stampTypeList = JsonUtils.parseArray(contractAuditForm.getStampType(), String.class);
-        // 资质类型
-        List<String> certificateTypeList = JsonUtils.parseArray(contractAuditForm.getCertificateType(), String.class);
-        // 资质类型
-        LambdaQueryWrapper<ConfSeal> lqw = Wrappers.lambdaQuery();
-        lqw.in(ConfSeal::getSigningSubjectId, subjectlist);
-        lqw.in(ConfSeal::getSealType, stampTypeList);
-        lqw.eq(ConfSeal::getDelFlag, "0");
-        lqw.eq(ConfSeal::getSealStatus, "0");
-
-        List<ConfSealVo> list = confSealMapper.selectVoList(lqw);
-        List<ConfSealVo> newList = new ArrayList<ConfSealVo>();
-        newList.addAll(list);
-
-        List<ContractUseSealModel> result = new ArrayList<ContractUseSealModel>();
-
-        Map<String, List<ConfSealVo>> map =
-            newList.stream().collect(Collectors.groupingBy(ConfSealVo::getSigningSubjectId));
-        Map<String, List<ConfSealVo>> newMap = new HashMap<String, List<ConfSealVo>>();
-        newMap.putAll(map);
-
-        for (String s : subjectlist) {
-            if (!map.containsKey(s)) {
-                newMap.put(s, new ArrayList<ConfSealVo>());
-            }
-        }
-
-        for (Map.Entry<String, List<ConfSealVo>> m : newMap.entrySet()) {
-            ContractUseSealModel model = new ContractUseSealModel();
-            model.setSigningSubjectId(m.getKey());
-            TSigningSubjectVo signingSubjectVo = iTSigningSubjectService.queryById(m.getKey());
-            model.setSigningSubjectName(signingSubjectVo.getSigningSubjectName());
-            result.add(model);
-        }
-
-        result.forEach(model -> {
-
-            List<ContractCertificateModel> certificateList = new ArrayList<ContractCertificateModel>();
-
-            for (String s : stampTypeList) {
-                if (!newMap.get(model.getSigningSubjectId()).stream().filter(v -> v.getSealType().equals(s)).findAny()
-                    .isPresent()) {
-                    ConfSealVo vo = new ConfSealVo();
-                    vo.setSealType(s);
-                    vo.setSigningSubjectId(model.getSigningSubjectId());
-                    vo.setSigningSubjectName(model.getSigningSubjectName());
-                    newMap.get(model.getSigningSubjectId()).add(vo);
-                }
-            }
-            for (String s : certificateTypeList) {
-                ContractCertificateModel vo = new ContractCertificateModel();
-                String secretLabel = iSysDictDataService.selectDictLabel("CERTIFICATE_TYPE", s);
-                vo.setContractCertificateName(secretLabel);
-                certificateList.add(vo);
-            }
-            model.setCertificateList(certificateList);
-            model.setSealList(newMap.get(model.getSigningSubjectId()));
-
-        });
-        return result;
-    }
-
-    /**
-     * 上传双章合同
-     */
-    @Override
-    @Transactional
-    public void uploadSealContract(ContractReviewBo bo) {
-
-        if (StringUtils.isEmpty(bo.getFileGroupsId())) {
-            throw new ServiceException("合同的文件不能为空");
-        }
-
-        // 验证是否有主文件，没有主文件报错
-        boolean hasMainFile = false;
-        List<ContractDraftFilesModel> list =
-            JsonUtil.getJsonToList(bo.getFileGroupsId(), ContractDraftFilesModel.class);
-        for (ContractDraftFilesModel model : list) {
-            if (ContractEnums.FileTypeEnums.mainFile.getIndex().equals(model.getType())) {
-                hasMainFile = true;
-            }
-        }
-        if (!hasMainFile && !bo.getApplyType().equals(ContractReview.APPLY_TYPE_CHANGE)) {
-            throw new ServiceException("必须选择一个合同作为双章正文");
-        }
-
-        String auditId = null;// 审批单id
-        String contractDraftId = null;// 合同id
-        ContractEventEnum contractEventEnum = null;
-        // TODO 增加合同状态判断
-        if (ContractReview.APPLY_TYPE_CONTRACT.equals(bo.getApplyType())) {
-            contractEventEnum = ContractEventEnum.uploadSeal;
-            ContractDraft contract = contractDraftMapper.selectById(bo.getContractDraftId());
-
-            if (contract == null) {
-                throw new ServiceException("缺少合同信息");
-            }
-            if (contract.getAuditId() == null) {
-                throw new ServiceException("缺少双章合同归属的审批单信息");
-            }
-            if (bo.getContractEffectiveTime() == null) {
-                throw new ServiceException("合同生效时间不能为空");
-            }
-
-            if (bo.getContractEndTime() != null
-                && DateUtil.compare(bo.getContractEffectiveTime(), bo.getContractEndTime()) > 0) {
-                throw new ServiceException("合同截止时间不能大于生效时间");
-            }
-            // 固定期限合同必须有截止时间
-            if (contract.getEndTimeType().equals("fixed") && bo.getContractEndTime() == null) {
-                throw new ServiceException("合同截止时间不能为空");
-            }
-            // 无固定期限合同，忽略截止时间
-            if (contract.getEndTimeType().equals("open")) {
-                bo.setContractEndTime(null);
-            }
-
-            auditId = contract.getAuditId().toString();
-            contractDraftId = contract.getId();
-
-            ContractDraft cd = this.contractDraftMapper.selectById(contract.getId());
-            cd.setId(contract.getId());
-            cd.setContractStatus(ContractEnums.ContractStatusEnums.signed.getIndex());
-            cd.setContractReviewStatus(ContractEnums.ReviewStatusEnums.doing.getIndex());
-            contractDraftMapper.updateById(cd);
-
-            ContractAuditForm form = this.baseMapper.selectById(contract.getAuditId());
-            form.setCurrentTask("待复核");
-            form.setCurrentAssignee("复核负责人");
-            this.baseMapper.updateById(form);
-        } else if (ContractReview.APPLY_TYPE_CHANGE.equals(bo.getApplyType())) {
-            contractEventEnum = ContractEventEnum.changeUploadSeal;
-            ContractChangeForm contract = contractChangeFormMapper.selectById(bo.getAuditId());
-
-            if (contract == null) {
-                throw new ServiceException("缺少双章合同归属的审批单信息");
-            }
-            if (contract.getContractId() == null) {
-                throw new ServiceException("缺少双章合同归属的合同主体信息");
-            }
-
-            contract.setChangeStatus(ContractEnums.ContractStatusEnums.signed.getIndex());
-            contract.setChangeReviewStatus(ContractEnums.ReviewStatusEnums.doing.getIndex());
-            contract.setCurrentTask("待复核");
-            contract.setCurrentAssignee("复核负责人");
-
-            auditId = contract.getId().toString();
-            contractDraftId = contract.getContractId().toString();
-
-            this.contractChangeFormMapper.updateById(contract);
-        }
-
-        ContractDraftFilesBo contractDraftFilesBo = new ContractDraftFilesBo();
-        contractDraftFilesBo.setFileGroupsJson(bo.getFileGroupsId());
-        contractDraftFilesBo.setContractDraftId(contractDraftId);
-        if (!StringUtil.isNullOrEmpty(bo.getFileGroupsId())) {
-            List<ContractDraftFilesModel> fileList =
-                JsonUtil.getJsonToList(bo.getFileGroupsId(), ContractDraftFilesModel.class);
-            fileList.stream().forEach(fileDetailed -> {
-                if (ContractEnums.FileTypeEnums.mainFile.getIndex().equals(fileDetailed.getType())) {
-                    contractDraftFilesBo.setMainFileId(fileDetailed.getUid());
-                    contractDraftFilesBo.setMainFileName(fileDetailed.getName());
-                }
-            });
-        }
-        if (ContractReview.APPLY_TYPE_CONTRACT.equals(bo.getApplyType())) {
-            contractDraftFilesBo.setFileType(ContractDraftFilesBo.FILE_TYPE_SEAL);
-        } else if (ContractReview.APPLY_TYPE_CHANGE.equals(bo.getApplyType())) {
-            contractDraftFilesBo.setFileType(ContractDraftFilesBo.FILE_TYPE_CHANGE_SEAL);
-        }
-        contractDraftFilesService.insertByBo(contractDraftFilesBo);
-
-        Date date = new Date();
-        bo.setFileGroupsId(contractDraftFilesBo.getId());
-        if (ContractReview.APPLY_TYPE_CONTRACT.equals(bo.getApplyType())) {
-            bo.setApplyType(ContractReview.APPLY_TYPE_CONTRACT);
-        } else if (ContractReview.APPLY_TYPE_CHANGE.equals(bo.getApplyType())) {
-            bo.setApplyType(ContractReview.APPLY_TYPE_CHANGE);
-        }
-        bo.setApplyReviewTime(date);
-        bo.setTakeEffectStatus("0");
-        bo.setReviewApplicant(LoginHelper.getUserId().toString());
-        bo.setReviewSignStatus(ContractEnums.ReviewStatusEnums.doing.getIndex());
-        bo.setUploadSealTime(date);
-        bo.setAuditId(auditId);
-        bo.setContractDraftId(contractDraftId);
-
-        contractReviewService.insertByBo(bo);
-
-        ContractEvent event = new ContractEvent(this, contractDraftId, contractEventEnum);
-        applicationEventPublisher.publishEvent(event);
-        String reviewSuccess = sysConfigService.selectConfigByKey("sys.reviewSuccess.auto");
-        if ("true".equals(reviewSuccess)) {
-            try {
-                this.contractReviewService.reviewPass(bo);
-            } catch (Exception e) {
-                // 复核通过失败不影响主流程
-            }
-        }
-    }
-
-    public void validateSeal(String id) {
-        ContractAuditForm contractAuditForm = contractAuditFormMapper
-            .selectOne(new LambdaQueryWrapper<ContractAuditForm>().eq(ContractAuditForm::getId, id));
-
-        List<String> subjectlist = JsonUtils.parseArray(contractAuditForm.getSubjects(), String.class);
-        List<String> stampTypeList = JsonUtils.parseArray(contractAuditForm.getStampType(), String.class);
-
-        LambdaQueryWrapper<ConfSeal> lqw = Wrappers.lambdaQuery();
-        lqw.in(ConfSeal::getSigningSubjectId, subjectlist);
-        lqw.in(ConfSeal::getSealType, stampTypeList);
-        lqw.eq(ConfSeal::getDelFlag, "0");
-        lqw.eq(ConfSeal::getSealStatus, "0");
-
-        List<ConfSealVo> list = confSealMapper.selectVoList(lqw);
-        List<ConfSealVo> newList = new ArrayList<ConfSealVo>();
-        newList.addAll(list);
-
-        List<ContractUseSealModel> result = new ArrayList<ContractUseSealModel>();
-
-        Map<String, List<ConfSealVo>> map =
-            newList.stream().collect(Collectors.groupingBy(ConfSealVo::getSigningSubjectId));
-        Map<String, List<ConfSealVo>> newMap = new HashMap<String, List<ConfSealVo>>();
-        newMap.putAll(map);
-
-        for (String s : subjectlist) {
-            if (!map.containsKey(s)) {
-                newMap.put(s, new ArrayList<ConfSealVo>());
-                throw new ServiceException("存在无管理的印章信息，无法发起用印申请");
-            }
-        }
-
-        for (Map.Entry<String, List<ConfSealVo>> m : newMap.entrySet()) {
-            ContractUseSealModel model = new ContractUseSealModel();
-            model.setSigningSubjectId(m.getKey());
-            TSigningSubjectVo signingSubjectVo = iTSigningSubjectService.queryById(m.getKey());
-            model.setSigningSubjectName(signingSubjectVo.getSigningSubjectName());
-            result.add(model);
-        }
-
-        result.forEach(model -> {
-            for (String s : stampTypeList) {
-                if (!newMap.get(model.getSigningSubjectId()).stream().filter(v -> v.getSealType().equals(s)).findAny()
-                    .isPresent()) {
-                    ConfSealVo vo = new ConfSealVo();
-                    vo.setSealType(s);
-                    vo.setSigningSubjectId(model.getSigningSubjectId());
-                    vo.setSigningSubjectName(model.getSigningSubjectName());
-                    newMap.get(model.getSigningSubjectId()).add(vo);
-                    throw new ServiceException("存在无管理的印章信息，无法发起用印申请");
-                }
-            }
-            model.setSealList(newMap.get(model.getSigningSubjectId()));
-
-        });
-        StringBuffer userNames = new StringBuffer();
-        for (ConfSealVo vo : list) {
-            SysUser user = iSysUserService.selectUserById(Long.valueOf(vo.getStampedById()));
-            if (user != null && USER_STATUS.equals(user.getStatus())) {
-                userNames.append(user.getNickName() + " ");
-            }
-        } ;
-        String userNiceNames = userNames.toString();
-        if (!userNiceNames.isEmpty()) {
-            throw new ServiceException(userNiceNames + "账号为不可用状态，请联系管理员修改印章负责人！");
-        }
-
-    }
 
     /**
      * 合同作废(用印之后作废)
@@ -1571,122 +885,5 @@ public class ContractAuditServiceImpl implements IContractAuditService {
 
         ContractEvent event = new ContractEvent(this, contract.getId(), ContractEventEnum.sealToCancel);
         applicationEventPublisher.publishEvent(event);
-    }
-
-    @Override
-    @Transactional
-    public void changeSealContract(String fileGroups, String contractDraftId) {
-        if (StringUtils.isEmpty(fileGroups)) {
-            throw new ServiceException("合同的文件不能为空");
-        }
-
-        // 验证是否有主文件，没有主文件报错
-        boolean hasMainFile = false;
-        List<ContractDraftFilesModel> list = JsonUtil.getJsonToList(fileGroups, ContractDraftFilesModel.class);
-        for (ContractDraftFilesModel model : list) {
-            if (ContractEnums.FileTypeEnums.mainFile.getIndex().equals(model.getType())) {
-                hasMainFile = true;
-            }
-        }
-
-        ContractDraft contract = contractDraftMapper.selectById(contractDraftId);
-
-        if (contract == null) {
-            throw new ServiceException("缺少合同信息");
-        }
-
-        ContractDraftFilesBo contractDraftFilesBo = new ContractDraftFilesBo();
-        contractDraftFilesBo.setFileGroupsJson(fileGroups);
-        contractDraftFilesBo.setContractDraftId(contractDraftId);
-        if (!StringUtil.isNullOrEmpty(fileGroups)) {
-            List<ContractDraftFilesModel> fileList = JsonUtil.getJsonToList(fileGroups, ContractDraftFilesModel.class);
-            fileList.stream().forEach(fileDetailed -> {
-                if (ContractEnums.FileTypeEnums.mainFile.getIndex().equals(fileDetailed.getType())) {
-                    contractDraftFilesBo.setMainFileId(fileDetailed.getUid());
-                    contractDraftFilesBo.setMainFileName(fileDetailed.getName());
-                }
-            });
-        }
-        contractDraftFilesBo.setFileType(ContractDraftFilesBo.FILE_TYPE_SEAL);
-        contractDraftFilesService.insertByBo(contractDraftFilesBo);
-        contract.setSealFilesId(Long.valueOf(contractDraftFilesBo.getId()));
-        contractDraftMapper.updateById(contract);
-    }
-
-    @Override
-    public void createAuditVersion(String auditId, String fromVersion, String taskId) throws IOException {
-        // 查询合同当前版本
-        ContractAuditForm audit = this.contractAuditFormMapper.selectById(auditId);
-        // 复制合同文件，重新构成一个modifyFiles文件
-        ContractDraftFilesVo draftFiles =
-            contractDraftFilesService.queryDraftFileByContractId(audit.getContractId().toString(), fromVersion);
-        JSONObject modifyFiles = new JSONObject();
-        JSONArray fileObject = JSONUtil.parseArray(draftFiles.getFileGroupsJson());
-        for (int i = 0; i < fileObject.size(); i++) {
-            ConfFile oldFile = confFileMapper.selectById(fileObject.getJSONObject(i).getStr("uid"));
-
-            String localPath = RuoYiConfig.getProfile();
-            String mainFilePath = localPath + StringUtils.substringAfter(oldFile.getUrl(), Constants.RESOURCE_PREFIX);
-            ConfFile newFile = confFileServiceImpl.copyFile(new File(mainFilePath),
-                fileObject.getJSONObject(i).getStr("name"), "contract");
-            fileObject.getJSONObject(i).set("uid", "" + newFile.getId());
-        }
-        modifyFiles.put(taskId, fileObject);
-
-        audit.setModifyFiles(modifyFiles.toString());
-        this.contractAuditFormMapper.updateById(audit);
-    }
-    
-    @Override
-    public void createApplyUserVersion(String contractId) throws IOException {
-        ContractDraft draft = this.contractDraftMapper.selectById(contractId);
-        // 查询合同当前版本
-        ContractAuditForm audit = this.contractAuditFormMapper.selectById(draft.getAuditId());
-        // 复制合同文件，重新构成一个modifyFiles文件
-        ContractDraftFilesVo draftFiles =
-            contractDraftFilesService.queryDraftFileByContractId(audit.getContractId().toString(), draft.getFileGroupsVersionName());
-        
-        if(draftFiles.getCreateBy().equals(LoginHelper.getLoginUser().getUsername())) {
-            //当前的最新版是草拟人发起的不创建新版本，否则创建新版本。
-            return;
-        }     
-        JSONArray fileObject = JSONUtil.parseArray(draftFiles.getFileGroupsJson());
-        for (int i = 0; i < fileObject.size(); i++) {
-            ConfFile oldFile = confFileMapper.selectById(fileObject.getJSONObject(i).getStr("uid"));
-
-            String localPath = RuoYiConfig.getProfile();
-            String mainFilePath = localPath + StringUtils.substringAfter(oldFile.getUrl(), Constants.RESOURCE_PREFIX);
-            ConfFile newFile = confFileServiceImpl.copyFile(new File(mainFilePath),
-                fileObject.getJSONObject(i).getStr("name"), "contract");
-            fileObject.getJSONObject(i).set("uid", "" + newFile.getId());
-        }
-        
-        //创建新版本
-        String mainFileName = "";
-        String mainFileId = "";
-        for (int i = 0; i < fileObject.size(); i++) {
-            JSONObject o = fileObject.getJSONObject(i);
-            String uid = o.getStr("uid");
-            String name = o.getStr("name");
-            String type = o.getStr("type");
-
-            if (type.equals("0")) {
-                mainFileName = name;
-                mainFileId = uid;
-            }
-        }
-        String oldVersionName = draft.getFileGroupsVersionName();
-        String num = oldVersionName.split("\\.")[1];
-        Integer newNum = Integer.valueOf(num) + 1;
-        String newVersionName = oldVersionName.split("\\.")[0] + "." + newNum;
-        ContractDraftFilesBo bo = new ContractDraftFilesBo();
-        bo.setContractDraftId(draft.getId());
-        bo.setFileType(ContractDraftFilesBo.FILE_TYPE_CONTRACT);
-        bo.setMainFileId(mainFileId);
-        bo.setMainFileName(mainFileName);
-        bo.setFileGroupsJson(fileObject.toString());
-        bo.setFileGroupsVersionName(newVersionName);
-
-        contractDraftService.addNewVersion(bo);
     }
 }

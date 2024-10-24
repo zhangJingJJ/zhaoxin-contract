@@ -28,7 +28,6 @@ import com.ruoyi.conf.service.ITSigningSubjectService;
 import com.ruoyi.contract.domain.bo.ContractAuditFormBo;
 import com.ruoyi.contract.domain.vo.ContractAuditFormVo;
 import com.ruoyi.contract.service.IContractAuditFormService;
-import com.ruoyi.verify.annotion.VLicense;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import io.swagger.annotations.Api;
@@ -60,7 +59,6 @@ public class ContractAuditFormController extends BaseController {
     @ApiOperation("查询合同审批单列表")
     @SaCheckPermission("contract:contractAuditForm:list")
     @GetMapping("/list")
-    @VLicense
     public TableDataInfo<ContractAuditFormVo> list(ContractAuditFormBo bo, PageQuery pageQuery) {
         return iContractAuditFormService.queryPageList(bo, pageQuery);
     }
@@ -71,7 +69,6 @@ public class ContractAuditFormController extends BaseController {
     @ApiOperation("获取合同审批单详细信息")
     @SaCheckPermission("contract:contractAuditForm:query")
     @GetMapping("/{id}")
-    @VLicense
     public R<ContractAuditFormVo> getInfo(@ApiParam("主键") @NotNull(message = "主键不能为空") @PathVariable("id") Long id) {
         return R.ok(iContractAuditFormService.queryById(id));
     }
@@ -84,7 +81,6 @@ public class ContractAuditFormController extends BaseController {
     @Log(title = "合同审批单", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping()
-    @VLicense
     public R<Void> edit(@Validated(EditGroup.class) @RequestBody ContractAuditFormBo bo) {
         return toAjax(iContractAuditFormService.updateByBo(bo) ? 1 : 0);
     }
@@ -96,7 +92,6 @@ public class ContractAuditFormController extends BaseController {
     @SaCheckPermission("contract:contractAuditForm:remove")
     @Log(title = "合同审批单", businessType = BusinessType.DELETE)
     @DeleteMapping("/{ids}")
-    @VLicense
     public R<Void> remove(@ApiParam("主键串") @NotEmpty(message = "主键不能为空") @PathVariable Long[] ids) {
         return toAjax(iContractAuditFormService.deleteWithValidByIds(Arrays.asList(ids), true) ? 1 : 0);
     }

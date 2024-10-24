@@ -31,9 +31,7 @@ import com.ruoyi.conf.domain.bo.WorkHandoverBo;
 import com.ruoyi.conf.domain.vo.WorkHandoverVo;
 import com.ruoyi.conf.service.IWorkHandoverService;
 import com.ruoyi.contract.domain.ContractDraft;
-import com.ruoyi.contract.domain.ContractFulfilTask;
 import com.ruoyi.contract.domain.vo.ContractDraftVo;
-import com.ruoyi.contract.domain.vo.ContractFulfilTaskVo;
 import com.ruoyi.contract.mapper.ContractDraftMapper;
 import com.ruoyi.notify.util.PushNotifyUtil;
 import com.ruoyi.system.domain.vo.SysUserWithDeprtAndPost;
@@ -94,17 +92,6 @@ public class WorkHandoverController extends BaseController {
     public TableDataInfo<ContractDraftVo> pageContract(WorkContractBo bo, PageQuery pageQuery) {
         TableDataInfo<ContractDraftVo> contracts = iWorkHandoverService.listContracts(bo, pageQuery);
         return contracts;
-    }
-
-    /**
-     * 查询任务
-     */
-    @ApiOperation("查询合同任务")
-    @SaCheckPermission("conf:handover:query")
-    @GetMapping("/taskList")
-    public TableDataInfo<ContractFulfilTaskVo> pageTask(WorkContractBo bo, PageQuery pageQuery) {
-        TableDataInfo<ContractFulfilTaskVo> tasks = iWorkHandoverService.listTasks(bo, pageQuery);
-        return tasks;
     }
 
     /**
@@ -181,24 +168,8 @@ public class WorkHandoverController extends BaseController {
             }
         }
 
-        List<ContractFulfilTask> tasks = new ArrayList<>();
-        List<ContractFulfilTaskVo> contractFulfilTaskVos = iWorkHandoverService.listTasks(bo.getSelectTaskIds());
-        for (ContractFulfilTaskVo vo : contractFulfilTaskVos) {
-            WorkHandover w = BeanUtil.toBean(bo, WorkHandover.class);
-            w.setContractId(vo.getContractId() == null ? "" : vo.getContractId().toString());
-            w.setHandoverRole("任务执行人");
-            w.setTaskId(vo.getId());
-            w.setTaskName(vo.getName());
-            inserts.add(w);
-
-            ContractFulfilTask task = new ContractFulfilTask();
-            task.setId(vo.getId());
-            task.setAssignee(bo.getToUserName());
-            task.setAssigneeUserId(bo.getToUserId());
-            tasks.add(task);
-        }
-        if (contractDrafts.size() + tasks.size() > 0) {
-            R<Void> r = toAjax(iWorkHandoverService.insertByBo(bo, contractDrafts, tasks, inserts) ? 1 : 0);
+        if (contractDrafts.size() > 0) {
+            R<Void> r = toAjax(iWorkHandoverService.insertByBo(bo, contractDrafts, inserts) ? 1 : 0);
             // 发送消息，在事务外
             Map<String, String> map = new HashMap<String, String>();
             map.put("num", contractDrafts.size() + "");
