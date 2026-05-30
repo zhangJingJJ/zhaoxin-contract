@@ -56,6 +56,9 @@
 
 		<!-- 钉钉 -->
 		<dingtalk.version>2.1.14</dingtalk.version>
+
+		<!-- XXL-JOB 分布式任务调度 -->
+		<xxl-job.version>2.3.0</xxl-job.version>
 	</properties>
 
 	<!-- 依赖声明 -->
@@ -317,21 +320,29 @@
 				<artifactId>dingtalk</artifactId>
 				<version>${dingtalk.version}</version>
 			</dependency>
+
+			<!-- XXL-JOB 分布式任务调度核心 -->
+			<dependency>
+				<groupId>com.xuxueli</groupId>
+				<artifactId>xxl-job-core</artifactId>
+				<version>${xxl-job.version}</version>
+			</dependency>
 		</dependencies>
 	</dependencyManagement>
 
 	<modules>
+		<!-- 启动入口 / Application entry -->
 		<module>ruoyi-admin</module>
-		<module>ruoyi-framework</module>
-		<module>ruoyi-system</module>
-		<module>ruoyi-generator</module>
-		<module>ruoyi-common</module>
-		<module>ruoyi-tenant</module>
+
+		<!-- 基础框架（基于 RuoYi-Vue-Plus）/ Base framework -->
+		<module>ruoyi-base</module>
+
+		<!-- 合同业务模块 / Contract business modules -->
 		<module>zxcm-contract</module>
-		<module>zxcm-notify</module>
-		<module>zxcm-third</module>
 		<module>zxcm-form</module>
 		<module>zxcm-workflow</module>
+		<module>zxcm-notify</module>
+		<module>zxcm-third</module>
 	</modules>
 	<packaging>pom</packaging>
 

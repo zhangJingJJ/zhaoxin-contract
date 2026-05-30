@@ -1,0 +1,62 @@
+name: 🐛 Bug 报告
+description: 报告一个问题，帮助我们改进
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你抽时间报告问题！请尽量填写完整，以便我们快速定位。
+        ⚠️ 请勿粘贴真实的数据库连接、密钥、Token 等敏感信息。
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 清晰简洁地描述遇到的问题。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 如何复现该问题？
+      placeholder: |
+        1. 进入 '...'
+        2. 点击 '...'
+        3. 出现错误 '...'
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+      description: 你期望发生什么？
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 实际发生了什么？可附日志或截图。
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 请提供相关环境信息。
+      value: |
+        - 版本: 0.9.0
+        - 操作系统:
+        - JDK:
+        - 浏览器(前端问题):
+        - 数据库:
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息
+      description: 其他有助于定位问题的上下文（可选）。
+    validations:
+      required: false

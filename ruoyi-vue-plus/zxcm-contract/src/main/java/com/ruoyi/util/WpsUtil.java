@@ -1,3 +1,16 @@
+/*
+ * Copyright (c) 2021-2026 山西肇新科技有限公司 (Shanxi Zhaoxin Technology Co., Ltd.)
+ * 合同管理系统 / Contract Management System
+ * 官网 / Website: http://zhaoxinms.com
+ *
+ * 我们立志打造国内最好的合同系统。
+ * We are committed to building the best contract management system in China.
+ *
+ * 本项目基于 RuoYi-Vue-Plus (MIT License) 二次开发。
+ * Built upon RuoYi-Vue-Plus. Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license text.
+ */
+
 package com.ruoyi.util;
 
 import static org.apache.commons.codec.binary.Base64.encodeBase64String;
@@ -83,7 +96,6 @@ public class WpsUtil {
                     .append(URLEncoder.encode(entry.getValue(), "utf-8"));
             } catch (UnsupportedEncodingException e) {
                 log.log(Level.INFO, "URL转化出错", e);
-                e.printStackTrace();
                 throw new RuntimeException(e);
             }
         }
@@ -127,7 +139,7 @@ public class WpsUtil {
         try {
             sign = URLEncoder.encode(sign, "UTF-8");
         } catch (UnsupportedEncodingException e) {
-            e.printStackTrace();
+            log.log(Level.SEVERE, "签名 URL 编码失败", e);
         }
         return sign;
     }
@@ -139,9 +151,9 @@ public class WpsUtil {
             mac.init(signingKey);
             return mac.doFinal(data);
         } catch (NoSuchAlgorithmException e) {
-            e.printStackTrace();
+            log.log(Level.SEVERE, "HmacSHA1 算法不可用", e);
         } catch (InvalidKeyException e) {
-            e.printStackTrace();
+            log.log(Level.SEVERE, "HmacSHA1 密钥无效", e);
         }
         return null;
     }

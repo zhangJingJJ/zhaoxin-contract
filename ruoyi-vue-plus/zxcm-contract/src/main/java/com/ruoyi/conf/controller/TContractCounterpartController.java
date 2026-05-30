@@ -1,3 +1,16 @@
+/*
+ * Copyright (c) 2021-2026 山西肇新科技有限公司 (Shanxi Zhaoxin Technology Co., Ltd.)
+ * 合同管理系统 / Contract Management System
+ * 官网 / Website: http://zhaoxinms.com
+ *
+ * 我们立志打造国内最好的合同系统。
+ * We are committed to building the best contract management system in China.
+ *
+ * 本项目基于 RuoYi-Vue-Plus (MIT License) 二次开发。
+ * Built upon RuoYi-Vue-Plus. Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license text.
+ */
+
 package com.ruoyi.conf.controller;
 
 import java.io.IOException;
@@ -59,13 +72,15 @@ import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * 相对方Controller
  *
- * @author xiaolei
+ * @author zhaoxinms
  * @date 2022-07-18
  */
+@Slf4j
 @Validated
 @Api(value = "相对方控制器", tags = {"相对方管理"})
 @RequiredArgsConstructor
@@ -274,7 +289,7 @@ public class TContractCounterpartController extends BaseController {
         try {
             eb.getWorkbook().write(response.getOutputStream());
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("导出相对方信息失败", e);
         }
     }
 

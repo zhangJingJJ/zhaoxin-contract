@@ -1,0 +1,46 @@
+name: build
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  backend:
+    name: 后端编译 (Maven / JDK 11)
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 配置 JDK 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+          cache: maven
+
+      - name: 编译全部模块
+        run: mvn -B clean compile -DskipTests
+
+  frontend:
+    name: 前端 Lint (Node 16)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: zxcm-ui
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Node 16
+        uses: actions/setup-node@v4
+        with:
+          node-version: "16"
+
+      - name: 安装依赖
+        run: npm install --legacy-peer-deps
+
+      - name: 代码检查
+        run: npm run lint || true

@@ -1,5 +1,19 @@
+/*
+ * Copyright (c) 2021-2026 山西肇新科技有限公司 (Shanxi Zhaoxin Technology Co., Ltd.)
+ * 合同管理系统 / Contract Management System
+ * 官网 / Website: http://zhaoxinms.com
+ *
+ * 我们立志打造国内最好的合同系统。
+ * We are committed to building the best contract management system in China.
+ *
+ * 本项目基于 RuoYi-Vue-Plus (MIT License) 二次开发。
+ * Built upon RuoYi-Vue-Plus. Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license text.
+ */
+
 package com.ruoyi.util.compare;
 
+import lombok.extern.slf4j.Slf4j;
 import java.lang.reflect.Field;
 import java.util.Collection;
 import java.util.Collections;
@@ -27,6 +41,7 @@ import cn.hutool.core.date.DateUtil;
  * @author zyqok
  * @since 2021/05/05
  */
+@Slf4j
 public class CompareUtils<T> {
 
     private static final String COMMA = "，";
@@ -164,7 +179,7 @@ public class CompareUtils<T> {
                 node.setDateFormat(compareAnnotation.dateFormat());
                 map.put(field.getName(), node);
             } catch (IllegalArgumentException | IllegalAccessException e) {
-                e.printStackTrace();
+                log.error("反射读取字段值失败", e);
             }
         }
         return map;

@@ -1,3 +1,16 @@
+/*
+ * Copyright (c) 2021-2026 山西肇新科技有限公司 (Shanxi Zhaoxin Technology Co., Ltd.)
+ * 合同管理系统 / Contract Management System
+ * 官网 / Website: http://zhaoxinms.com
+ *
+ * 我们立志打造国内最好的合同系统。
+ * We are committed to building the best contract management system in China.
+ *
+ * 本项目基于 RuoYi-Vue-Plus (MIT License) 二次开发。
+ * Built upon RuoYi-Vue-Plus. Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license text.
+ */
+
 package com.ruoyi.report.controller;
 
 import java.io.IOException;
@@ -60,10 +73,12 @@ import cn.hutool.json.JSONUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * 合同台账
  */
+@Slf4j
 @Validated
 @Api(value = "合同台账", tags = {"合同台账"})
 @RequiredArgsConstructor
@@ -261,7 +276,7 @@ public class ContractBookController extends BaseController {
         try {
             workbook.write(response.getOutputStream());
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("导出合同台账失败", e);
         }
     }
 

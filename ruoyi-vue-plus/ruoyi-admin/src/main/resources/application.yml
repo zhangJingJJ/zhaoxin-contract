@@ -3,9 +3,9 @@ ruoyi:
   # 名称
   name: zxcm
   # 版本
-  version: v1.3
+  version: v0.9
   # 版权年份
-  copyrightYear: 2024
+  copyrightYear: 2026
   # 实例演示开关
   demoEnabled: true
   # 获取ip地址开关
@@ -119,8 +119,8 @@ sa-token:
   token-prefix: "Bearer"
   # token风格
   token-style: uuid
-  # jwt秘钥
-  jwt-secret-key: abcdefghijklmnopqrstuvwxyz
+  # jwt秘钥（开源占位值，生产环境务必修改为足够长度的随机字符串）
+  jwt-secret-key: please-change-this-to-a-random-secret-key
   # 是否输出操作日志
   is-log: true
 
@@ -144,7 +144,6 @@ security:
     - /**/*.html
     - /**/*.css
     - /**/*.js
-    - /jmreport/desreport_/**
     # swagger 文档配置
     - /doc.html
     - /swagger-resources/**
@@ -248,11 +247,11 @@ swagger:
   # 描述
   description: '描述：肇新合同管理系统接口'
   # 版本
-  version: '版本号: v1.3'
+  version: '版本号: v0.9'
   # 作者信息
   contact:
     name: 肇新科技
-    email: fanhuibin@zhaoxinms.com
+    email: admin@zhaoxinms.com
     url: http://zhaoxinms.com
   groups:
     - name: 1.合同模块

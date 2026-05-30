@@ -11,8 +11,7 @@
 │    ├── xxljob             # xxljob配置文件，数据库等
 │    └── docker-compose     # docker-compose配置文件
 ├── xxljobDocker     # xxljob打包镜像dockerfile,没有做代码修改无需打包。
-├── zxcmDocker       # 合同打包镜像dockerfile文件，里面用到libreoffice已废弃，里面用到go语言
-                     # 打包的runner文件（用于java代码加密）可以去掉。
+├── zxcmDocker       # 合同打包镜像dockerfile文件。
 
 ...
 ```

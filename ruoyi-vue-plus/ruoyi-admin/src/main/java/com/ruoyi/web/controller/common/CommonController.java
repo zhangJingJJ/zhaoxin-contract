@@ -1,3 +1,16 @@
+/*
+ * Copyright (c) 2021-2026 山西肇新科技有限公司 (Shanxi Zhaoxin Technology Co., Ltd.)
+ * 合同管理系统 / Contract Management System
+ * 官网 / Website: http://zhaoxinms.com
+ *
+ * 我们立志打造国内最好的合同系统。
+ * We are committed to building the best contract management system in China.
+ *
+ * 本项目基于 RuoYi-Vue-Plus (MIT License) 二次开发。
+ * Built upon RuoYi-Vue-Plus. Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license text.
+ */
+
 package com.ruoyi.web.controller.common;
 
 import java.io.BufferedInputStream;
@@ -108,32 +121,6 @@ public class CommonController
     }
     
     /**
-     * 文档比对功能上传
-     */
-    @PostMapping("/common/upload/compare")
-    public R<Map<String, Object>> uploadCompareFile(MultipartFile file) throws Exception
-    {
-        try
-        {
-            // 上传文件路径
-            String filePath = RuoYiConfig.getTempPath();
-            // 上传并返回新文件名称
-            String fileName = FileUploadUtils.upload(filePath, file);
-            String url = serverConfig.getUrl() + fileName;
-            Map<String,Object> result = new HashMap<String,Object>();
-            result.put("fileName", fileName);
-            result.put("uid", IdUtil.fastSimpleUUID());
-            result.put("realName", file.getOriginalFilename());
-            result.put("url", url);
-            return R.ok(result);
-        }
-        catch (Exception e)
-        {
-            return R.fail(e.getMessage());
-        }
-    }
-    
-    /**
      * 图片预览的实现
      */
     @GetMapping(value = "/profile/**")
@@ -163,9 +150,8 @@ public class CommonController
             response.setContentType(MediaType.APPLICATION_OCTET_STREAM_VALUE);
             FileUtils.writeBytes(filePath, response.getOutputStream());
         } catch (IOException e) {
-            log.error("预览文件失败" + e.getMessage());
+            log.error("预览文件失败", e);
             response.setStatus(404);
-            e.printStackTrace();
         } finally {
             if (inputStream != null) {
                 try {

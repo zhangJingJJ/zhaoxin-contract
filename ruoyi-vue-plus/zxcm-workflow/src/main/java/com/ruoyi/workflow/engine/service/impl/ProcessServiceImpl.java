@@ -1,3 +1,16 @@
+/*
+ * Copyright (c) 2021-2026 山西肇新科技有限公司 (Shanxi Zhaoxin Technology Co., Ltd.)
+ * 合同管理系统 / Contract Management System
+ * 官网 / Website: http://zhaoxinms.com
+ *
+ * 我们立志打造国内最好的合同系统。
+ * We are committed to building the best contract management system in China.
+ *
+ * 本项目基于 RuoYi-Vue-Plus (MIT License) 二次开发。
+ * Built upon RuoYi-Vue-Plus. Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license text.
+ */
+
 package com.ruoyi.workflow.engine.service.impl;
 
 import java.lang.reflect.Method;
@@ -625,12 +638,11 @@ public class ProcessServiceImpl implements IProcessService {
 		    if(StringUtils.isNotEmpty(ae.getMessage()) && ae.getMessage().contains("Unknown property")){
 		        throw new ServiceException("获取下一个审批人数据出错，请检查流程或者用户岗位配置信息");
 		    }
-		    ae.printStackTrace();
+		    logger.error("完成审批任务失败", ae);
 		    throw new ServiceException("流程处理失败");
 		} catch (ServiceException e) {
 		     throw new ServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
 			logger.error("error on complete task {}, variables={}", new Object[] { taskId, variables, e });
 			throw new ServiceException("流程处理失败");
 		}

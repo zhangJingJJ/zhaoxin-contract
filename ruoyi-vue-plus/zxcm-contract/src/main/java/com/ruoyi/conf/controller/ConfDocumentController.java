@@ -1,5 +1,19 @@
+/*
+ * Copyright (c) 2021-2026 山西肇新科技有限公司 (Shanxi Zhaoxin Technology Co., Ltd.)
+ * 合同管理系统 / Contract Management System
+ * 官网 / Website: http://zhaoxinms.com
+ *
+ * 我们立志打造国内最好的合同系统。
+ * We are committed to building the best contract management system in China.
+ *
+ * 本项目基于 RuoYi-Vue-Plus (MIT License) 二次开发。
+ * Built upon RuoYi-Vue-Plus. Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license text.
+ */
+
 package com.ruoyi.conf.controller;
 
+import lombok.extern.slf4j.Slf4j;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -59,6 +73,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 @Api(value = "存量合同文件管理功能", tags = {"存量合同文件管理功能"})
 @RestController
 @RequestMapping("/conf/document")
+@Slf4j
 public class ConfDocumentController {
 
     @Autowired
@@ -341,7 +356,7 @@ public class ConfDocumentController {
                 try {
                 FileUtil.del(f);
                 }catch(Exception e) {
-                    e.printStackTrace();
+                    log.error("删除临时文件失败", e);
                 }
             }
         }
@@ -373,7 +388,7 @@ public class ConfDocumentController {
             allFile.add(tempFile.toString());
             file.transferTo(tempFile);
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("上传文件失败", e);
             return R.fail("上传失败");
         }
 

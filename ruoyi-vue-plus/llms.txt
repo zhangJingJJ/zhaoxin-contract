@@ -1,0 +1,47 @@
+# 肇新合同管理系统（开源版） / Zhaoxin Contract Management System
+
+> 面向企业的合同全生命周期管理平台，由山西肇新科技有限公司出品。后端 Spring Boot 2.6 (Java 11) + Activiti 6，前端 Vue 2 + Element UI，基于 RuoYi-Vue-Plus (MIT) 二次开发。本仓库为产品 0.9 开源版（2021—2022 核心模块）；公司最新 2.x 版本为以 AI 为核心的合同解决方案。官网 http://zhaoxinms.com。
+
+本项目是一套真实生产打磨过的合同管理系统，核心价值在合同领域 know-how：拼装式起草、智能比对、自研工作流、全生命周期流程与档案管理，而非通用后台脚手架。
+
+## 核心能力
+
+- 合同全生命周期：起草 → 模板拼装 → 审批 → 用印 → 复核 → 变更 → 归档
+- 合同智能比对：`@Compare` 注解 + `CompareUtils` 字段级差异追踪
+- 模板 / 条款库 / 要素库：拼装式起草
+- 自研工作流：基于 Activiti 6 的流程设计器、会签/或签/抄送
+- 合同档案与借阅：密级管理、借阅归还、工作交接
+- 台账与统计看板、OnlyOffice 在线编辑、多租户、多渠道通知（邮件/短信）
+
+## 文档
+
+- [README](README.md)：项目总览、技术栈、功能、快速开始
+- [架构说明](ARCHITECTURE.md)：模块结构、依赖、关键设计、请求链路（AI 友好概览）
+- [核心实现逻辑](docs/核心实现.md)：智能比对、事件驱动生命周期、工作流联动、编号引擎的实现剖析
+- [技术文档](docs/技术文档.md)：详细架构与关键设计
+- [开发与运行文档](docs/开发运行文档.md)：环境搭建、运行、计划任务、常见问题
+- [服务器部署文档](docs/服务器部署文档.md)：Docker 部署与上线安全清单
+- [数据库初始化](docs/数据库初始化.md)：初始化脚本与默认账号
+- [数据库设计](docs/数据库设计.md)：表分组与业务域
+
+## 模块（Maven 多模块）
+
+- ruoyi-admin：启动入口 + Web 控制层（打包 zxcm-admin.jar，端口 8080）
+- ruoyi-base：基础框架聚合（ruoyi-common / framework / system / generator / tenant）
+- zxcm-contract：合同核心业务（contract / template / conf / report / event / util.compare）
+- zxcm-form：动态表单
+- zxcm-workflow：合同工作流（Activiti 引擎 + 自研设计器）
+- zxcm-notify：消息通知
+- zxcm-third/zxcm-excel：Excel/Word 导入导出
+- zxcm-ui：PC 前端（Vue 2 + Element UI，端口 80）
+
+## 参与
+
+- [贡献指南](CONTRIBUTING.md)
+- [行为准则](CODE_OF_CONDUCT.md)
+- [安全策略](SECURITY.md)
+- [更新日志](CHANGELOG.md)
+
+## 协议
+
+MIT License。Copyright (c) 2021-2026 山西肇新科技有限公司。基于 RuoYi-Vue-Plus (MIT) 二次开发，保留第三方开源作者署名。

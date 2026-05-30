@@ -39,3 +39,9 @@ nbdist/
 
 ### VS Code ###
 .vscode/
+
+### 非本开源项目代码 (Not part of this open-source project) ###
+# 最新 2.x 版本前端，仅供参考，不属于本项目
+zxcm-ui-v3/
+# 移动端前端，不在本开源范围内
+zxcm-mobile/

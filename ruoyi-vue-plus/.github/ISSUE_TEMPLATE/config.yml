@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 使用咨询与交流
+    url: http://zhaoxinms.com
+    about: 一般使用问题、产品咨询请访问官网，避免占用 Issue 跟踪。
+  - name: 🔒 安全漏洞报告
+    url: https://github.com/zhaoxinms/zxcm-contract/blob/master/SECURITY.md
+    about: 发现安全漏洞？请勿公开提交，按安全策略私下报告。

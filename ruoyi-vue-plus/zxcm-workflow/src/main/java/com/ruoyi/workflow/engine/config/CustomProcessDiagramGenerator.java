@@ -1,5 +1,19 @@
+/*
+ * Copyright (c) 2021-2026 山西肇新科技有限公司 (Shanxi Zhaoxin Technology Co., Ltd.)
+ * 合同管理系统 / Contract Management System
+ * 官网 / Website: http://zhaoxinms.com
+ *
+ * 我们立志打造国内最好的合同系统。
+ * We are committed to building the best contract management system in China.
+ *
+ * 本项目基于 RuoYi-Vue-Plus (MIT License) 二次开发。
+ * Built upon RuoYi-Vue-Plus. Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license text.
+ */
+
 package com.ruoyi.workflow.engine.config;
 
+import lombok.extern.slf4j.Slf4j;
 import org.activiti.bpmn.model.*;
 import org.activiti.bpmn.model.Process;
 import org.activiti.image.impl.DefaultProcessDiagramGenerator;
@@ -19,6 +33,7 @@ import java.util.List;
 import java.util.Set;
 
 @Component
+@Slf4j
 public class CustomProcessDiagramGenerator extends DefaultProcessDiagramGenerator implements ICustomProcessDiagramGenerator{
     //预初始化流程图绘制，大大提升了系统启动后首次查看流程图的速度
     static {
@@ -346,7 +361,7 @@ public class CustomProcessDiagramGenerator extends DefaultProcessDiagramGenerato
             imOut = ImageIO.createImageOutputStream(bs);
             ImageIO.write(bufferedImage, "PNG", imOut);
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("生成流程图失败", e);
         }
 
         InputStream is = new ByteArrayInputStream(bs.toByteArray());

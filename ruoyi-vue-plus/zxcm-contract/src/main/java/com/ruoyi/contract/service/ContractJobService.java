@@ -1,3 +1,16 @@
+/*
+ * Copyright (c) 2021-2026 山西肇新科技有限公司 (Shanxi Zhaoxin Technology Co., Ltd.)
+ * 合同管理系统 / Contract Management System
+ * 官网 / Website: http://zhaoxinms.com
+ *
+ * 我们立志打造国内最好的合同系统。
+ * We are committed to building the best contract management system in China.
+ *
+ * 本项目基于 RuoYi-Vue-Plus (MIT License) 二次开发。
+ * Built upon RuoYi-Vue-Plus. Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license text.
+ */
+
 package com.ruoyi.contract.service;
 
 import java.text.ParseException;
@@ -16,15 +29,23 @@ import com.ruoyi.system.service.ISysConfigService;
 import com.ruoyi.system.service.ISysTenantService;
 import com.ruoyi.system.service.ISysUserService;
 import com.ruoyi.system.service.SysLoginService;
+import com.xxl.job.core.context.XxlJobHelper;
+import com.xxl.job.core.handler.annotation.XxlJob;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * 计划任务执行
  *
- * @author huibi
+ * @author zhaoxinms
  *
  */
 @Service
 public class ContractJobService {
+
+    private static final Logger log = LoggerFactory.getLogger(ContractJobService.class);
+
     @Autowired
     private PushNotifyUtil pushNotifyUtil;
     @Autowired
@@ -44,99 +65,6 @@ public class ContractJobService {
     @Autowired
     private SysLoginService sysLoginService;
 
-//    /**
-//     * 计划任务提醒
-//     * @throws Exception
-//     */
-//    public void notifySchedule() throws Exception {
-//        // 计划任务如果需要修改表的内容，这个是跳过用户登录状态校验的配置
-//        List<NotifySchedule> list = notifyScheduleMapper.selectList();
-//        for (NotifySchedule notifySchedule : list) {
-//            try {
-//                String templateCode = notifySchedule.getTemplateCode();
-//
-//                Long spanTime = notifySchedule.getSpanTime();
-//                Date currentDate = new Date();
-//                List<Date> dates = notifyScheduleService.getDateRange(currentDate, spanTime);
-//
-//                // 资质到期提醒
-//                certificateEndNotify(notifySchedule, templateCode, dates);
-//
-//                // 合同到期提醒
-//                contractEndNotify(notifySchedule, templateCode, dates);
-//
-//                // 盖章后的合同提醒收回合同
-//                backContractNotify(notifySchedule, templateCode, dates);
-//            } catch (Exception e) {
-//                e.printStackTrace();
-//            }
-//        }
-//    }
-//
-//    private void certificateEndNotify(NotifySchedule notifySchedule, String templateCode, List<Date> dates) {
-//        if (notifySchedule.getBizType().equals(MessageBizEnums.CERTIFICATE_END.getIndex())) {
-//            TContractCounterpartBo bo = new TContractCounterpartBo();
-//            List<TContractCounterpartVo> counterparts = counterpartService.queryList(bo);
-//            for (TContractCounterpartVo t : counterparts) {
-//                if (t.getAttachments() != null) {
-//                    JSONArray array = JSONUtil.parseArray(t.getAttachments());
-//                    for (int i = 0; i < array.size(); i++) {
-//                        JSONObject current = array.getJSONObject(i);
-//                        if (current.containsKey("endDate") && current.containsKey("forever")
-//                            && current.getInt("forever") == 0) {
-//                            String endDate = current.getStr("endDate");
-//
-//                            if (StringUtils.isNotEmpty(endDate)
-//                                && DateUtil.format(dates.get(1), "yyyy-MM-dd").equals(endDate)) {
-//                                Map<String, String> map = new HashMap<String, String>();
-//                                map.put("partnerName", t.getContractCounterpartName());
-//                                map.put("certificate", current.getStr("name"));
-//                                map.put("date", endDate);
-//
-//                                sendPushNotify(notifySchedule, templateCode, t.getContractCounterpartHead(), map);
-//                            }
-//                        }
-//                    }
-//                }
-//            }
-//        }
-//    }
-//
-//    private void backContractNotify(NotifySchedule notifySchedule, String templateCode, List<Date> dates)
-//        throws ParseException {
-//        if (notifySchedule.getBizType().equals(MessageBizEnums.BACK_CONTRACT.getIndex())) {
-//            List<ContractDraft> endList = iContractDraftService.getBackContract(dates.get(0), dates.get(1));
-//            for (ContractDraft vo : endList) {
-//                Map<String, String> map = new HashMap<String, String>();
-//                map.put("contractName", vo.getContractName());
-//                map.put("contractCode", vo.getContractCode());
-//
-//                sendPushNotify(notifySchedule, templateCode, vo.getContractChargeId(), map);
-//
-//            }
-//        }
-//    }
-//
-//    private void contractEndNotify(NotifySchedule notifySchedule, String templateCode, List<Date> dates)
-//        throws ParseException {
-//        if (notifySchedule.getBizType().equals(MessageBizEnums.CONTRACT_END.getIndex())) {
-//            List<ContractDraft> endList = iContractDraftService.getCloingContract(dates.get(0), dates.get(1));
-//            for (ContractDraft vo : endList) {
-//                Map<String, String> map = new HashMap<String, String>();
-//                map.put("contractName", vo.getContractName());
-//                map.put("date", DateUtils.parseDateToStr("yyyy-MM-dd", vo.getEndTime()));
-//                map.put("contractCode", vo.getContractCode());
-//
-//                sendPushNotify(notifySchedule, templateCode, vo.getContractChargeId(), map);
-//            }
-//        }
-//    }
-//
-//    // 查询某一天的推送计划
-//    public void showNotifySchedule(NotifySchedule notifySchedule, Date date) throws ParseException {
-//        // TODO 实现一个功能可以查看任意一天需要推送的合同信息
-//    }
-
     /**
      * 合同完成自动关闭
      */
@@ -150,12 +78,12 @@ public class ContractJobService {
                     try {
                         this.contractAuditService.closeContract(Long.valueOf(draft.getId()));
                     } catch (Exception e) {
-                        // 合同关闭异常，跳过。
-                        e.printStackTrace();
+                        // 单个合同关闭异常，记录后跳过，避免影响其他合同
+                        log.error("自动关闭合同失败，合同ID：{}", draft.getId(), e);
                     }
                 }
             } catch (ParseException e) {
-                e.printStackTrace();
+                log.error("自动关闭合同任务执行失败", e);
             }
         }
     }
@@ -165,11 +93,11 @@ public class ContractJobService {
      *
      * @throws Exception
      */
-    //@XxlJob("archiveReturnHandler")
+    @XxlJob("archiveReturnHandler")
     public void archiveReturnHandler() throws Exception {
-        //XxlJobHelper.log("执行档案归还操作.");
+        XxlJobHelper.log("执行档案归还操作.");
 
-        // 查询所有租户，如果是
+        // 查询所有租户，依次执行档案归还
         SysTenantBo bo = new SysTenantBo();
         List<SysTenantVo> tenants = sysTenantService.queryList(bo);
 
@@ -180,22 +108,4 @@ public class ContractJobService {
         }
 
     }
-    
-//    private void sendPushNotify(NotifySchedule notifySchedule, String templateCode, String chargeId,
-//        Map<String, String> map) {
-//        // 推送负责人
-//        if (StringUtils.isNotEmpty(notifySchedule.getToUsers())) {
-//            String[] userIds = notifySchedule.getToUsers().split(",");
-//            pushNotifyUtil.sendMessage(templateCode, map, notifySchedule.getToUsers());
-//
-//            // 如果userIds包含相对方负责人，就不需要再推送负责人
-//            if (!ArrayUtil.contains(userIds, chargeId)) {
-//                // 推送负责人
-//                pushNotifyUtil.sendMessage(templateCode, map, chargeId);
-//            }
-//        } else {
-//            // 推送负责人
-//            pushNotifyUtil.sendMessage(templateCode, map, chargeId);
-//        }
-//    }
 }

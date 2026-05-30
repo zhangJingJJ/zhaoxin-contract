@@ -1,3 +1,16 @@
+/*
+ * Copyright (c) 2021-2026 山西肇新科技有限公司 (Shanxi Zhaoxin Technology Co., Ltd.)
+ * 合同管理系统 / Contract Management System
+ * 官网 / Website: http://zhaoxinms.com
+ *
+ * 我们立志打造国内最好的合同系统。
+ * We are committed to building the best contract management system in China.
+ *
+ * 本项目基于 RuoYi-Vue-Plus (MIT License) 二次开发。
+ * Built upon RuoYi-Vue-Plus. Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license text.
+ */
+
 package com.ruoyi.contract.listener;
 
 import java.io.File;
@@ -670,7 +683,7 @@ public class ContractStockImportListener extends AnalysisEventListener<ContractS
         needImportContract.add(part);
 
         // 合同归档
-        // fanhuibin 为了提升大数据导入性能，先去掉合同归档
+        // 为了提升大数据导入性能，先去掉合同归档
         // ContractArchivesFileBo contractArchivesFileBo = new ContractArchivesFileBo();
         // ConfArchivesBo confArchivesBo = new ConfArchivesBo();
         // confArchivesBo.setArchivesCode(vo.getArchives());

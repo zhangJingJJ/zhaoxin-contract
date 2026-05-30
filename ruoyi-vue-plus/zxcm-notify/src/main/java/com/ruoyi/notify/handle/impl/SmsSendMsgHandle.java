@@ -1,3 +1,16 @@
+/*
+ * Copyright (c) 2021-2026 山西肇新科技有限公司 (Shanxi Zhaoxin Technology Co., Ltd.)
+ * 合同管理系统 / Contract Management System
+ * 官网 / Website: http://zhaoxinms.com
+ *
+ * 我们立志打造国内最好的合同系统。
+ * We are committed to building the best contract management system in China.
+ *
+ * 本项目基于 RuoYi-Vue-Plus (MIT License) 二次开发。
+ * Built upon RuoYi-Vue-Plus. Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license text.
+ */
+
 package com.ruoyi.notify.handle.impl;
 
 import java.util.LinkedHashMap;
@@ -55,24 +68,6 @@ public class SmsSendMsgHandle implements ISendMsgHandle {
 						notifyMapper.updateInAllTenant(log.getId().toString(), log.getRemarks());
 					}
 				});
-				
-//				String url = "http://api.hnjmxy.cn/Version1/Message/SendMsg?app_key=fwoa&smsContent="+es_content+"&mobile="+user.getPhonenumber();
-//				CloseableHttpResponse response = null;
-//		        CloseableHttpClient httpClient = HttpClients.createDefault();
-//		        HttpGet httpGet = new HttpGet(url);
-//		        String result = null;
-//		        try {
-//		            response = httpClient.execute(httpGet);
-//		            HttpEntity entity = response.getEntity();
-//		            result = EntityUtils.toString(entity, "UTF-8");
-//		            
-//		            NotifyLog log = notifyMapper.selectById(id);
-//		            log.setRemarks(result);
-//		            notifyMapper.updateById(log);
-//		        } catch (Exception e) { 
-//		            e.printStackTrace();
-//		            throw new RuntimeException(e.getMessage(), e);
-//		        }
 			} else {
 				throw new ServiceException(user.getUserName() + "未配置手机号");
 			}
