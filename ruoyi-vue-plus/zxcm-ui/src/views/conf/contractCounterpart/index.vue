@@ -331,29 +331,6 @@
                 </span>
                 <el-dropdown-menu slot="dropdown">
                   <el-dropdown-item
-                    v-hasPermi="['conf:contractCounterpart:edit']"
-                    @click.native="changeDisputeStatus(scope.row)"
-                  >
-                    <el-button
-                      v-hasPermi="['conf:contractCounterpart:edit']"
-                      size="mini"
-                      type="text"
-                      icon="el-icon-aim"
-                    >
-                      修改纠纷状态</el-button>
-                  </el-dropdown-item>
-                  <el-dropdown-item
-                    v-hasPermi="['conf:contractCounterpart:ban']"
-                    @click.native="handleBan(scope.row)"
-                  >
-                    <el-button
-                      v-hasPermi="['conf:contractCounterpart:ban']"
-                      size="mini"
-                      type="text"
-                      icon="el-icon-lock"
-                    >拉黑</el-button>
-                  </el-dropdown-item>
-                  <el-dropdown-item
                     v-hasPermi="['conf:contractCounterpart:remove']"
                     @click.native="handleDelete(scope.row)"
                   >
@@ -429,8 +406,7 @@ import {
   addContractCounterpart,
   updateContractCounterpart,
   changeStatus,
-  deptTreeSelect,
-  ban
+  deptTreeSelect
 } from '@/api/conf/contractCounterpart'
 import { getToken } from '@/utils/auth'
 import ZnQcc from '@/components/ZnQcc'
@@ -470,8 +446,7 @@ export default {
         companyType: undefined,
         associated: undefined,
         companyType: undefined,
-        businessStatus: undefined,
-        ban: '0'
+        businessStatus: undefined
       },
 
       // 合作方导入参数
@@ -632,36 +607,6 @@ export default {
         .finally(() => {
           this.loading = false
         })
-    },
-    /** 拉黑操作 */
-    handleBan(row) {
-      const id = row.id
-      this.$prompt('', '拉黑合作方', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        inputPlaceholder: '请输入拉黑原因（必填）',
-        inputType: 'textarea',
-        inputErrorMessage: '拉黑原因不能为空,且不能超过200个字',
-        inputValue: '',
-        inputValidator: (val) => {
-          if (!val) {
-            return false
-          }
-          return !(val.length > 200)
-        },
-        closeOnClickModal: false
-      }).then(({ value }) => {
-        const variables = {
-          banReason: value,
-          id: row.id
-        }
-
-        ban(variables).then((response) => {
-          this.loading = false
-          this.getList()
-          this.$modal.msgSuccess('拉黑成功')
-        })
-      })
     },
     /** 导出按钮操作 */
     handleExport() {

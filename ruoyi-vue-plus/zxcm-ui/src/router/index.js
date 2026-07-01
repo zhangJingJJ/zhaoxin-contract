@@ -72,6 +72,31 @@ export const constantRoutes = [
     hidden: true
   },
   {
+    path: '/contractFileEdit',
+    component: () => import('@/views/components/wps/contractFileEdit'),
+    meta: { title: '文档在线编辑', icon: 'document' },
+    hidden: true
+  },
+  {
+    path: '/contractFileView',
+    component: () => import('@/views/components/wps/contractFileView'),
+    meta: { title: '文档在线预览', icon: 'document' },
+    hidden: true
+  },
+  {
+    path: '/contractFileRevise',
+    component: () => import('@/views/components/wps/contractFileRevise'),
+    meta: { title: '文档在线修订', icon: 'document' },
+    hidden: true
+  },
+  {
+    path: '/fileView',
+    component: () => import('@/views/components/wps/fileView'),
+    meta: { title: '文档在线预览', icon: 'document' },
+    hidden: true
+  },
+
+  {
     path: '',
     component: Layout,
     redirect: "/index",

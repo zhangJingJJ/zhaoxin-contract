@@ -80,20 +80,4 @@ export function showCC(query) {
   });
 }
 
-// 拉黑合作方
-export function ban(data) {
-  return request({
-    url: "/conf/contractCounterpart/ban",
-    method: "post",
-    data: data,
-  });
-}
 
-// 反拉黑
-export function unban(data) {
-  return request({
-    url: "/conf/contractCounterpart/unBan",
-    method: "post",
-    data: data,
-  });
-}

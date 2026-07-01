@@ -7,7 +7,7 @@ const { sideTheme, showSettings, topNav, tagsView, fixedHeader, sidebarLogo, dyn
 const storageSetting = JSON.parse(localStorage.getItem('layout-setting')) || ''
 const state = {
   title: '',
-  theme: storageSetting.theme || '#409EFF',
+  theme: storageSetting.theme || '#4361ee',
   sideTheme: storageSetting.sideTheme || sideTheme,
   showSettings: showSettings,
   topNav: storageSetting.topNav === undefined ? topNav : storageSetting.topNav,
@@ -23,7 +23,6 @@ const state = {
   reviseEnable: Cookies.get("reviseEnable"),
   templateMergeEnable: Cookies.get("templateMergeEnable"),
   drafterTask: Cookies.get("drafterTask"),
-  dingEnabled: Cookies.get("dingEnabled"),
 }
 const mutations = {
   CHANGE_SETTING: (state, { key, value }) => {
@@ -40,7 +39,6 @@ const mutations = {
     state['reviseEnable'] = res.reviseEnable;
     state['templateMergeEnable'] = res.templateMergeEnable;
     state['drafterTask'] = res.drafterTask? res.drafterTask: '';
-    state['dingEnabled'] = res.dingEnabled;
     Cookies.set("companyName", res.companyName);
     Cookies.set("copyright", res.copyright);
     Cookies.set("systemName", res.systemName);
@@ -49,7 +47,6 @@ const mutations = {
     Cookies.set("reviseEnable", res.reviseEnable);
     Cookies.set("templateMergeEnable", res.templateMergeEnable);
     Cookies.set("drafterTask", res.drafterTask? res.drafterTask: '');
-    Cookies.set("dingEnabled", res.dingEnable);
   },
 }
 

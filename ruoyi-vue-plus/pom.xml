@@ -54,9 +54,6 @@
 		<aliyun.sms.version>2.0.9</aliyun.sms.version>
 		<tencent.sms.version>3.1.537</tencent.sms.version>
 
-		<!-- 钉钉 -->
-		<dingtalk.version>2.1.14</dingtalk.version>
-
 		<!-- XXL-JOB 分布式任务调度 -->
 		<xxl-job.version>2.3.0</xxl-job.version>
 	</properties>
@@ -312,13 +309,6 @@
 				<groupId>com.oracle</groupId>
 				<artifactId>ojdbc6</artifactId>
 				<version>11.2.0.3</version>
-			</dependency>
-
-			<!-- 钉钉 -->
-			<dependency>
-				<groupId>com.aliyun</groupId>
-				<artifactId>dingtalk</artifactId>
-				<version>${dingtalk.version}</version>
 			</dependency>
 
 			<!-- XXL-JOB 分布式任务调度核心 -->

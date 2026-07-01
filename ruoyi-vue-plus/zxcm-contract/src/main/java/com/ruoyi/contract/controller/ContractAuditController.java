@@ -58,6 +58,7 @@ import com.ruoyi.contract.domain.bo.ContractAuditFormBo;
 import com.ruoyi.contract.domain.bo.ContractDraftBo;
 import com.ruoyi.contract.domain.bo.ContractDraftFilesBo;
 import com.ruoyi.contract.domain.bo.ContractRemarksBo;
+import com.ruoyi.contract.domain.bo.ContractSealUploadBo;
 import com.ruoyi.contract.domain.vo.ContractAuditFormVo;
 import com.ruoyi.contract.domain.vo.ContractDraftVo;
 import com.ruoyi.contract.domain.vo.ContractRemarksVo;
@@ -244,6 +245,43 @@ public class ContractAuditController extends BaseController {
     // @VLicense
     public R<Void> beginAudit(@RequestBody ContractAuditFormBo bo) {
         iContractAuditService.beginAudit(bo.getContractId().toString());
+        return R.ok();
+    }
+
+    /**
+     * 发起用印（盖章）
+     */
+    @ApiOperation("发起用印")
+    @SaCheckPermission("contract:contractDraft:add")
+    @Log(title = "发起用印", businessType = BusinessType.INSERT)
+    @RepeatSubmit()
+    @PostMapping("/applyStamp")
+    public R<Void> applyStamp(@RequestBody JSONObject json) {
+        String contractId = json.getStr("contractId");
+        iContractAuditService.applyStamp(contractId);
+        return R.ok();
+    }
+
+    /**
+     * 查询用印明细（开源版精简了用印登记，返回空列表，仅用于发起盖章确认）
+     */
+    @ApiOperation("查询用印明细")
+    @SaCheckPermission("contract:contractDraft:add")
+    @GetMapping("/getSeal/{id}")
+    public R<List<Object>> getSeal(@PathVariable("id") String id) {
+        return R.ok(new ArrayList<Object>());
+    }
+
+    /**
+     * 上传双章合同
+     */
+    @ApiOperation("上传双章合同")
+    @SaCheckPermission("contract:contractDraft:uploadStampedContract")
+    @Log(title = "上传双章合同", businessType = BusinessType.INSERT)
+    @RepeatSubmit()
+    @PostMapping("/uploadSealContract")
+    public R<Void> uploadSealContract(@Validated @RequestBody ContractSealUploadBo bo) {
+        iContractAuditService.uploadSealContract(bo);
         return R.ok();
     }
 

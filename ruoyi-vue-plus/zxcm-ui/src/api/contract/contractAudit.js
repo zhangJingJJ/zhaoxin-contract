@@ -17,14 +17,6 @@ export function getcontractAudit(id) {
   });
 }
 
-// 查询合同合成数据
-export function getContractMergeData(id) {
-  return request({
-    url: "/contract/contractAudit/contractMergeData/" + id,
-    method: "get",
-  });
-}
-
 // 查询项目
 export function searchProject(data) {
   return request({
@@ -171,31 +163,5 @@ export function uploadSealContract(data) {
     url: "/contract/contractAudit/uploadSealContract",
     method: "post",
     data: data,
-  });
-}
-
-// 变更双章合同
-export function changeSealContract(data) {
-  return request({
-    url: "/contract/contractAudit/changeSealContract",
-    method: "post",
-    data: data,
-  });
-}
-
-// 创建审批中的修订版
-export function createNewVersion(auditId, versionName, taskId) {
-  return request({
-    url: "/contract/contractAudit/createVersion/" + auditId,
-    method: "post",
-    data: { fromVersion: versionName, taskId: taskId },
-  });
-}
-
-export function chargeIsNewVersion(query) {
-  return request({
-    url: "/contract/contractAudit/chargeIsNewVersion",
-    method: "get",
-    params: query,
   });
 }

@@ -54,7 +54,6 @@
                     type="text"
                     @click="showContractDoc(scope.row.uid)"
                   >查看</el-button>
-                  <el-button v-if="conf.isAudit && reviseEnable == 'true'" type="text" @click="editDoc()">发起修订</el-button>
                 </template>
               </el-table-column>
             </el-table>
@@ -365,7 +364,6 @@
       <recordList :list="recordList" />
     </el-form>
     <contractInfo-dialog ref="triggerContractDialog" />
-    <versionList ref="versionList" @changeVersion="changeVersion" />
   </div>
 </template>
 <script>
@@ -375,12 +373,10 @@ import request from '@/utils/request'
 import dynamicForm from '@/views/components/dynamicForm'
 import { mapGetters } from 'vuex'
 import contractInfoDialog from '@/views/components/BizDialog/ContractInfoDialog/index.vue'
-import versionList from './versionList.vue'
-import { createNewVersion } from '@/api/contract/contractAudit'
 import merchant from '@/views/contract/contractDraft/merchant'
 import {getAmountChinese} from '@/utils/activiti'
 export default {
-  components: { dynamicForm, contractInfoDialog, recordList, merchant, versionList },
+  components: { dynamicForm, contractInfoDialog, recordList, merchant },
   props: ['conf', 'recordList'],
   dicts: [
     'CONTRACT_CURRENCY',
@@ -511,68 +507,6 @@ export default {
         query: { id: this.contractInfo.id, file: fileId }
       })
       window.open(pathInfo.href, '_document')
-    },
-    // 查看修订中的文件
-    showAuditDoc() {
-      // this.$refs.officeAudit.show(this.auditForm.id, this.conf.taskId);
-      const pathInfo = this.$router.resolve({
-        path: '/contractFileRevise',
-        query: { id: this.auditForm.id, taskId: this.conf.taskId }
-      })
-      window.open(pathInfo.href, '_auditDocument')
-    },
-    editDoc() {
-      if (this.auditForm.modifyFiles) {
-        const modifyFormJSON = JSON.parse(this.auditForm.modifyFiles)
-        const modifyForm = modifyFormJSON[this.conf.taskId]
-        if (modifyForm) {
-          // 打开编辑
-          this.showAuditDoc()
-          return
-        }
-      }
-      this.$confirm(
-        '此操作会创建一个合同文件的修订版本，确认要执行该操作吗?',
-        '提示',
-        {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }
-      )
-        .then(() => {
-          this.$refs.versionList.show(this.contractInfo)
-        })
-        .catch(() => {
-        //   this.$message({
-        //     type: "info",
-        //     message: "操作失败",
-        //   });
-        })
-    },
-    changeVersion(data) {
-      // console.log(data);
-      // 判断是否已经创建了修订文件，是打开编辑，否则创建
-      createNewVersion(
-        this.contractInfo.auditId,
-        data.fileGroupsVersionName,
-        this.conf.taskId
-      ).then((res) => {
-        const modifyFilesMap = JSON.parse(res.data.modifyFiles)
-        let contractidarr = []
-        const attachmentidarr = []
-
-        if (modifyFilesMap) {
-          if (modifyFilesMap[this.conf.taskId]) {
-            const modifyFiles = modifyFilesMap[this.conf.taskId]
-            contractidarr = modifyFiles.map(item => item.uid)
-          }
-        }
-        this.$emit('uploadid', { contractidarr, attachmentidarr })
-
-        this.auditForm = res.data
-        this.showAuditDoc()
-      })
     },
     inouttypeChange(data) {
       if (data == '0') {

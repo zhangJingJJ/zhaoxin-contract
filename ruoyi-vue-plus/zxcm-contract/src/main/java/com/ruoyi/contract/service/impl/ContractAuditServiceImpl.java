@@ -62,6 +62,7 @@ import com.ruoyi.contract.domain.ContractDraftPartnerids;
 import com.ruoyi.contract.domain.bo.ContractDraftBo;
 import com.ruoyi.contract.domain.bo.ContractDraftFilesBo;
 import com.ruoyi.contract.domain.bo.ContractSealBo;
+import com.ruoyi.contract.domain.bo.ContractSealUploadBo;
 import com.ruoyi.contract.domain.vo.ContractDraftFilesVo;
 import com.ruoyi.contract.domain.vo.ContractDraftVo;
 import com.ruoyi.contract.enums.ContractEnums;
@@ -896,6 +897,151 @@ public class ContractAuditServiceImpl implements IContractAuditService {
         contractDraftMapper.update(null, luw);
 
         ContractEvent event = new ContractEvent(this, contract.getId(), ContractEventEnum.sealToCancel);
+        applicationEventPublisher.publishEvent(event);
+    }
+
+    /**
+     * 发起用印（盖章）。
+     *
+     * <p>开源版精简流程：审批通过（合同状态=审批中、审批状态=通过）后，由经办人发起盖章，
+     * 合同进入“待签署(4)”状态、印章状态置为“签署中(1)”，等待线下盖章并上传双章合同。</p>
+     */
+    @Override
+    @Transactional
+    public void applyStamp(String contractId) {
+        ContractDraft contract = contractDraftMapper.selectById("" + contractId);
+        if (contract == null) {
+            throw new ServiceException("合同不存在");
+        }
+        // 必须是审批通过的合同才能发起盖章
+        if (!contract.getContractStatus().equals(ContractEnums.ContractStatusEnums.audit.getIndex())
+            || !contract.getContractApproveStatus().equals(ContractEnums.ApproveStatusEnums.pass.getIndex())) {
+            throw new ServiceException("当前合同未审批通过，不能发起盖章");
+        }
+
+        contract.setContractStatus(ContractEnums.ContractStatusEnums.signing.getIndex());
+        contract.setContractStampedStatus(StampStatusEnums.signing.getIndex());
+        contractDraftMapper.updateById(contract);
+
+        // 更新审批单当前节点信息
+        if (contract.getAuditId() != null) {
+            ContractAuditForm form = this.baseMapper.selectById(contract.getAuditId());
+            if (form != null) {
+                form.setCurrentTask("盖章中");
+                form.setCurrentAssignee("合同经办人");
+                this.baseMapper.updateById(form);
+            }
+        }
+
+        ContractEvent event = new ContractEvent(this, contract.getId(), ContractEventEnum.seal);
+        applicationEventPublisher.publishEvent(event);
+    }
+
+    /**
+     * 上传双章合同。
+     *
+     * <p>开源版精简流程（去除复核环节）：盖章完成后上传带双章的正式合同文件，作为合同最新版本；
+     * 同时回填合同负责人、生效/截止时间，合同直接进入“履行中(6)”状态、印章状态置为“签署完成(2)”，
+     * 完成“起草 → 审批 → 用印 → 履行”全生命周期闭环。</p>
+     */
+    @Override
+    @Transactional
+    public void uploadSealContract(ContractSealUploadBo bo) {
+        if (StringUtils.isEmpty(bo.getFileGroupsId())) {
+            throw new ServiceException("合同的文件不能为空");
+        }
+
+        ContractDraft contract = contractDraftMapper.selectById(bo.getContractDraftId());
+        if (contract == null) {
+            throw new ServiceException("合同不存在");
+        }
+        if (!contract.getContractStatus().equals(ContractEnums.ContractStatusEnums.signing.getIndex())) {
+            throw new ServiceException("当前合同不处于待签署/盖章中的状态");
+        }
+        if (bo.getContractEffectiveTime() == null) {
+            throw new ServiceException("合同生效时间不能为空");
+        }
+        // 固定期限合同必须有截止时间
+        if ("fixed".equals(contract.getEndTimeType()) && bo.getContractEndTime() == null) {
+            throw new ServiceException("合同截止时间不能为空");
+        }
+        // 无固定期限合同忽略截止时间
+        if ("open".equals(contract.getEndTimeType())) {
+            bo.setContractEndTime(null);
+        }
+        if (bo.getContractEndTime() != null
+            && DateUtil.compare(bo.getContractEffectiveTime(), bo.getContractEndTime()) > 0) {
+            throw new ServiceException("合同截止时间不能小于生效时间");
+        }
+
+        // 校验双章文件中必须包含一个正文
+        List<ContractDraftFilesModel> uploadFiles =
+            JsonUtil.getJsonToList(bo.getFileGroupsId(), ContractDraftFilesModel.class);
+        boolean hasMainFile = false;
+        String mainFileId = null;
+        String mainFileName = null;
+        for (ContractDraftFilesModel model : uploadFiles) {
+            if (ContractEnums.FileTypeEnums.mainFile.getIndex().equals(model.getType())) {
+                hasMainFile = true;
+                mainFileId = model.getUid();
+                mainFileName = model.getName();
+            }
+        }
+        if (!hasMainFile) {
+            throw new ServiceException("必须选择一个合同作为双章正文");
+        }
+
+        // 将双章合同保存为独立的双章文件记录（FILE_TYPE_SEAL），并回填到合同的 sealFilesId，
+        // 这样查看合同时即可看到带双章的正式文件。
+        ContractDraftFilesBo filesBo = new ContractDraftFilesBo();
+        filesBo.setContractDraftId(contract.getId());
+        filesBo.setFileType(ContractDraftFilesBo.FILE_TYPE_SEAL);
+        filesBo.setFileGroupsJson(JSON.toJSONString(uploadFiles));
+        filesBo.setMainFileId(mainFileId);
+        filesBo.setMainFileName(mainFileName);
+        contractDraftFilesService.insertByBo(filesBo);
+
+        // 回填合同负责人
+        if (StringUtils.isNotEmpty(bo.getContractChargeId())) {
+            contract.setContractChargeId(bo.getContractChargeId());
+            try {
+                SysUser chargeUser = iSysUserService.selectUserById(Long.valueOf(bo.getContractChargeId()));
+                if (chargeUser != null) {
+                    contract.setContractChargeName(chargeUser.getNickName());
+                }
+            } catch (Exception e) {
+                // 合同负责人昵称获取失败不影响主流程
+            }
+        }
+
+        // 回填生效/截止时间
+        contract.setEffectiveTime(bo.getContractEffectiveTime());
+        contract.setEndTime(bo.getContractEndTime());
+
+        // 关联双章文件、盖章完成，合同进入履行中
+        contract.setSealFilesId(Long.valueOf(filesBo.getId()));
+        contract.setContractStampedStatus(StampStatusEnums.pass.getIndex());
+        contract.setContractStampedTime(new Date());
+        contract.setContractStatus(ContractEnums.ContractStatusEnums.fulfil.getIndex());
+        contractDraftMapper.updateById(contract);
+
+        // 更新审批单当前节点信息
+        if (contract.getAuditId() != null) {
+            ContractAuditForm form = this.baseMapper.selectById(contract.getAuditId());
+            if (form != null) {
+                form.setCurrentTask("履行中");
+                form.setCurrentAssignee("合同负责人");
+                this.baseMapper.updateById(form);
+            }
+        }
+
+        // 通知拟稿人用印完成
+        Map<String, String> map = new HashMap<String, String>();
+        map.put("contractName", contract.getContractName());
+        map.put("objId", contract.getId());
+        pushNotifyUtil.sendMessage("CONTRACT_USE_SEAL_FINISH", map, "" + contract.getDrafterId());
+
+        ContractEvent event = new ContractEvent(this, contract.getId(), ContractEventEnum.sealPass);
         applicationEventPublisher.publishEvent(event);
     }
 }

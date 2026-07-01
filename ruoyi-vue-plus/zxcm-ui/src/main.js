@@ -12,6 +12,7 @@ import "@/lib/vue-form-making/dist/FormMaking.css";
 import "@/assets/styles/index.scss"; // global css
 import "@/assets/styles/ruoyi.scss"; // ruoyi css
 import "@/assets/styles/zhaoxin.scss";
+import "@/assets/styles/zxcm-theme.scss"; // 统一视觉主题（参考 2.x 品牌色）
 import App from "./App";
 import store from "./store";
 import router from "./router";

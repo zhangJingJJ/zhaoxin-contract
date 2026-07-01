@@ -1,0 +1,79 @@
+# ============================================================
+# 肇新合同管理系统 / Zhaoxin Contract Management System
+# Git 属性配置：统一换行符 + 修正 GitHub 语言统计
+# ============================================================
+
+# 默认：自动规范化文本文件换行符（仓库内统一为 LF），二进制文件不处理
+* text=auto eol=lf
+
+# ------------------------------------------------------------
+# 明确的文本类型（保证跨平台一致的 LF 换行）
+# ------------------------------------------------------------
+*.java   text eol=lf
+*.xml    text eol=lf
+*.yml    text eol=lf
+*.yaml   text eol=lf
+*.properties text eol=lf
+*.sql    text eol=lf
+*.js     text eol=lf
+*.ts     text eol=lf
+*.vue    text eol=lf
+*.css    text eol=lf
+*.scss   text eol=lf
+*.less   text eol=lf
+*.html   text eol=lf
+*.json   text eol=lf
+*.md     text eol=lf
+*.txt    text eol=lf
+*.sh     text eol=lf
+
+# Windows 批处理脚本需保持 CRLF
+*.bat    text eol=crlf
+*.cmd    text eol=crlf
+
+# ------------------------------------------------------------
+# 二进制文件（不做换行符转换、不做 diff）
+# ------------------------------------------------------------
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.ico    binary
+*.svg    binary
+*.woff   binary
+*.woff2  binary
+*.ttf    binary
+*.eot    binary
+*.pdf    binary
+*.docx   binary
+*.xlsx   binary
+*.jar    binary
+*.zip    binary
+
+# ============================================================
+# GitHub Linguist：语言统计与代码审查（让仓库语言占比真实反映自研代码）
+# ============================================================
+
+# --- 第三方/打包/压缩的前端资源：不计入语言统计 ---
+zxcm-ui/public/**            linguist-vendored
+zxcm-ui/src/lib/**           linguist-vendored
+zxcm-ui/src/static/**        linguist-vendored
+**/*.min.js                  linguist-vendored
+**/*.min.css                 linguist-vendored
+zxcm-ui/public/**/*.umd.js   linguist-vendored
+
+# --- Activiti / 流程设计器自带的第三方前端编辑器资源 ---
+zxcm-ui/public/editor-app/**     linguist-vendored
+zxcm-ui/public/diagram-viewer/** linguist-vendored
+zxcm-ui/public/pdfViewer/**      linguist-vendored
+
+# --- 文档：不计入语言统计 ---
+docs/**          linguist-documentation
+*.md             linguist-documentation
+
+# --- SQL 初始化脚本体量大，不作为主要语言展示 ---
+script/sql/**    linguist-vendored
+
+# --- 生成/构建产物（若误入库）不计入统计 ---
+**/target/**     linguist-generated
+zxcm-ui/dist/**  linguist-generated

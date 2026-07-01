@@ -82,16 +82,6 @@
                 @click="handleAdd"
               >创建合同</el-button>
             </el-col>
-            <el-col :span="1.5">
-              <el-button
-                v-hasPermi="['contract:contractDraft:add']"
-                type="primary"
-                plain
-                icon="el-icon-plus"
-                size="mini"
-                @click="handleBatchAdd"
-              >合并创建合同</el-button>
-            </el-col>
             <right-toolbar
               :show-search.sync="showSearch"
               @queryTable="getList"
@@ -220,7 +210,6 @@
     <doc-dialog ref="triggerDocDialog" />
     <new-version ref="newVersion" @reload="getList()" />
     <createContract ref="createContract" @applyAudit="applyAudit" />
-    <batchCreateContract ref="batchCreateContract" @applyAudit="applyAudit"/>
   </div>
 </template>
 
@@ -231,14 +220,13 @@ import applyForm from './apply.vue'
 import docDialog from '../../components/BizDialog/DocDialog/index.vue'
 import newVersion from './newVersion.vue'
 import createContract from './createContract.vue'
-import batchCreateContract from './batchCreateContract.vue'
 import {
   listContractDraft,
   delContractDraft
 } from '@/api/contract/contractDraft'
 export default {
   dicts: ['CONTRACT_REVIEW_STATUS'],
-  components: { orgSelect, applyForm, docDialog, newVersion, createContract, batchCreateContract },
+  components: { orgSelect, applyForm, docDialog, newVersion, createContract },
   data() {
     return {
       // 合同类型
@@ -392,9 +380,6 @@ export default {
       this.ids = selection.map((item) => item.id)
       this.single = selection.length !== 1
       this.multiple = !selection.length
-    },
-    handleBatchAdd(){
-       this.$refs.batchCreateContract.add()
     },
     /** 新增按钮操作 */
     handleAdd() {

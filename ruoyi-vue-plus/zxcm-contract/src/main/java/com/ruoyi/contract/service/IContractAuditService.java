@@ -22,6 +22,7 @@ import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.contract.domain.ContractAuditForm;
 import com.ruoyi.contract.domain.ContractDraft;
 import com.ruoyi.contract.domain.bo.ContractDraftBo;
+import com.ruoyi.contract.domain.bo.ContractSealUploadBo;
 import com.ruoyi.contract.domain.vo.ContractDraftVo;
 
 /**
@@ -103,5 +104,21 @@ public interface IContractAuditService {
      * @param draft 合同id
      */
     void cancelStockContract(ContractDraftBo draft);
+
+    /**
+     * 发起用印（盖章）。
+     * 审批通过后，合同进入“待签署/盖章中”状态，等待上传双章合同。
+     *
+     * @param contractId 合同id
+     */
+    void applyStamp(String contractId);
+
+    /**
+     * 上传双章合同。
+     * 盖章完成后上传带双章的正式合同文件，合同直接进入“履行中”状态，完成全生命周期闭环。
+     *
+     * @param bo 双章合同信息
+     */
+    void uploadSealContract(ContractSealUploadBo bo);
 
 }

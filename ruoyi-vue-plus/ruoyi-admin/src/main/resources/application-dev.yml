@@ -52,6 +52,39 @@ spring:
             enable: true
             required: true
 
+--- # 在线编辑配置（OnlyOffice / WPS）
+# 在线编辑引擎：onlyoffice 或 wps（推荐 onlyoffice；wps 为早期接口，仅作参考，已不可用）
+onlineEditor: onlyoffice
+# OnlyOffice 文档服务器配置
+onlyoffice:
+  # OnlyOffice Document Server 访问地址
+  domain: http://localhost
+  # 访问端口
+  port: 8081
+  # 回调地址：OnlyOffice 服务器需能访问到本系统，格式 http(s)://<本系统地址>/onlyofficeCallback
+  callbackUrl: http://localhost:8080/onlyofficeCallback
+  # JWT 密钥：必须与 OnlyOffice 服务端 local.json 中的 secret 一致（生产环境务必修改）
+  secret: please-change-this-secret
+  # 插件配置地址（可选）
+  plugin: http://localhost:8081/plugin/html/config.json
+  # 编辑器 Logo（可选）
+  logo:
+  logoEmbedded:
+  logoUrl:
+# 移动端可单独配置 OnlyOffice 环境（与 PC 端处于不同网络时）
+onlyofficeMobile:
+  domain: http://localhost
+  port: 8081
+  callbackUrl: http://localhost:8080/onlyofficeCallback
+  secret: please-change-this-secret
+  plugin: http://localhost:8081/plugin/html/config.json
+# WPS 开放平台配置（旧接口，已不可用，仅作历史参考）
+wps:
+  appid:
+  secret:
+  wpsdomain: https://solution.wps.cn
+  downloadurl: http://localhost:8080
+
 --- # xxl-job 配置
 xxl:
   job:
@@ -94,16 +127,10 @@ spring:
       datasource:
         # 主库数据源
         master: 
-          # jdbc 所有参数配置参考 https://lionli.blog.csdn.net/article/details/122018562
-          # rewriteBatchedStatements=true 批处理优化 大幅提升批量插入更新删除性能(对数据库有性能损耗 使用批量操作应考虑性能问题)
           driverClassName: com.mysql.cj.jdbc.Driver
-          url: jdbc:mysql://localhost:3306/zxcm?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true&nullCatalogMeansCurrent=true
+          url: jdbc:mysql://localhost:3306/opensource?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true&nullCatalogMeansCurrent=true
           username: root
           password: root
-#          driverClassName: oracle.jdbc.driver.OracleDriver
-#          url: jdbc:oracle:thin:@127.0.0.1:1521:helowin
-#          username: test
-#          password: test
         # 从库数据源
         slave:
           lazy: true

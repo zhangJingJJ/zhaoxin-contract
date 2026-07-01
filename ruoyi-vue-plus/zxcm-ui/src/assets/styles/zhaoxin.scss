@@ -24,12 +24,12 @@
   margin: 10px 0;
 }
 .Jcommon-el-tree-custom > .el-tree-node.is-current > .el-tree-node__content {
-  color: #1890ff !important;
-  border-left: 3px solid #1890ff !important;
+  color: #4361ee !important;
+  border-left: 3px solid #4361ee !important;
 }
 .Jcommon-el-tree-custom > .el-tree-node > .el-tree-node__children > .el-tree-node.is-current > .el-tree-node__content {
-  color: #1890ff !important;
-  border-left: 3px solid #1890ff !important;
+  color: #4361ee !important;
+  border-left: 3px solid #4361ee !important;
 }
 .Jcommon-el-tree-custom > .el-tree-node > .el-tree-node__content {
   padding: 20px 0 !important;
@@ -237,6 +237,12 @@
   padding: 15px 10px 0;
   position: relative;
 
+  /* 防止 el-col 被内部宽组件（如日期范围选择器）撑开 */
+  .el-col {
+    min-width: 0;
+    overflow: hidden;
+  }
+
   .el-form-item {
     width: 100%;
     display: flex;
@@ -258,6 +264,12 @@
     .comSelect-container,
     .el-date-editor {
       width: 100%;
+    }
+
+    /* 日期范围选择器：覆盖 Element UI 内置 min-width，防止溢出列宽 */
+    .el-date-editor--daterange,
+    .el-date-editor--datetimerange {
+      min-width: 0;
     }
   }
 
@@ -719,18 +731,18 @@
           }
 
           &.is-active {
-            color: #1890ff;
+            color: #4361ee;
 
             i {
-              color: #1890ff;
+              color: #4361ee;
             }
           }
 
           &:hover {
-            color: #1890ff;
+            color: #4361ee;
 
             i {
-              color: #1890ff;
+              color: #4361ee;
             }
           }
         }
@@ -772,18 +784,18 @@
         }
 
         &.is-active {
-          color: #1890ff;
+          color: #4361ee;
 
           i {
-            color: #1890ff;
+            color: #4361ee;
           }
         }
 
         &:hover {
-          color: #1890ff;
+          color: #4361ee;
 
           i {
-            color: #1890ff;
+            color: #4361ee;
           }
         }
       }
@@ -795,21 +807,21 @@
 
         &:hover {
           .el-submenu__title {
-            color: #1890ff;
+            color: #4361ee;
             background: transparent;
 
             i {
-              color: #1890ff;
+              color: #4361ee;
             }
           }
         }
 
         &.is-active {
           .el-submenu__title {
-            color: #1890ff;
+            color: #4361ee;
 
             i {
-              color: #1890ff;
+              color: #4361ee;
             }
           }
         }
@@ -834,10 +846,10 @@
         .el-submenu {
           &.is-active {
             .el-submenu__title {
-              color: #1890ff;
+              color: #4361ee;
 
               i {
-                color: #1890ff;
+                color: #4361ee;
               }
             }
           }
@@ -857,18 +869,18 @@
           }
 
           &:hover {
-            color: #1890ff;
+            color: #4361ee;
 
             i {
-              color: #1890ff;
+              color: #4361ee;
             }
           }
 
           &.is-active {
-            color: #1890ff;
+            color: #4361ee;
 
             i {
-              color: #1890ff;
+              color: #4361ee;
             }
           }
         }
@@ -1102,7 +1114,7 @@
   font-size: 16px;
 
   span {
-    border-left: 4px solid #1890ff;
+    border-left: 4px solid #4361ee;
     padding-left: 8px;
   }
 }

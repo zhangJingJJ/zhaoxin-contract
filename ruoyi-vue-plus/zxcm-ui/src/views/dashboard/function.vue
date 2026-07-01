@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-card shadow="never" class="portal-eChart-box">
+    <el-card shadow="never" class="portal-eChart-box v2-quick-card">
       <div slot="header" class="portal-common-title">
         <span>常用功能</span>
         <div
@@ -10,36 +10,31 @@
           <el-button
             icon="el-icon-setting"
             circle
+            size="mini"
             @click="showAllList"
           />
         </div>
       </div>
       <div
-        class="eChart-box-body"
+        class="eChart-box-body scroll-custom"
         style="
-          height: calc(100vh - 320px);
+          height: calc(100vh - 430px);
+          min-height: 320px;
           overflow-y: auto;
           overflow-x: hidden;
         "
       >
-        <div class="notice_right" style="margin-bottom: 10px">
-          <div style="margin: 0 20px 20px 20px">
-            <el-row>
-              <el-col
-                v-for="(item, index) in functionList"
-                :key="index"
-                :span="24"
-              >
-                <div
-                  v-hasPermi="[item.permission]"
-                  class="function"
-                  :style="{ 'border-left': '3px solid ' + getColor(index) }"
-                  @click="toPage(item)"
-                >
-                  {{ item.title }}
-                </div>
-              </el-col>
-            </el-row>
+        <div class="v2-quick-list">
+          <div
+            v-for="(item, index) in functionList"
+            :key="index"
+            v-hasPermi="[item.permission]"
+            class="v2-quick-item"
+            @click="toPage(item)"
+          >
+            <span class="v2-quick-dot" :style="{ background: getColor(index) }" />
+            <span class="v2-quick-text">{{ item.title }}</span>
+            <i class="el-icon-arrow-right v2-quick-arrow" />
           </div>
         </div>
       </div>
@@ -123,46 +118,10 @@ export default {
           permission: 'contract:contractDraft:list'
         },
         {
-          key: 'fulfil',
-          title: '合同履约跟踪',
-          to: '/contract/contractTask',
-          permission: 'contract:myContractTask:list'
-        },
-        {
-          key: 'remind',
-          title: '合同到期预警',
-          to: '/contract/contractRemind',
-          permission: 'contract:myContractTask:list'
-        },
-        {
           key: 'auditManage',
           title: '审批管理',
           to: '/auditFlow/contractAuditForm',
-          permisson: 'contract:contractAuditForm:list'
-        },
-        {
-          key: 'sealManage',
-          title: '用印管理',
-          to: '/auditFlow/seal',
-          permission: 'contract:seal:list'
-        },
-        {
-          key: 'borrow',
-          title: '合同借阅',
-          to: '/borrow/borrow',
-          permission: 'contract:borrow:index'
-        },
-        {
-          key: 'borrowManage',
-          title: '合同借阅管理',
-          to: '/borrow/borrowManage',
-          permission: 'contract:borrow:manage'
-        },
-        {
-          key: 'book',
-          title: '合同报表',
-          to: '/report/book',
-          permission: 'contract:report:list'
+          permission: 'contract:contractAuditForm:list'
         },
         {
           key: 'partner',
@@ -184,21 +143,14 @@ export default {
         }
       ],
       defaultList: [
-        { key: 'draft', title: '合同草拟', to: '' },
-        { key: 'audit', title: '合同审签跟踪', to: '' },
-        { key: 'fulfil', title: '合同履约跟踪', to: '' },
-        { key: 'remind', title: '合同到期预警', to: '' },
+        { key: 'draft', title: '合同创建', to: '/contract/contractDraft' },
+        { key: 'audit', title: '合同审签跟踪', to: '/contract/contractAudit' },
+        { key: 'auditManage', title: '审批管理', to: '/auditFlow/contractAuditForm' },
         {
           key: 'partner',
           title: '合作方管理',
-          to: '/conf/contractCounterpart',
+          to: '/partner/contractCounterpart',
           permission: 'conf:contractCounterpart:list'
-        },
-        {
-          key: 'book',
-          title: '合同报表',
-          to: '/report/book',
-          permission: 'contract:report:list'
         }
       ],
       functionList: [],
@@ -282,6 +234,73 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
+.v2-quick-card {
+  ::v-deep .portal-common-title {
+    span {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1f2a44;
+      padding-left: 10px;
+      border-left: 3px solid #4361ee;
+    }
+  }
+}
+
+.v2-quick-list {
+  padding: 4px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.v2-quick-item {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 14px;
+  background: #f7f8fc;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  .v2-quick-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 12px;
+    flex-shrink: 0;
+  }
+
+  .v2-quick-text {
+    flex: 1;
+    font-size: 14px;
+    color: #303133;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .v2-quick-arrow {
+    color: #c0c4cc;
+    font-size: 13px;
+    transition: transform 0.2s, color 0.2s;
+  }
+
+  &:hover {
+    background: #eef1fb;
+    transform: translateX(2px);
+
+    .v2-quick-text {
+      color: #4361ee;
+    }
+
+    .v2-quick-arrow {
+      color: #4361ee;
+      transform: translateX(2px);
+    }
+  }
+}
+
 .itemContainer {
   display: flex;
   flex-direction: row;

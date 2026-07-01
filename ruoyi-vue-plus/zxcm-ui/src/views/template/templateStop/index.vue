@@ -226,16 +226,6 @@
                 icon="el-icon-check"
                 @click="handleRePublish(scope.row)"
               >重新发布</el-button>
-              <!-- <el-button
-                size="mini"
-                type="text"
-                style="margin-left: 0;"
-                icon="el-icon-tickets"
-                @click="onEditForm(scope.row)"
-                v-hasPermi="['system:form:edit']"
-              >设计表单</el-button> -->
-              <el-button style="margin-left: 0;" icon="el-icon-edit" size="mini" type="text" @click="handleEditor(scope.row)">编辑文本</el-button>
-
               <el-button
                 v-hasPermi="['template:templateStop:edit']"
                 size="mini"
@@ -418,8 +408,6 @@ export default {
     },
     /** 编辑正文按钮操作 */
     handleEditor(row) {
-      const pathInfo = this.$router.resolve({ path: '/WordEditor/Draft', query: { id: row.id }})
-      window.open(pathInfo.href, '_document')
     },
     /** 修改按钮操作 */
     handleUpdate(row) {

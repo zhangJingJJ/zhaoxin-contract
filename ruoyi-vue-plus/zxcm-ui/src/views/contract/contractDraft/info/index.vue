@@ -18,15 +18,21 @@
       <el-button size="small" @click="goBack">返回编辑</el-button>
     </div>
     <div style="">
-      
+      <officeEdit
+        ref="officeEdit"
+        office-height="calc(100vh - 140px)"
+        @officeLoaded="pluginLoaded = true"
+      />
     </div>
   </div>
 </template>
 <script>
-import { beginAudit, getContractMergeData } from '@/api/contract/contractAudit'
+import officeEdit from '@/views/components/wps/templateMerge'
+import { beginAudit } from '@/api/contract/contractAudit'
 export default {
   name: 'ContractInfo',
   components: {
+    officeEdit
   },
   data() {
     return {
@@ -39,32 +45,15 @@ export default {
     }
   },
   computed: {
-    templateMergeEnable() {
-      return this.$store.state.settings.templateMergeEnable
-    }
   },
   mounted() {},
   methods: {
     onCheckAudit() {
-      this.auditSubmit()
-    },
-    getDocMergeData() {
-      getContractMergeData(this.contract.id).then((res) => {
-        this.mergeData = res.data
-      })
-    },
-    merge() {
-      this.$refs.officeEdit.$refs.onlyoffice.mergeData(this.mergeData)
+      if (this.$refs.onlyoffice) {
+        this.$refs.officeEdit.$refs.onlyoffice.forceSave()
+      }
 
-      const loading = this.$loading({
-        lock: true,
-        text: '文档合成中',
-        spinner: 'el-icon-loading',
-        background: 'rgba(0, 0, 0, 0.5)'
-      })
-      setTimeout(() => {
-        loading.close()
-      }, 4000)
+      this.auditSubmit()
     },
     auditSubmit() {
       const that = this
@@ -100,7 +89,6 @@ export default {
       this.pluginLoaded = false
       this.$refs.officeEdit.loadContractFile(contract.id, null)
       this.$refs.officeEdit.hideSave()
-      this.getDocMergeData()
 
       // 2秒后不是加载office文档，直接设置为true
       setTimeout(() => {

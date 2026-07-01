@@ -131,17 +131,6 @@
                 @click="handleAdd"
               >新增</el-button>
             </el-col>
-            <el-col :span="1.5">
-            <el-button
-              type="success"
-              plain
-              icon="el-icon-edit"
-              size="mini"
-              @click="syncDing"
-              v-if="dingEnabled == 'true'"
-              >同步钉钉</el-button
-            >
-            </el-col>
             <!-- <el-col :span="1.5">
             <el-button
               type="success"
@@ -564,9 +553,6 @@ import {
   resetUserPwd,
   changeUserStatus
 } from '@/api/system/user'
-import {
-  syncDingUser
-} from '@/api/syncData/syncData'
 import { getToken } from '@/utils/auth'
 import { treeselect } from '@/api/system/dept'
 import Treeselect from '@riophae/vue-treeselect'
@@ -691,11 +677,6 @@ export default {
           { required: true, message: '用户角色不能为空', trigger: 'blur' }
         ]
       }
-    }
-  },
-  computed: {
-    dingEnabled() {
-      return this.$store.state.settings.dingEnabled
     }
   },
   watch: {
@@ -940,13 +921,6 @@ export default {
     // 提交上传文件
     submitFileForm() {
       this.$refs.upload.submit()
-    },
-    //同步钉钉用户
-    syncDing() {
-      syncDingUser().then((response) => {
-        this.$modal.msgSuccess(response.msg)
-        this.getList()
-      })
     },
   }
 }

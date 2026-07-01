@@ -1,0 +1,333 @@
+/**
+ * ========================================
+ * 肇新合同系统 - 统一视觉主题 (0.9 开源版)
+ * ========================================
+ * 参考最新 2.x 版本的配色与组件样式，对 Element UI (Vue2) 进行统一美化。
+ * 设计令牌与新版保持一致：品牌蓝 #4361ee。
+ * 仅做视觉层增强，不改变任何业务逻辑与 DOM 结构。
+ */
+
+:root {
+  /* ===== 主题色 ===== */
+  --zx-primary: #4361ee;
+  --zx-primary-hover: #5b73f0;
+  --zx-primary-active: #364ebe;
+  --zx-primary-light: #ecf0fd;
+  --zx-primary-lighter: #f5f7ff;
+
+  /* ===== 功能色 ===== */
+  --zx-success: #059669;
+  --zx-warning: #d97706;
+  --zx-danger: #ef4444;
+  --zx-info: #8c8c9a;
+
+  /* ===== 文字色 ===== */
+  --zx-text-1: #1f2a44;
+  --zx-text-2: #606266;
+  --zx-text-3: #909399;
+  --zx-text-placeholder: #c0c4cc;
+
+  /* ===== 边框 / 背景 ===== */
+  --zx-border: #e4e7ed;
+  --zx-border-light: #ebeef5;
+  --zx-bg-page: #f5f7fb;
+  --zx-bg-white: #ffffff;
+
+  /* ===== 圆角 ===== */
+  --zx-radius-sm: 4px;
+  --zx-radius: 8px;
+  --zx-radius-lg: 12px;
+  --zx-radius-xl: 16px;
+
+  /* ===== 阴影 ===== */
+  --zx-shadow-sm: 0 1px 4px rgba(20, 40, 80, 0.04);
+  --zx-shadow: 0 2px 8px rgba(20, 40, 80, 0.06);
+  --zx-shadow-lg: 0 4px 16px rgba(20, 40, 80, 0.08);
+}
+
+/* ============================================================
+   按钮 - 更圆润、更有质感
+   ============================================================ */
+.el-button {
+  border-radius: var(--zx-radius);
+  font-weight: 500;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.el-button--primary {
+  background-color: var(--zx-primary);
+  border-color: var(--zx-primary);
+
+  &:hover,
+  &:focus {
+    background-color: var(--zx-primary-hover);
+    border-color: var(--zx-primary-hover);
+    box-shadow: 0 4px 12px rgba(67, 97, 238, 0.25);
+  }
+
+  &:active {
+    background-color: var(--zx-primary-active);
+    border-color: var(--zx-primary-active);
+  }
+
+  &.is-plain {
+    color: var(--zx-primary);
+    background: var(--zx-primary-light);
+    border-color: #b4c0f8;
+
+    &:hover,
+    &:focus {
+      background: var(--zx-primary);
+      border-color: var(--zx-primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(67, 97, 238, 0.25);
+    }
+  }
+}
+
+/* 文字按钮悬停轻微底色 */
+.el-button--text {
+  &:hover,
+  &:focus {
+    color: var(--zx-primary-hover);
+  }
+}
+
+/* 次要按钮 hover 用品牌色描边 */
+.el-button--default {
+  &:hover,
+  &:focus {
+    color: var(--zx-primary);
+    border-color: #b4c0f8;
+    background-color: var(--zx-primary-lighter);
+  }
+}
+
+/* ============================================================
+   输入框 / 选择器 - 圆角 + 柔和聚焦
+   ============================================================ */
+.el-input__inner,
+.el-textarea__inner {
+  border-radius: var(--zx-radius);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.el-input__inner:focus,
+.el-textarea__inner:focus {
+  border-color: var(--zx-primary);
+  box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.12);
+}
+
+.el-range-editor.is-active,
+.el-range-editor.is-active:hover {
+  border-color: var(--zx-primary);
+  box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.12);
+}
+
+/* ============================================================
+   表格 - 更清爽的表头与悬停
+   ============================================================ */
+.el-table {
+  color: var(--zx-text-2);
+
+  thead {
+    color: var(--zx-text-1);
+
+    th,
+    tr th {
+      background-color: #f7f8fc !important;
+      font-weight: 600;
+      color: var(--zx-text-1);
+    }
+  }
+
+  /* 行悬停高亮使用品牌浅色 */
+  tbody tr:hover > td {
+    background-color: var(--zx-primary-lighter) !important;
+  }
+
+  td,
+  th.is-leaf {
+    border-bottom: 1px solid var(--zx-border-light);
+  }
+}
+
+/* 链接型主色文字 */
+.el-table .el-button--text {
+  font-weight: 500;
+}
+
+/* ============================================================
+   卡片 - 圆角 + 轻阴影 + 悬浮反馈
+   ============================================================ */
+.el-card {
+  border-radius: var(--zx-radius-lg);
+  border: 1px solid #eef0f5;
+  box-shadow: var(--zx-shadow-sm);
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+
+.el-card.is-hover-shadow:hover,
+.el-card.is-always-shadow {
+  box-shadow: var(--zx-shadow-lg);
+}
+
+/* ============================================================
+   标签 Tag - 柔和底色风格
+   ============================================================ */
+.el-tag {
+  border-radius: var(--zx-radius-sm);
+  border: none;
+  font-weight: 500;
+}
+
+.el-tag--light {
+  &.el-tag {
+    background-color: var(--zx-primary-light);
+    color: var(--zx-primary);
+  }
+
+  &.el-tag--success {
+    background-color: #e7f5f0;
+    color: var(--zx-success);
+  }
+
+  &.el-tag--warning {
+    background-color: #fbf1e6;
+    color: var(--zx-warning);
+  }
+
+  &.el-tag--danger {
+    background-color: #fdecec;
+    color: var(--zx-danger);
+  }
+
+  &.el-tag--info {
+    background-color: #f4f4f5;
+    color: var(--zx-info);
+  }
+}
+
+/* ============================================================
+   分页 - 选中态品牌色
+   ============================================================ */
+.el-pagination.is-background .el-pager li:not(.disabled).active {
+  background-color: var(--zx-primary);
+}
+
+.el-pagination.is-background .el-pager li:not(.disabled):hover {
+  color: var(--zx-primary);
+}
+
+.el-pager li.active,
+.el-pager li:hover {
+  color: var(--zx-primary);
+}
+
+/* ============================================================
+   标签页 Tabs - 下划线品牌色
+   ============================================================ */
+.el-tabs__item.is-active {
+  color: var(--zx-primary);
+}
+
+.el-tabs__item:hover {
+  color: var(--zx-primary-hover);
+}
+
+.el-tabs__active-bar {
+  background-color: var(--zx-primary);
+}
+
+/* ============================================================
+   开关 / 单选 / 复选 - 品牌色选中
+   ============================================================ */
+.el-switch.is-checked .el-switch__core {
+  border-color: var(--zx-primary);
+  background-color: var(--zx-primary);
+}
+
+.el-radio__input.is-checked .el-radio__inner,
+.el-checkbox__input.is-checked .el-checkbox__inner {
+  border-color: var(--zx-primary);
+  background-color: var(--zx-primary);
+}
+
+.el-radio__input.is-checked + .el-radio__label,
+.el-checkbox__input.is-checked + .el-checkbox__label {
+  color: var(--zx-primary);
+}
+
+/* ============================================================
+   下拉菜单 / 菜单项选中
+   ============================================================ */
+.el-dropdown-menu__item:not(.is-disabled):hover {
+  background-color: var(--zx-primary-lighter);
+  color: var(--zx-primary);
+}
+
+.el-select-dropdown__item.selected {
+  color: var(--zx-primary);
+  font-weight: 600;
+}
+
+/* ============================================================
+   对话框 - 更柔和圆角
+   ============================================================ */
+.el-dialog {
+  border-radius: var(--zx-radius-lg);
+  overflow: hidden;
+}
+
+.el-message-box {
+  border-radius: var(--zx-radius-lg);
+}
+
+/* ============================================================
+   步骤条 - 完成态品牌色
+   ============================================================ */
+.el-step__head.is-finish,
+.el-step__title.is-finish {
+  color: var(--zx-primary);
+  border-color: var(--zx-primary);
+}
+
+/* ============================================================
+   进度条 / 滑块
+   ============================================================ */
+.el-slider__bar {
+  background-color: var(--zx-primary);
+}
+
+.el-slider__button {
+  border-color: var(--zx-primary);
+}
+
+/* ============================================================
+   链接主色统一
+   ============================================================ */
+.el-link.el-link--primary {
+  color: var(--zx-primary);
+
+  &:hover {
+    color: var(--zx-primary-hover);
+  }
+}
+
+/* 自定义滚动条美化 */
+.scroll-custom::-webkit-scrollbar,
+.eChart-box-body::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scroll-custom::-webkit-scrollbar-thumb,
+.eChart-box-body::-webkit-scrollbar-thumb {
+  background: #d3d8e3;
+  border-radius: 3px;
+}
+
+.scroll-custom::-webkit-scrollbar-thumb:hover,
+.eChart-box-body::-webkit-scrollbar-thumb:hover {
+  background: #b8bfce;
+}

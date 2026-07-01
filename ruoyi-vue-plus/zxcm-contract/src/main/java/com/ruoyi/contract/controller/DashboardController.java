@@ -38,13 +38,10 @@ import com.ruoyi.common.helper.DataPermissionHelper;
 import com.ruoyi.common.helper.LoginHelper;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.contract.domain.ContractDraft;
-import com.ruoyi.contract.domain.bo.ContractBorrowBo;
 import com.ruoyi.contract.domain.bo.ContractDraftBo;
-import com.ruoyi.contract.domain.vo.ContractBorrowVo;
 import com.ruoyi.contract.domain.vo.ContractDraftVo;
 import com.ruoyi.contract.enums.ContractEnums;
 import com.ruoyi.contract.mapper.ContractDraftMapper;
-import com.ruoyi.contract.service.IContractBorrowService;
 import com.ruoyi.contract.service.IContractDraftService;
 import com.ruoyi.contract.service.WorkflowService;
 
@@ -70,7 +67,6 @@ public class DashboardController extends BaseController {
     private final IContractDraftService iContractDraftService;
     private final ContractDraftMapper contractDraftMapper;
     private final WorkflowService workflowService;
-    private final IContractBorrowService iContractBorrowService;
 
     /**
      * 查询我的首页数据
@@ -187,20 +183,10 @@ public class DashboardController extends BaseController {
         lqw.last(s);
         Long remindCount = contractDraftMapper.countNum(lqw);
         
-        //待我审批的档案
-        long aaTotal = 0;
-        if (StpUtil.hasPermission("contract:borrow:check")) {
-            ContractBorrowBo bb = new ContractBorrowBo();
-            bb.setStatus("0");
-            PageQuery pageQuery = new PageQuery();
-            TableDataInfo<ContractBorrowVo> aa = iContractBorrowService.pageBorrow(bb, pageQuery);
-            aaTotal = aa.getTotal();
-        }
-        
         Map map = new HashMap();
         map.put("myAuditCount", myAuditCount);
         map.put("remindCount", remindCount);
-        map.put("borrowAuditCount", aaTotal);
+        map.put("borrowAuditCount", 0);
         return R.ok(map);
     }
     

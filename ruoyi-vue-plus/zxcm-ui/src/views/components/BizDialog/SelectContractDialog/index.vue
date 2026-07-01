@@ -150,7 +150,6 @@
 
 <script>
 import { relatedContractList } from '@/api/contract/contractDraft'
-import {contractList} from '@/api/contract/borrow'
 import { getContractType } from '@/api/conf/contractType'
 import contractInfoDialog from '@/views/components/BizDialog/ContractInfoDialog/index.vue'
 export default {

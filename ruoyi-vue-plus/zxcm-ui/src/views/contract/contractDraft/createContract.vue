@@ -234,7 +234,6 @@ import {
   addContractDraft,
   updateContractDraft
 } from '@/api/contract/contractDraft'
-import { applySign } from "@/api/contract/contractTask";
 export default {
   dicts: ['CONTRACT_REVIEW_STATUS', 'relate_type'],
   components: {
@@ -562,26 +561,11 @@ export default {
             addContractDraft(this.form)
               .then((response) => {
                 let contractInfo = response.data;
-                if (that.isRenew ) {
-                  //续签的标注原合同状态
-                  applySign({ id: that.oldContract.id, renewedStatus: 2 })
-                    .then((response) => {
-                      this.$modal.msgSuccess('新增成功')
-                      this.open = false
-                      //通知刷新待办
-                      this.$EventBus.$emit("updateTipCount");
-                      this.$router.push({ path: '/contract/contractDraft', query: {openId: contractInfo.id}})
-                    })
-                    .finally(() => {
-                      
-                    });
-                } else {
-                  this.$modal.msgSuccess('新增成功')
-                  this.open = false
-                  
-                  this.$emit("applyAudit", contractInfo);
-                  //this.$emit('reload')
-                }
+                this.$modal.msgSuccess('新增成功')
+                this.open = false
+
+                this.$emit("applyAudit", contractInfo);
+                //this.$emit('reload')
               })
               .finally(() => {
                 this.buttonLoading = false

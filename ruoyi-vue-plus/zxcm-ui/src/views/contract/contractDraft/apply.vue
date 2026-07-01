@@ -668,7 +668,6 @@ import orgSelect from "@/components/OrgSelect";
 import flowPane from "@/views/workflow/myApply/create";
 import { getContractDraft } from "@/api/contract/contractDraft";
 import { mapGetters } from "vuex";
-import { getTaskJson } from "@/api/contract/fulfilTask";
 import { firstErrorFocus } from "@/utils/validate";
 import selectContractDialog from "@/views/components/BizDialog/SelectContractDialog";
 import CredentialTransfer from "@/components/CredentialTransfer";
@@ -1082,9 +1081,6 @@ export default {
       });
     },
     searchTask() {
-      getTaskJson(this.form.contractId).then((response) => {
-        this.taskData = response.data;
-      });
     },
     searchSubjects(text) {
       if (text !== "") {

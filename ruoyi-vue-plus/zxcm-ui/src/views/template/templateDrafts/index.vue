@@ -354,11 +354,6 @@ export default {
       /* -----------------------------------custom data------------------------------------------*/
     }
   },
-  computed: {
-    templateMergeEnable() {
-      return this.$store.state.settings.templateMergeEnable
-    }
-  },
   created() {
     this.getList()
     this.getContractTypeDropDownData()

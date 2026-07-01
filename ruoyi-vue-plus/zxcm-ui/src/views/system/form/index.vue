@@ -206,7 +206,6 @@ import {
   updateForm,
   changeStatus
 } from '@/api/system/form'
-import { listAllField } from '@/api/system/field'
 import Treeselect from '@riophae/vue-treeselect'
 import '@riophae/vue-treeselect/dist/vue-treeselect.css'
 import flowPane from '@/views/workflow/myApply/create'
@@ -229,7 +228,6 @@ export default {
       showSearch: true,
       // 合同类型配置表格数据
       formList: [],
-      fieldList: [],
       // 合同类型配置树选项
       formOptions: [],
       // 弹出层标题
@@ -291,15 +289,8 @@ export default {
   },
   created() {
     this.getList()
-    this.listAllField()
   },
   methods: {
-    listAllField() {
-      listAllField({}).then((response) => {
-        this.fieldList = response.data
-        this.loading = false
-      })
-    },
     /** 查询合同类型配置列表 */
     getList() {
       this.loading = true

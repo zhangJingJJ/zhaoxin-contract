@@ -65,7 +65,6 @@ import com.ruoyi.contract.listener.CounterPartImportListener;
 
 import cn.afterturn.easypoi.excel.ExcelBuilder;
 import cn.dev33.satoken.annotation.SaCheckPermission;
-import cn.hutool.json.JSONObject;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -310,23 +309,7 @@ public class TContractCounterpartController extends BaseController {
         ExcelUtil.exportExcel(new ArrayList<>(), "相对方数据", TContractCounterpartImportVo.class, response);
     }
 
-    @ApiOperation("拉黑相对方")
-    @SaCheckPermission("conf:contractCounterpart:ban")
-    @PostMapping("/ban")
-    public void ban(@RequestBody JSONObject object) {
-        String banReason = object.getStr("banReason");
-        String id = object.getStr("id");
-        this.iTContractCounterpartService.ban(id, banReason);
 
-    }
-
-    @ApiOperation("拉白相对方")
-    @SaCheckPermission("conf:contractCounterpart:ban")
-    @PostMapping("/unBan")
-    public void unBan(@RequestBody JSONObject object) {
-        String id = object.getStr("id");
-        this.iTContractCounterpartService.unBan(id);
-    }
 
     /**
      * 获取相对方详细信息
