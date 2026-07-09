@@ -5,7 +5,7 @@ export function getConfig(fileid, businessType, contractId, isEdit, isReview=fal
   return request({
     url: '/wps/weboffice/getConfig',
     method: 'get', 
-    params: {_w_fileid:fileid, _w_business_type:businessType, _w_file_role:9, _w_contract_id:contractId, isEdit:isEdit, isReview:isReview, isMobile:'false' }
+    params: {_w_fileid:fileid, _w_business_type:businessType, _w_file_role:9, _w_contract_id:contractId, isEdit:isEdit, isReview:isReview }
   })
 }
 
@@ -14,6 +14,6 @@ export function getUrl(fileid, businessType, contractId, isEdit, isReview=false)
   return request({
     url: '/wps/weboffice/geturl',
     method: 'get', 
-    params: {_w_fileid:fileid, _w_business_type:businessType, _w_file_role:9, _w_contract_id:contractId, isEdit:isEdit, isReview:isReview, isMobile:'false' }
+    params: {_w_fileid:fileid, _w_business_type:businessType, _w_file_role:9, _w_contract_id:contractId, isEdit:isEdit, isReview:isReview }
   })
 }

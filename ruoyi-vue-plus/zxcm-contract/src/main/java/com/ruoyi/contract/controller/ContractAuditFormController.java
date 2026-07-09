@@ -35,7 +35,6 @@ import com.ruoyi.common.core.domain.R;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.core.validate.EditGroup;
 import com.ruoyi.common.enums.BusinessType;
-import com.ruoyi.conf.service.IConfProjectService;
 import com.ruoyi.conf.service.ITContractCounterpartService;
 import com.ruoyi.conf.service.ITSigningSubjectService;
 import com.ruoyi.contract.domain.bo.ContractAuditFormBo;
@@ -62,7 +61,6 @@ import lombok.RequiredArgsConstructor;
 public class ContractAuditFormController extends BaseController {
 
     private final IContractAuditFormService iContractAuditFormService;
-    private final IConfProjectService iConfProjectService;
     private final ITSigningSubjectService iTSigningSubjectService;
     private final ITContractCounterpartService iTContractCounterpartService;
 

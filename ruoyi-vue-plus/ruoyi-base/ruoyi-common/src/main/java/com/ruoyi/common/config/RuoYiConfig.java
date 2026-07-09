@@ -134,11 +134,4 @@ public class RuoYiConfig {
         return getProfile() + File.separator + "temp";
     }
     
-    /**
-     * 获取存量文件路径
-     */
-    public static String getContractStockPath()
-    {
-        return getUploadPath() + File.separator + "contractStock";
-    }
 }

@@ -93,9 +93,9 @@
             </el-form-item>
           </el-col>
           <el-col :span="6">
-            <el-form-item label="所属项目" prop="projectId">
+            <el-form-item label="所属项目" prop="projectName">
               <el-input
-                v-model="queryParams.projectId"
+                v-model="queryParams.projectName"
                 placeholder="请输入所属项目"
                 clearable
                 @keyup.enter.native="handleQuery"
@@ -304,7 +304,7 @@
               />
             </template>
           </el-table-column>
-          <el-table-column label="所属项目" align="center" prop="projectId" />
+          <el-table-column label="所属项目" align="center" prop="projectName" />
           <el-table-column
             label="生效时间"
             align="center"
@@ -447,9 +447,9 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="所属项目" prop="projectId">
+        <el-form-item label="所属项目" prop="projectName">
           <el-input
-            v-model="form.projectId"
+            v-model="form.projectName"
             placeholder="请输入所属项目"
             show-word-limit
           />
@@ -588,7 +588,7 @@ export default {
         currencyName: undefined,
         amount: undefined,
         inouttype: undefined,
-        projectId: undefined,
+        projectName: undefined,
         effectiveTime: undefined,
         endTime: undefined,
         stampOrder: undefined,
@@ -625,9 +625,6 @@ export default {
         ],
         inouttype: [
           { required: true, message: '收支类型不能为空', trigger: 'change' }
-        ],
-        projectId: [
-          { required: true, message: '所属项目不能为空', trigger: 'blur' }
         ],
         effectiveTime: [
           { required: true, message: '生效时间不能为空', trigger: 'blur' }
@@ -693,7 +690,7 @@ export default {
         currencyName: undefined,
         amount: undefined,
         inouttype: undefined,
-        projectId: undefined,
+        projectName: undefined,
         effectiveTime: undefined,
         endTime: undefined,
         stampOrder: '0',

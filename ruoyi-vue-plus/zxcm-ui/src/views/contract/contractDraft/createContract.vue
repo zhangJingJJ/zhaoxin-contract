@@ -349,14 +349,6 @@ export default {
       this.getTemplate(this.form.contractTypeArray[this.form.contractTypeArray.length - 1])
     },
 
-    addStock() {
-      this.reset()
-      this.open = true
-      this.isAdd = true
-      this.title = '创建存量合同'
-      this.isRenew = false;
-      this.form.contractStock = '1'
-    },
     updateContract(row) {
       this.loading = true
       this.reset()

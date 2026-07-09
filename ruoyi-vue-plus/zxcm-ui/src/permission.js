@@ -69,12 +69,8 @@ router.beforeEach((to, from, next) => {
             });
           }
 
-          //判断是否获取了config
-          if(store.state.settings.companyName) {
-            //do nothing
-          } else {
-            store.dispatch('settings/getCompanyConfig')
-          }
+          // 每次初始化权限时刷新公司配置，避免浏览器 cookie 保留旧公司名。
+          store.dispatch('settings/getCompanyConfig')
 
         }).catch(err => {
             store.dispatch('LogOut').then(() => {

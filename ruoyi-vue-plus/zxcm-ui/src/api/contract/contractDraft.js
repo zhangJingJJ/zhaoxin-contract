@@ -62,15 +62,6 @@ export function addContractDraft(data) {
   });
 }
 
-// 新增合同草拟
-export function addContractDraftBatch(data) {
-  return request({
-    url: "/contract/contractDraft/batchCreate",
-    method: "post",
-    data: data,
-  });
-}
-
 // 修改合同草拟
 export function updateContractDraft(data) {
   return request({

@@ -181,26 +181,4 @@ public class ConfFileServiceImpl implements IConfFileService {
         return downloadPath;
     }
 
-    @Override
-    public ConfFile copyFileInStock(File file, String fileName, String module) throws IOException {
-        String suffix = StringUtils.substring(fileName, fileName.lastIndexOf("."), fileName.length());
-        // 上传文件路径
-        String filePath = RuoYiConfig.getUploadPath() + File.separator + module;
-        String uuid = DateUtils.datePath() + "/" + IdUtils.fastUUID();
-        File dest = FileUploadUtils.getAbsoluteFile(filePath, uuid + suffix);
-
-        String saveFile = FileUploadUtils.getPathFileName(filePath, uuid + suffix);
-        FileUtil.copy(file.getAbsolutePath(), dest.getAbsolutePath(), true);
-
-        String url = serverConfig.getUrl() + saveFile;
-        ConfFile confFile = new ConfFile();
-        confFile.setUrl(url);
-        confFile.setFileSuffix(suffix);
-        confFile.setOriginalName(fileName);
-        confFile.setFileName(saveFile);
-        String confFileId = IdUtil.getSnowflake().nextIdStr();
-        confFile.setModule(module);
-        confFile.setId(Long.valueOf(confFileId));
-        return confFile;
-    }
 }

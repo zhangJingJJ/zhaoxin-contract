@@ -45,13 +45,6 @@ onlyoffice:
   logo:
   logoEmbedded:
   logoUrl:
-# 移动端可单独配置 OnlyOffice 环境（与 PC 端处于不同网络时）
-onlyofficeMobile:
-  domain: http://localhost
-  port: 8081
-  callbackUrl: http://localhost:8080/onlyofficeCallback
-  secret: please-change-this-secret
-  plugin: http://localhost:8081/plugin/html/config.json
 # WPS 开放平台配置（旧接口，已不可用，仅作历史参考）
 wps:
   appid:

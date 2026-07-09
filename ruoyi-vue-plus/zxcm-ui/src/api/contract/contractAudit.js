@@ -17,15 +17,6 @@ export function getcontractAudit(id) {
   });
 }
 
-// 查询项目
-export function searchProject(data) {
-  return request({
-    url: "/contract/contractAudit/searchProject",
-    method: "post",
-    data: data,
-  });
-}
-
 // 查询合作方
 export function searchPartner(data) {
   return request({

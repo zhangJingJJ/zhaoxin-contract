@@ -164,10 +164,9 @@ public interface ContractDraftMapper extends BaseMapperPlus<ContractDraftMapper,
         + "b.currency as \"auditForm.currency\", b.inouttype as \"auditForm.inouttype\", b.contract_name as \"auditForm.contractName\", b.amount as \"auditForm.amount\", b.EFFECTIVE_TIME as \"auditForm.effectiveTime\", b.END_TIME as \"auditForm.endTime\", "
         + "b.create_time as \"auditForm.createTime\", "
         + "b.apply_user_name as \"auditForm.applyUserName\","
-        + "p.project_name as \"projectName\",a.CONTRACT_APPROVE_PASS_TIME as \"contractApprovePassTime\" "
+        + "COALESCE(a.project_name, b.project_name) as \"projectName\",a.CONTRACT_APPROVE_PASS_TIME as \"contractApprovePassTime\" "
         + ", ar.archives_name AS \"archivesName\" "
         + "from CONTRACT_DRAFT a LEFT JOIN CONTRACT_AUDIT_FORM b on a.audit_id = b.id "
-        + "LEFT JOIN CONF_PROJECT p on p.id = b.project_id "
         + "LEFT JOIN CONF_ARCHIVES ar on a.contract_archives_id = ar.id " + "${ew.customSqlSegment}")
     public Page<ContractBookVo> bookPage(Page<ContractBookVo> page, @Param("ew") Wrapper wrapper);
 
@@ -184,10 +183,9 @@ public interface ContractDraftMapper extends BaseMapperPlus<ContractDraftMapper,
         + "b.partner_names as \"auditForm.partnerNames\", b.subject_names as \"auditForm.subjectNames\", "
         + "b.currency as \"auditForm.currency\", b.inouttype as \"auditForm.inouttype\", b.contract_name as \"auditForm.contractName\", b.amount as \"auditForm.amount\", b.EFFECTIVE_TIME as \"auditForm.effectiveTime\", b.END_TIME as \"auditForm.endTime\", "
         + "b.apply_user_name as \"auditForm.applyUserName\", b.apply_dept_name as \"auditForm.applyDeptName\","
-        + "b.create_time as \"auditForm.createTime\", " + "p.project_name as \"projectName\" "
+        + "b.create_time as \"auditForm.createTime\", " + "COALESCE(a.project_name, b.project_name) as \"projectName\" "
         + ", ar.archives_name AS \"archivesName\" "
         + "from CONTRACT_DRAFT a LEFT JOIN CONTRACT_AUDIT_FORM b on a.audit_id = b.id "
-        + "LEFT JOIN CONF_PROJECT p on p.id = b.project_id "
         + "LEFT JOIN CONF_ARCHIVES ar on a.contract_archives_id = ar.id " + "${ew.customSqlSegment}")
     public List<ContractBookVo> bookList(@Param("ew") Wrapper wrapper);
 
@@ -204,10 +202,10 @@ public interface ContractDraftMapper extends BaseMapperPlus<ContractDraftMapper,
         + "b.partner_names as \"auditForm.partnerNames\", b.subject_names as \"auditForm.subjectNames\", "
         + "b.currency as \"auditForm.currency\", b.inouttype as \"auditForm.inouttype\", b.contract_name as \"auditForm.contractName\", b.amount as \"auditForm.amount\", b.EFFECTIVE_TIME as \"auditForm.effectiveTime\", b.END_TIME as \"auditForm.endTime\", "
         + "b.apply_user_name as \"auditForm.applyUserName\", b.apply_dept_name as \"auditForm.applyDeptName\","
-        + "b.create_time as \"auditForm.createTime\", " + "p.project_name as \"projectName\""
+        + "b.create_time as \"auditForm.createTime\", " + "COALESCE(a.project_name, b.project_name) as \"projectName\" "
         + "from CONTRACT_REMARKS c INNER JOIN "
         + "CONTRACT_DRAFT a on a.id = c.contract_id LEFT JOIN CONTRACT_AUDIT_FORM b on a.audit_id = b.id "
-        + "LEFT JOIN CONF_PROJECT p on p.id = b.project_id " + "${ew.customSqlSegment}")
+        + "${ew.customSqlSegment}")
     public List<ContractRemarks> contractRemarkList(@Param("ew") Wrapper wrapper);
 
     @Select("SELECT c.instance_id from CONTRACT_AUDIT_FORM c LEFT JOIN CONTRACT_DRAFT a on a.id = c.contract_id where a.del_flag='2' and instance_id !=null ")

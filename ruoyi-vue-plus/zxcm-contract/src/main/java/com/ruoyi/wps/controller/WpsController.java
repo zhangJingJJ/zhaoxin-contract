@@ -90,14 +90,6 @@ public class WpsController {
     private String onlyofficeCallbackUrl;
     @Value("${onlyoffice.plugin}")
     private String plugin;
-    @Value("${onlyofficeMobile.domain}")
-    private String onlyofficeMobileDomain;
-    @Value("${onlyofficeMobile.port}")
-    private String onlyofficeMobilePort;
-    @Value("${onlyofficeMobile.callbackUrl}")
-    private String onlyofficeMobileCallbackUrl;
-    @Value("${onlyofficeMobile.plugin}")
-    private String mobilePlugin;
     
     @Autowired
     private JwtManager jwtManager;
@@ -108,7 +100,7 @@ public class WpsController {
     public R<UrlModel> getConfig(@RequestParam("_w_fileid") String fileId,
         @RequestParam("_w_business_type") String businessType, @RequestParam("_w_file_role") String fileRole,
         @RequestParam("_w_contract_id") String contractId, @RequestParam("isEdit") String isEdit,
-        @RequestParam("isReview") String isReview, @RequestParam("isMobile") String isMobile) throws IOException {
+        @RequestParam("isReview") String isReview) throws IOException {
         String suffix = "";
         String fileName = "";
         if (WpsBusinessType.TMPL_MAIN.name().equals(businessType)) {// 模板主文件
@@ -137,7 +129,7 @@ public class WpsController {
     public R<UrlModel> getUrl(@RequestParam("_w_fileid") String fileId,
         @RequestParam("_w_business_type") String businessType, @RequestParam("_w_file_role") String fileRole,
         @RequestParam("_w_contract_id") String contractId, @RequestParam("isEdit") String isEdit,
-        @RequestParam("isReview") String isReview, @RequestParam("isMobile") String isMobile) throws IOException {
+        @RequestParam("isReview") String isReview) throws IOException {
         String suffix = "";
         String fileName = "";
         String key = "";
@@ -221,16 +213,6 @@ public class WpsController {
             String onlyofficePort = this.onlyofficePort;
             String onlyofficeCallbackUrl = this.onlyofficeCallbackUrl;
             String plugin = this.plugin;
-            
-            if (!StringUtils.isEmpty(isMobile) && isMobile.equals("true")) {
-                showType = Type.mobile;
-                onlyofficeDomain = this.onlyofficeMobileDomain;
-                onlyofficePort = this.onlyofficeMobilePort;
-                onlyofficeCallbackUrl = this.onlyofficeMobileCallbackUrl;
-                plugin = this.mobilePlugin;
-            } else {
-                showType = Type.desktop;
-            }
             
             List<String> pluginData = new ArrayList<String>();
             pluginData.add(plugin);

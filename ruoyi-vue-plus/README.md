@@ -40,19 +40,16 @@
 
 ## 🖼 功能截图
 
-> 📸 截图待补充。以下为占位，请将对应图片放入 `docs/images/` 目录后替换链接。
+> 📸 截图待补充。发布前建议将截图放入 `docs/images/` 目录，并按下表文件名更新为真实图片。
 
-| 合同起草 | 流程设计器 |
+| 截图 | 建议文件名 |
 |---|---|
-| ![合同起草](docs/images/screenshot-draft.png) | ![流程设计器](docs/images/screenshot-workflow.png) |
-
-| 在线编辑（OnlyOffice） | 合同台账与看板 |
-|---|---|
-| ![在线编辑](docs/images/screenshot-editor.png) | ![台账看板](docs/images/screenshot-dashboard.png) |
-
-| 合同模板管理 | 合同审批 |
-|---|---|
-| ![模板条款](docs/images/screenshot-template.png) | ![审批用印](docs/images/screenshot-approval.png) |
+| 合同起草 | `screenshot-draft.png` |
+| 流程设计器 | `screenshot-workflow.png` |
+| 在线编辑（OnlyOffice） | `screenshot-editor.png` |
+| 合同台账与看板 | `screenshot-dashboard.png` |
+| 合同模板管理 | `screenshot-template.png` |
+| 合同审批 | `screenshot-approval.png` |
 
 ## 🌐 在线体验
 
@@ -126,10 +123,10 @@
 |---|---|---|---|
 | 前端框架 | Vue 3 + Vite | 3.x / 5.x | 组合式 API，`<script setup>` |
 | UI 组件库 | Element Plus | 2.x | 主题色 `#4361ee` |
-| 状态管理 | Vuex 4.x（PC）/ Pinia 2.x（移动端） | | |
+| 状态管理 | Vuex 4.x | | |
 | 路由 | Vue Router | 4.x | |
 | 后端框架 | Spring Boot | 3.2.x | Java 17 |
-| 权限认证 | Sa-Token + JWT | | 无状态 Token，支持多端 |
+| 权限认证 | Sa-Token + JWT | | 无状态 Token，登录鉴权 |
 | 数据库 | MySQL | 8.x | |
 | 缓存 | Redis | 6.x | 会话、分布式锁、限流 |
 | ORM | MyBatis-Plus | 3.x | 分页、Lambda 查询 |
@@ -202,6 +199,8 @@ ruoyi-vue-plus (root)
 | [开发与运行文档](docs/开发运行文档.md) | 本地环境搭建、后端/前端运行、计划任务、常见问题 |
 | [服务器部署文档](docs/服务器部署文档.md) | Docker + Compose 容器化部署、上线安全清单 |
 | [数据库初始化](docs/数据库初始化.md) | 初始化脚本说明与导入步骤、默认账号 |
+| [系统初始化文档](docs/系统初始化文档.md) | 首次登录后的租户、组织、角色、合同类型、流程、模板、编号规则配置 |
+| [流程配置说明](docs/流程配置说明.md) | 流程设计器、岗位变量、角色审批、学校/学院等复杂负责层级配置 |
 | [数据库设计](docs/数据库设计.md) | 表分组、通用字段、业务域说明 |
 
 ## 🤝 参与贡献
@@ -235,7 +234,7 @@ ruoyi-vue-plus (root)
 mysql -u <账号> -p zxcm < script/sql/zxcm_init.sql
 ```
 
-完整说明见 [数据库初始化](docs/数据库初始化.md)。
+完整说明见 [数据库初始化](docs/数据库初始化.md)。本地开发时请注意 `application-dev.yml` 中的默认库名，建议统一改为 `zxcm`。
 
 ### 后端启动
 
@@ -259,6 +258,12 @@ npm run dev
 ```
 
 前端默认端口 80，默认账号 `zxcmAdmin` / `admin123`（首次登录请立即修改）。
+
+### 系统初始化
+
+首次登录后，请继续完成租户、部门、岗位、角色、用户、签约主体、合同类型、审批流程、编号规则、合同模板等基础配置。
+
+完整步骤见 [系统初始化文档](docs/系统初始化文档.md)。
 
 ### Docker 部署
 

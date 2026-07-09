@@ -78,8 +78,6 @@ import com.ruoyi.common.helper.LoginHelper;
 import com.ruoyi.common.utils.JsonUtil;
 import com.ruoyi.common.utils.JsonUtils;
 import com.ruoyi.common.utils.StringUtils;
-import com.ruoyi.conf.domain.vo.ConfProjectVo;
-import com.ruoyi.conf.service.IConfProjectService;
 import com.ruoyi.contract.domain.ContractDraft;
 import com.ruoyi.contract.domain.bo.ContractDraftBo;
 import com.ruoyi.contract.domain.vo.ContractAuditFormVo;
@@ -137,7 +135,6 @@ public class ActivitiProcessController extends WorkflowBaseController {
 	private UserTaskListener userTaskListener;
 	private ContractDraftMapper contractDraftMapper;
 	private IContractAuditFormService iContractAuditFormService;
-	private final IConfProjectService iConfProjectService;
 	private final IFormService formService;
 	private final AsyncUpdateService asyncUpdateService;
 	private final DictService dictService;
@@ -176,9 +173,18 @@ public class ActivitiProcessController extends WorkflowBaseController {
 		// 通过processDefKey获取当前运行中的流程
 		ProcessDefinition pd = repositoryService.createProcessDefinitionQuery().processDefinitionKey(processDefKey)
 				.active().latestVersion().singleResult();
+		if (pd == null) {
+			throw new ServiceException("获取流程失败，请确认流程[" + processDefKey + "]是否已经部署并激活");
+		}
 		BpmnModel bpmn = repositoryService.getBpmnModel(pd.getId());
+		if (bpmn == null || bpmn.getMainProcess() == null) {
+			throw new ServiceException("获取流程模型失败，请重新部署流程[" + processDefKey + "]");
+		}
 
 		String json = bpmn.getMainProcess().getAttributeValue("http://activiti.org/bpmn", "designerJSON");
+		if (StringUtils.isBlank(json)) {
+			throw new ServiceException("获取流程设计数据失败，请重新部署流程[" + processDefKey + "]");
+		}
 		// System.out.println(json);
 		FlowDesignerModel model = JsonUtil.getJsonToBean(json, FlowDesignerModel.class);
 
@@ -667,13 +673,6 @@ public class ActivitiProcessController extends WorkflowBaseController {
 		SysUser user = userMapper.selectById(form.getApplyUserId());
 		SysDept dept = deptMapper.selectById(form.getApplyDept());
 
-		// 查询项目名称
-		String projectName = "";
-		if (form.getProjectId() != null) {
-			ConfProjectVo project = iConfProjectService.queryById("" + form.getProjectId());
-			projectName = project.getProjectName();
-		}
-
 		// 查询合同类型名
 		List<Long> contractTypes = JsonUtils.parseArray(draft.getContractType(), Long.class);
 		StringBuffer buffer1 = new StringBuffer();
@@ -690,7 +689,7 @@ public class ActivitiProcessController extends WorkflowBaseController {
 		map.put("tasks", result);
 		map.put("applyUser", user);
 		map.put("applyDept", dept);
-		map.put("projectName", projectName);
+		map.put("projectName", form.getProjectName());
 		map.put("contractTypes", buffer1.substring(0, buffer1.length() - 1));
 		map.put("currency", currency);
 		return R.ok(map);

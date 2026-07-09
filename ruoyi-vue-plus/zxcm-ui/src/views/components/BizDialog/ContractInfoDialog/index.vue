@@ -99,26 +99,18 @@
               </el-descriptions-item>
               <el-descriptions-item label="所属项目">
                 {{
-                  contractDetail.project
-                    ? contractDetail.project.projectName
+                  contractDetail.draft && contractDetail.draft.projectName
+                    ? contractDetail.draft.projectName
                     : "无"
                 }}
               </el-descriptions-item>
               <el-descriptions-item label="项目编号">
                 {{
-                  contractDetail.project
+                  contractDetail.draft && contractDetail.draft.projectCode
                     ? contractDetail.draft.projectCode
                     : "无"
                 }}
               </el-descriptions-item>
-              <!--
-              <el-descriptions-item label="项目经理">
-                {{
-                  contractDetail.project
-                    ? contractDetail.draft.projectManager
-                    : "无"
-                }}
-              </el-descriptions-item> -->
               <el-descriptions-item label="生效时间">
                 {{
                   parseTime(contractDetail.draft.effectiveTime, "{y}-{m}-{d}")

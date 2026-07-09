@@ -14,6 +14,7 @@
 import java.util.HashMap;
 import java.util.Map;
 
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -23,6 +24,7 @@ import com.ruoyi.common.helper.LoginHelper;
 import com.ruoyi.notify.util.PushNotifyUtil;
 
 @SpringBootTest(classes=RuoYiApplication.class)
+@Tag("integration")
 public class NotifyTest {
 
 	@Autowired

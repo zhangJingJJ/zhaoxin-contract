@@ -85,7 +85,7 @@ public class ContractAuditFormServiceImpl implements IContractAuditFormService {
         lqw.eq(StringUtils.isNotBlank(bo.getCurrency()), ContractAuditForm::getCurrency, bo.getCurrency());
         lqw.eq(bo.getAmount() != null, ContractAuditForm::getAmount, bo.getAmount());
         lqw.eq(StringUtils.isNotBlank(bo.getInouttype()), ContractAuditForm::getInouttype, bo.getInouttype());
-        lqw.eq(bo.getProjectId() != null, ContractAuditForm::getProjectId, bo.getProjectId());
+        lqw.like(StringUtils.isNotBlank(bo.getProjectName()), ContractAuditForm::getProjectName, bo.getProjectName());
         lqw.eq(bo.getEffectiveTime() != null, ContractAuditForm::getEffectiveTime, bo.getEffectiveTime());
         lqw.eq(bo.getEndTime() != null, ContractAuditForm::getEndTime, bo.getEndTime());
         lqw.eq(StringUtils.isNotBlank(bo.getStampOrder()), ContractAuditForm::getStampOrder, bo.getStampOrder());
@@ -118,15 +118,6 @@ public class ContractAuditFormServiceImpl implements IContractAuditFormService {
 
     @EventListener
     public void deleteDataListener(DataDeleteEvent event) {
-        if (event.getTable().equals(DataDeleteEvent.TABLE_PROJECT)) {
-            // 删除项目
-            LambdaQueryWrapper<ContractAuditForm> lqw = Wrappers.lambdaQuery();
-            lqw.eq(ContractAuditForm::getProjectId, event.getId());
-            long count = this.baseMapper.selectCount(lqw);
-            if (count > 0) {
-                throw new ServiceException("删除失败！该项目已经在使用中。");
-            }
-        }
         if (event.getTable().equals(DataDeleteEvent.TABLE_PARTNER)) {
             // 删除相对方
             LambdaQueryWrapper<ContractAuditForm> lqw = Wrappers.lambdaQuery();

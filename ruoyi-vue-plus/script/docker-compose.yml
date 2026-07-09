@@ -49,8 +49,6 @@ services:
       # 页面目录
       - /docker/nginx/html:/usr/share/nginx/html
       - /docker/nginx/onlyoffice:/usr/share/nginx/onlyoffice
-      # 移动端
-      - /docker/nginx/mobile:/usr/share/nginx/mobile
       # 日志目录
       - /docker/nginx/log:/var/log/nginx
     privileged: true

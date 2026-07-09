@@ -71,16 +71,6 @@ public interface IConfFileService {
     ConfFile copyFile(File file, String fileName, String module) throws IOException;
 
     /**
-     * 拷贝合同文件，用于存量合同批量使用
-     * @param file
-     * @param fileName
-     * @param module
-     * @return
-     * @throws IOException
-     */
-    ConfFile copyFileInStock(File file, String fileName, String module) throws IOException;
-    
-    /**
      * 删除文件
      * @param ids
      * @param isValid

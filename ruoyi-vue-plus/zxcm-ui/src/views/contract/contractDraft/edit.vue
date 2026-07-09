@@ -425,22 +425,14 @@
                     <tr>
                       <td class="tdLabel" style="width: 15%">所属项目</td>
                       <td>
-                        <el-form-item label="所属项目" prop="projectId">
-                          <el-select
-                            v-model="form.projectId"
-                            placeholder="请搜索并选择项目"
+                        <el-form-item label="所属项目" prop="projectName">
+                          <el-input
+                            v-model="form.projectName"
+                            placeholder="请输入所属项目"
                             style="width: 100%"
+                            maxlength="50"
                             clearable
-                            filterable
-                            @change="projectChange"
-                          >
-                            <el-option
-                              v-for="item in projectOptions"
-                              :key="item.id"
-                              :label="item.projectName"
-                              :value="item.id"
-                            />
-                          </el-select>
+                          />
                         </el-form-item>
                       </td>
                       <td class="tdLabel" style="width: 15%">项目编号</td>
@@ -448,9 +440,8 @@
                         <el-form-item label="项目编号" prop="projectCode">
                           <el-input
                             v-model="form.projectCode"
-                            placeholder="选择项目后自动获取"
+                            placeholder="请输入项目编号"
                             maxlength="30"
-                            :readonly="true"
                           />
                         </el-form-item>
                       </td>
@@ -604,7 +595,6 @@
 <script>
 import request from "@/utils/request";
 import {
-  searchProject,
   searchPartner,
   searchSubject,
   addContractAudit,
@@ -665,8 +655,6 @@ export default {
       subjectsOptions: [],
       partnerLoading: false,
       partnerOptions: [],
-      projectLoading: false,
-      projectOptions: [],
       isSubmit: false,
       myDepts: [],
       taskId: "",
@@ -704,6 +692,8 @@ export default {
         invoiceType: "special",
         remarks: "",
         projectId: "",
+        projectName: "",
+        projectCode: "",
         isTemplate: undefined,
         renewal: undefined,
         renewalText: undefined,
@@ -829,7 +819,7 @@ export default {
           this.form.endTimeType = this.contractInfo.auditForm.endTimeType;
           this.form.contractType = this.contractInfo.auditForm.contractType;
           this.form.projectId = this.contractInfo.auditForm.projectId;
-          this.form.projectName = this.contractInfo.auditForm.proejctName;
+          this.form.projectName = this.contractInfo.auditForm.projectName;
           this.form.projectCode = this.contractInfo.auditForm.projectCode;
           this.form.projectManager = this.contractInfo.auditForm.projectManager;
           this.form.effectiveTime = this.contractInfo.auditForm.effectiveTime;
@@ -936,7 +926,6 @@ export default {
         // 拉取临时保存的数据
         this.browserGet();
       });
-      this.searchProject();
     },
     // 验证结束时间
     checkEndTime(rule, value, callback) {
@@ -1003,11 +992,6 @@ export default {
         this.partnerOptions = [];
       }
     },
-    searchProject(text) {
-      searchProject({ status: 0, text: "" }).then((res) => {
-        this.projectOptions = res.data;
-      });
-    },
     inouttypeChange(data) {
       if (data == "0") {
         this.form.amount = "0";
@@ -1017,21 +1001,6 @@ export default {
 
         this.$refs.moneyInput.init(this.form.amount);
         this.$refs.moneyInput2.init(this.form.excludeTaxAmount);
-      }
-    },
-    projectChange(data) {
-      if (data) {
-        for (var i = 0; i < this.projectOptions.length; i++) {
-          if (this.projectOptions[i].id == data) {
-            this.form.projectName = this.projectOptions[i].projectName;
-            // this.form.projectManager =this.projectOptions[i].projectManager;
-            this.form.projectCode = this.projectOptions[i].projectNumber;
-          }
-        }
-      } else {
-        this.form.projectName = "";
-        // this.form.projectManager = "";
-        this.form.projectCode = "";
       }
     },
     // 临时保存

@@ -429,18 +429,10 @@ public class ContractAuditServiceImpl implements IContractAuditService {
         contract.setPartnerNames(add.getPartnerNames());
         contract.setInvoiceType(add.getInvoiceType());
         contract.setEndTimeType(add.getEndTimeType());
-        if (add.getProjectId() != null) {
-            contract.setProjectCode(add.getProjectCode());
-            contract.setProjectId(add.getProjectId().toString());
-            contract.setProjectManager(add.getProjectManager());
-            contract.setProjectName(add.getProjectName());
-        } else {
-            // 如果合同已经有项目信息也需要清空
-            contract.setProjectCode("");
-            contract.setProjectId("");
-            contract.setProjectManager(add.getProjectManager());
-            contract.setProjectName("");
-        }
+        contract.setProjectCode(add.getProjectCode());
+        contract.setProjectId(add.getProjectId() == null ? "" : add.getProjectId().toString());
+        contract.setProjectManager(add.getProjectManager());
+        contract.setProjectName(add.getProjectName());
         contract.setIsTemplate(add.getIsTemplate());
         contract.setMoneyPeriod(add.getMoneyPeriod());
         contract.setCertificateType(add.getCertificateType());

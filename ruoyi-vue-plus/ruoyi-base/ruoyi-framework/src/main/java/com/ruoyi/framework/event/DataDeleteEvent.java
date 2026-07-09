@@ -29,7 +29,6 @@ public class DataDeleteEvent extends ApplicationEvent{
 	private String id;
 	private String table;
 	public static String TABLE_CONTRACT_TYPE = "contractType";
-	public static String TABLE_PROJECT = "project";
 	public static String TABLE_CONTRACT_TYPE_FIELD = "contractTypeField";
 	public static String TABLE_SUBJECT = "subject";
 	public static String TABLE_PARTNER = "partner";

@@ -33,6 +33,7 @@ import com.github.pagehelper.Page;
 import com.ruoyi.common.core.page.PageDomain;
 import com.ruoyi.common.core.page.TableSupport;
 import com.ruoyi.common.core.text.Convert;
+import com.ruoyi.common.exception.ServiceException;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.workflow.engine.service.IProcessDefinitionService;
 
@@ -118,6 +119,7 @@ public class ProcessDefinitionService implements IProcessDefinitionService {
             }
         } catch (Exception e) {
             log.error("部署流程定义文件失败：{}", e.getMessage(), e);
+            throw new ServiceException("部署流程定义文件失败：" + e.getMessage());
         }
     }
 
@@ -129,6 +131,7 @@ public class ProcessDefinitionService implements IProcessDefinitionService {
             repositoryService.createDeployment().tenantId(tenantId).name(processName).addString(fileName, xml).deploy();
         } catch(Exception e) {
             log.error("部署 XML 流程定义失败", e);
+            throw new ServiceException("部署 XML 流程定义失败：" + e.getMessage());
         }
     }
 

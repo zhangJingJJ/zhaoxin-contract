@@ -43,13 +43,10 @@ import com.ruoyi.common.core.validate.AddGroup;
 import com.ruoyi.common.enums.BusinessType;
 import com.ruoyi.common.exception.ServiceException;
 import com.ruoyi.common.helper.LoginHelper;
-import com.ruoyi.conf.domain.bo.ConfProjectBo;
 import com.ruoyi.conf.domain.bo.TContractCounterpartBo;
 import com.ruoyi.conf.domain.bo.TSigningSubjectBo;
-import com.ruoyi.conf.domain.vo.ConfProjectVo;
 import com.ruoyi.conf.domain.vo.TContractCounterpartVo;
 import com.ruoyi.conf.domain.vo.TSigningSubjectVo;
-import com.ruoyi.conf.service.IConfProjectService;
 import com.ruoyi.conf.service.ITContractCounterpartService;
 import com.ruoyi.conf.service.ITSigningSubjectService;
 import com.ruoyi.contract.domain.ContractAuditForm;
@@ -94,7 +91,6 @@ public class ContractAuditController extends BaseController {
 
     private final IContractAuditFormService iContractAuditFormService;
     private final IContractAuditService iContractAuditService;
-    private final IConfProjectService iConfProjectService;
     private final ITSigningSubjectService iTSigningSubjectService;
     private final ITContractCounterpartService iTContractCounterpartService;
     private final ContractDraftMapper contractDraftMapper;
@@ -157,18 +153,6 @@ public class ContractAuditController extends BaseController {
         map.put("subject", subjectList);
 
         return R.ok(map);
-    }
-
-    @ApiOperation("查询项目")
-    @PostMapping("/searchProject")
-    public R<List<ConfProjectVo>> searchProject(@RequestBody JSONObject json) {
-        String text = json.getStr("text");
-        String status = json.getStr("status");
-        ConfProjectBo bo = new ConfProjectBo();
-        bo.setProjectName(text);
-        bo.setStatus(status);
-        List<ConfProjectVo> list = iConfProjectService.queryList(bo);
-        return R.ok(list);
     }
 
     /**

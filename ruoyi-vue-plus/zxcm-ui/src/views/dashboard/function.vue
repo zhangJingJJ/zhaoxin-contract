@@ -124,12 +124,6 @@ export default {
           permission: 'contract:contractAuditForm:list'
         },
         {
-          key: 'partner',
-          title: '合作方管理',
-          to: '/partner/contractCounterpart',
-          permission: 'conf:contractCounterpart:list'
-        },
-        {
           key: 'user',
           title: '用户管理',
           to: '/deptUser/user',
@@ -145,13 +139,7 @@ export default {
       defaultList: [
         { key: 'draft', title: '合同创建', to: '/contract/contractDraft' },
         { key: 'audit', title: '合同审签跟踪', to: '/contract/contractAudit' },
-        { key: 'auditManage', title: '审批管理', to: '/auditFlow/contractAuditForm' },
-        {
-          key: 'partner',
-          title: '合作方管理',
-          to: '/partner/contractCounterpart',
-          permission: 'conf:contractCounterpart:list'
-        }
+        { key: 'auditManage', title: '审批管理', to: '/auditFlow/contractAuditForm' }
       ],
       functionList: [],
       selectedList: [],

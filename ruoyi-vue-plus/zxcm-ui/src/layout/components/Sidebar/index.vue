@@ -82,7 +82,7 @@ export default {
   mounted() {
     this.getTipCount();
 
-    //在发起合同、合同审批（完成、转办等各种情况）、用印完成、上传双章、协同完成、档案审核、资质审核、修订完成、复核完成、编辑续约状态、续约完成通知重新查询待办
+    //在发起合同、合同审批（完成、转办等各种情况）、用印完成、上传双章、协同完成、资质审核、修订完成、复核完成、编辑续约状态、续约完成通知重新查询待办
     this.$EventBus.$on("updateTipCount", (data) => {
       this.getTipCount();
     });
@@ -271,12 +271,6 @@ export default {
                 citem.meta.showNum = this.tipCount.qualificationAuditCount;
                 total = total + this.tipCount.qualificationAuditCount;
               }
-              //合同借阅审批
-              if (citem.path === "borrowManage") {
-                citem.meta.showNum = this.tipCount.borrowAuditCount;
-                total = total + this.tipCount.borrowAuditCount;
-              }
-
               //待办任务
               if (citem.path === "fulfilTask") {
                 citem.meta.showNum = this.tipCount.todoTaskCount;

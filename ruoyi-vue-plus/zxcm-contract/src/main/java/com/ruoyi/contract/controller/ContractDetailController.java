@@ -44,10 +44,8 @@ import com.ruoyi.common.utils.JsonUtils;
 import com.ruoyi.common.utils.redis.RedisUtils;
 import com.ruoyi.conf.domain.bo.WorkHandoverBo;
 import com.ruoyi.conf.domain.vo.ConfArchivesVo;
-import com.ruoyi.conf.domain.vo.ConfProjectVo;
 import com.ruoyi.conf.domain.vo.WorkHandoverVo;
 import com.ruoyi.conf.service.IConfArchivesService;
-import com.ruoyi.conf.service.IConfProjectService;
 import com.ruoyi.conf.service.ITContractCounterpartService;
 import com.ruoyi.conf.service.ITSigningSubjectService;
 import com.ruoyi.conf.service.IWorkHandoverService;
@@ -69,7 +67,6 @@ import com.ruoyi.contract.service.IContractDraftFilesService;
 import com.ruoyi.contract.service.impl.ContractDraftServiceImpl;
 import com.ruoyi.event.ContractEvent;
 import com.ruoyi.event.ContractEventEnum;
-import com.ruoyi.form.domain.Form;
 import com.ruoyi.form.service.IFormService;
 import com.ruoyi.system.mapper.SysUserMapper;
 import com.ruoyi.system.service.ISysUserService;
@@ -96,7 +93,6 @@ public class ContractDetailController extends BaseController {
 
     private final ContractDraftMapper contractDraftMapper;
     private final ContractAuditFormMapper contractAuditFormMapper;
-    private final IConfProjectService iConfProjectService;
     private final IConfArchivesService iConfArchiveService;
     private final ITContractCounterpartService iTContractCounterpartService;
     private final ITSigningSubjectService iTSigningSubjectService;
@@ -135,7 +131,6 @@ public class ContractDetailController extends BaseController {
 
             // 最后的审批单
             ContractAuditForm form = new ContractAuditForm();
-            ConfProjectVo project = new ConfProjectVo();
             // 获取印章类型
             StringBuffer stamps = new StringBuffer();
             // 档案信息
@@ -149,7 +144,6 @@ public class ContractDetailController extends BaseController {
             String currencyName = "";
             if (draft.getAuditId() != null) {
                 form = contractAuditFormMapper.selectById(draft.getAuditId());
-                project = iConfProjectService.queryById("" + form.getProjectId());
 
                 for (String s : JsonUtils.parseArray(form.getStampType(), String.class)) {
                     stamps.append(dictService.getDictLabel("SEAL_TYPE", s));
@@ -208,7 +202,6 @@ public class ContractDetailController extends BaseController {
             result.put("auditForms", auditForms);
             result.put("files", reviewFiles == null ? draftFiles : reviewFiles);
             result.put("contractType", buffer1.substring(0, buffer1.length() - 1));
-            result.put("project", project);
             result.put("currencyName", currencyName);
             result.put("stamps", stamps.length() != 0 ? stamps.substring(0, stamps.length() - 1) : stamps);
             result.put("archive", archive);
@@ -298,9 +291,6 @@ public class ContractDetailController extends BaseController {
         // 查询合同草稿文件
         ContractDraftFilesVo draftFiles =
             contractDraftFilesService.queryDraftFileByContractId(draft.getId(), draft.getFileGroupsVersionName());
-
-        // 解析扩展字段数据
-        Form dynamicForm = JsonUtils.parseObject(draft.getExtForm(), Form.class);
 
         // 获取applyUser
         SysUser applyUser = userService.selectUserById(Long.valueOf(form.getApplyUserId()));
@@ -412,12 +402,6 @@ public class ContractDetailController extends BaseController {
             reviewFiles = contractDraftFilesService.queryById("" + draft.getSealFilesId());
         }
 
-        // 解析扩展字段数据
-        Form dynamicForm = JsonUtils.parseObject(draft.getExtForm(), Form.class);
-
-        // 项目查询
-        ConfProjectVo project = iConfProjectService.queryById("" + form.getProjectId());
-
         // 获取applyUser
         SysUser applyUser = userService.selectUserById(Long.valueOf(form.getApplyUserId()));
         SysUser chargeUser = userService.selectUserById(Long.valueOf(draft.getContractChargeId()));
@@ -429,7 +413,6 @@ public class ContractDetailController extends BaseController {
             draft.getEndTime(), draft.getContractChangeStatus()));
         result.put("form", form);
         result.put("applyUser", applyUser != null ? applyUser.getNickName() : "");
-        result.put("project", project);
         result.put("chargeUser", chargeUser);
         return result;
     }

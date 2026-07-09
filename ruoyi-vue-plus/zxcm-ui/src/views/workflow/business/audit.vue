@@ -240,7 +240,7 @@
           </tr>
           <tr>
             <td class="tdLabel" style="width：15%">
-              <el-form-item label="所属项目" prop="projectId">所属项目
+              <el-form-item label="所属项目" prop="projectName">所属项目
               </el-form-item>
             </td>
             <td style="width: 35%">
@@ -368,7 +368,6 @@
 </template>
 <script>
 import recordList from '../form/RecordList'
-import { searchProject } from '@/api/contract/contractAudit'
 import request from '@/utils/request'
 import dynamicForm from '@/views/components/dynamicForm'
 import { mapGetters } from 'vuex'
@@ -392,8 +391,6 @@ export default {
     return {
       pageLoading: false,
       contractInfo: {},
-      projectLoading: false,
-      projectOptions: [],
       auditForm: {},
       hasExt: false,
       // 表单参数
@@ -436,7 +433,6 @@ export default {
         params: { instanceId: this.conf.instanceId, contractId: this.conf.contractId }
       }).then((res) => {
         this.pageLoading = false
-        res.data.form.projectName = ''
         this.form = res.data.form
         this.form.applyUserName = res.data.applyUser
         this.form.uploadFileArray = JSON.parse(res.data.form.uploadFile)
@@ -470,8 +466,6 @@ export default {
         this.$refs.merchant.setReadonly(true)
         this.$refs.merchant.setValue(JSON.parse(this.form.merchant))
 
-        // 初始化项目
-        this.searchProject()
       })
     },
     showDict(dictType, dictValue) {
@@ -483,16 +477,6 @@ export default {
         result += this.selectDictLabel(dictType, dictValue) + '、'
       })
       return result.substring(0, result.length - 1)
-    },
-    searchProject(text) {
-      searchProject({ text: text }).then((res) => {
-        this.projectOptions = res.data
-        for (var i = 0; i < this.projectOptions.length; i++) {
-          if (this.projectOptions[i].id == this.form.projectId) {
-            this.form.projectName = this.projectOptions[i].projectName
-          }
-        }
-      })
     },
     showDoc(file) {
       const pathInfo = this.$router.resolve({

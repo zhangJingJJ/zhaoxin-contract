@@ -26,7 +26,6 @@ truncate table conf_counterpart_evaluate;
 truncate table conf_document;
 truncate table conf_file;
 truncate table conf_fulfil_template;
-truncate table conf_project;
 truncate table conf_qualification;
 truncate table conf_seal;
 truncate table conf_signing_subject;
