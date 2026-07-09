@@ -10,5 +10,6 @@
   <packaging>pom</packaging>
   <modules>
   	<module>zxcm-excel</module>
+  	<module>zxcm-syncData</module>
   </modules>
 </project>

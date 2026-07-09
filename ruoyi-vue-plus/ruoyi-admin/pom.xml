@@ -78,6 +78,11 @@
 			<artifactId>zxcm-workflow</artifactId>
 			<version>${zxcm.version}</version>
 		</dependency>
+		<dependency>
+			<groupId>com.zhaoxinms</groupId>
+			<artifactId>zxcm-syncData</artifactId>
+			<version>${zxcm.version}</version>
+		</dependency>
 
 		<!-- excel工具 -->
 		<dependency>

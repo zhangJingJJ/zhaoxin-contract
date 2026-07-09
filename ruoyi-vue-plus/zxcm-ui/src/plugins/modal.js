@@ -1,4 +1,5 @@
 import { Message, MessageBox, Notification, Loading } from 'element-ui'
+import { normalizeUserMessage } from '@/utils/userMessage'
 
 let loadingInstance;
 
@@ -9,7 +10,7 @@ export default {
   },
   // 错误消息
   msgError(content) {
-    Message.error(content)
+    Message.error(normalizeUserMessage(content))
   },
   // 成功消息
   msgSuccess(content) {
@@ -25,7 +26,7 @@ export default {
   },
   // 错误提示
   alertError(content) {
-    MessageBox.alert(content, "系统提示", { type: 'error' })
+    MessageBox.alert(normalizeUserMessage(content), "系统提示", { type: 'error' })
   },
   // 成功提示
   alertSuccess(content) {
@@ -41,7 +42,7 @@ export default {
   },
   // 错误通知
   notifyError(content) {
-    Notification.error(content);
+    Notification.error(normalizeUserMessage(content));
   },
   // 成功通知
   notifySuccess(content) {

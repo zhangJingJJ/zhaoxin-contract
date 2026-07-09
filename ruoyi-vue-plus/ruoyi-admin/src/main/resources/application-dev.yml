@@ -58,15 +58,15 @@ onlineEditor: onlyoffice
 # OnlyOffice 文档服务器配置
 onlyoffice:
   # OnlyOffice Document Server 访问地址
-  domain: http://localhost
+  domain: http://192.168.0.100
   # 访问端口
   port: 8081
   # 回调地址：OnlyOffice 服务器需能访问到本系统，格式 http(s)://<本系统地址>/onlyofficeCallback
-  callbackUrl: http://localhost:8080/onlyofficeCallback
+  callbackUrl: http://192.168.0.10:8080/onlyofficeCallback
   # JWT 密钥：必须与 OnlyOffice 服务端 local.json 中的 secret 一致（生产环境务必修改）
-  secret: please-change-this-secret
+  secret: zxcm
   # 插件配置地址（可选）
-  plugin: http://localhost:8081/plugin/html/config.json
+  plugin: http://192.168.0.100:8081/plugin/html/config.json
   # 编辑器 Logo（可选）
   logo:
   logoEmbedded:

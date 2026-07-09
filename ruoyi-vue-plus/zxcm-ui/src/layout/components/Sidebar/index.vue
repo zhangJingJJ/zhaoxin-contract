@@ -82,7 +82,7 @@ export default {
   mounted() {
     this.getTipCount();
 
-    //在发起合同、合同审批（完成、转办等各种情况）、用印完成、上传双章、协同完成、资质审核、修订完成、复核完成、编辑续约状态、续约完成通知重新查询待办
+    //在发起合同、合同审批（完成、转办等各种情况）、用印完成、上传双章、协同完成、修订完成、复核完成、编辑续约状态、续约完成通知重新查询待办
     this.$EventBus.$on("updateTipCount", (data) => {
       this.getTipCount();
     });
@@ -265,11 +265,6 @@ export default {
               if (citem.path === "contractAuditForm") {
                 citem.meta.showNum = this.tipCount.myAuditCount;
                 total = total + this.tipCount.myAuditCount;
-              }
-              //资质借阅审批
-              if (citem.path === "qualificationApplyNotes") {
-                citem.meta.showNum = this.tipCount.qualificationAuditCount;
-                total = total + this.tipCount.qualificationAuditCount;
               }
               //待办任务
               if (citem.path === "fulfilTask") {

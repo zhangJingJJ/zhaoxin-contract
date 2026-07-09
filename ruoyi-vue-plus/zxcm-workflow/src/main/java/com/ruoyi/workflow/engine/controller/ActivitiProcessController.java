@@ -689,7 +689,6 @@ public class ActivitiProcessController extends WorkflowBaseController {
 		map.put("tasks", result);
 		map.put("applyUser", user);
 		map.put("applyDept", dept);
-		map.put("projectName", form.getProjectName());
 		map.put("contractTypes", buffer1.substring(0, buffer1.length() - 1));
 		map.put("currency", currency);
 		return R.ok(map);

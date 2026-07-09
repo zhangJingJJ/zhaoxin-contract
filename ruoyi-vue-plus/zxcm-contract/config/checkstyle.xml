@@ -5,7 +5,7 @@
     <!-- 官方主页：https://checkstyle.sourceforge.io -->
     <!--排除不需要扫描的路径-->
     <module name="SuppressionFilter">
-        <property name="file" value="D:\git\ZXCMStandard\ruoyi-vue-plus\zxcm-contract\config\suppressions.xml"/>
+        <property name="file" value="${config_loc}/suppressions.xml" default="suppressions.xml"/>
     </module>
     <!-- 检查文件是否以一个空行结束 -->
     <module name="NewlineAtEndOfFile"/>
@@ -84,7 +84,7 @@
         <!-- 方法名  ^[a-z][a-zA-Z0-9]*$-->
         <module name="MethodName"/>
         <!-- 方法的参数命名 ^[a-z][a-zA-Z0-9]*$-->
-        <module name="ParameterName "/>
+        <module name="ParameterName"/>
         <!-- 非static型变量  ^[a-z][a-zA-Z0-9]*$-->
         <module name="MemberName"/>
         <!-- 常量(static , final 字段)  ^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$-->
@@ -317,8 +317,5 @@
         <module name="UncommentedMain">
             <property name="excludedClasses" value=".*[Application,Test]$"/>
         </module>
-        <!-- 检查并确保所有的常量中的L都是大写的。也就是在常量中没有使用”l”而是用的”L”，比如long型常
-            量，都要以”L”结尾。这与Sun编码规范 3.10.1 相一致。小写的字母l 跟数字1 太象了 -->
-        <module name="UpperEll"/>
     </module>
 </module>

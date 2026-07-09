@@ -52,10 +52,6 @@
         <template slot="label">营业期限</template>
         {{ parseTime(form.fromTime, "{y}-{m}-{d}") }} - {{ parseTime(form.toTime, "{y}-{m}-{d}") }}{{ form.toTime?"":"无固定期限" }}
       </el-descriptions-item>
-      <!--      <el-descriptions-item>-->
-      <!--        <template slot="label">纳税人资质</template>-->
-      <!--        {{form.fromTime}}-->
-      <!--      </el-descriptions-item>-->
       <el-descriptions-item>
         <template slot="label">核准日期</template>
         {{ form.approvedTime }}

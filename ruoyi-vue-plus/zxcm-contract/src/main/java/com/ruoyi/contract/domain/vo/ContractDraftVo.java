@@ -229,21 +229,6 @@ public class ContractDraftVo {
     private Date contractArchivesTime;
 
     /**
-     * 所属项目id
-     */
-    @ApiModelProperty("所属项目id")
-    private String projectId;
-    /**
-     * 所属项目
-     */
-    @ApiModelProperty("所属项目")
-    private String projectName;
-    /**
-     * 所属项目编号
-     */
-    @ApiModelProperty("所属项目编号")
-    private String projectCode;
-    /**
      * 拟稿人
      */
     @ApiModelProperty("拟稿人")
@@ -355,17 +340,6 @@ public class ContractDraftVo {
     @ApiModelProperty("截止时间")
     private Date endTime;
     /**
-     * 扩展表单配置
-     */
-    @ApiModelProperty("扩展表单配置")
-    private String extForm;
-    /**
-     * 扩展表单字段
-     */
-    @ApiModelProperty("扩展表单字段")
-    private String extData;
-
-    /**
      * 变更单id
      */
     @ApiModelProperty("变更单id")
@@ -431,20 +405,10 @@ public class ContractDraftVo {
     @ApiModelProperty("是否是模板合同")
     private String isTemplate;
     /**
-     * 项目经理
-     */
-    @ApiModelProperty("项目经理")
-    private String projectManager;
-    /**
      * 账期
      */
     @ApiModelProperty("账期")
     private String moneyPeriod;
-    /**
-     * 公司资质
-     */
-    @ApiModelProperty("公司资质")
-    private String certificateType;
     /**
      * 是否续约
      */

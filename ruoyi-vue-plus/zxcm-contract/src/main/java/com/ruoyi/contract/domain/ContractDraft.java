@@ -291,15 +291,6 @@ public class ContractDraft extends BaseEntity {
      */
     private String inouttype;
     /**
-     * 扩展表单配置
-     */
-    private String extForm;
-    /**
-     * 扩展表单字段
-     */
-    private String extData;
-
-    /**
      * 变更单id
      */
     private Long changeId;
@@ -343,11 +334,6 @@ public class ContractDraft extends BaseEntity {
      * 合同作废原因
      */
     private String contractCancelRemark;
-
-    /**
-     * 资质类型
-     */
-    private String certificateType;
 
     /**
      * 是否是模板合同

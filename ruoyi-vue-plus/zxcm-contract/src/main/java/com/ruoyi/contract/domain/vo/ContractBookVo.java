@@ -255,15 +255,6 @@ public class ContractBookVo {
      */
     private Date endTime;
     /**
-     * 扩展表单配置
-     */
-    private String extForm;
-    /**
-     * 扩展表单字段
-     */
-    private String extData;
-
-    /**
      * 是否续签
      */
     private String renewal;
@@ -325,10 +316,6 @@ public class ContractBookVo {
      * 账期
      */
     private String moneyPeriod; 
-    /**
-     * 公司资质
-     */
-    private String certificateType;
     /**
      * 续约条款
      */

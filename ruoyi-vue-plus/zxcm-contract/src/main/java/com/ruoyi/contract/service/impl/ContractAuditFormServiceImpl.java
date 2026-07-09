@@ -85,7 +85,6 @@ public class ContractAuditFormServiceImpl implements IContractAuditFormService {
         lqw.eq(StringUtils.isNotBlank(bo.getCurrency()), ContractAuditForm::getCurrency, bo.getCurrency());
         lqw.eq(bo.getAmount() != null, ContractAuditForm::getAmount, bo.getAmount());
         lqw.eq(StringUtils.isNotBlank(bo.getInouttype()), ContractAuditForm::getInouttype, bo.getInouttype());
-        lqw.like(StringUtils.isNotBlank(bo.getProjectName()), ContractAuditForm::getProjectName, bo.getProjectName());
         lqw.eq(bo.getEffectiveTime() != null, ContractAuditForm::getEffectiveTime, bo.getEffectiveTime());
         lqw.eq(bo.getEndTime() != null, ContractAuditForm::getEndTime, bo.getEndTime());
         lqw.eq(StringUtils.isNotBlank(bo.getStampOrder()), ContractAuditForm::getStampOrder, bo.getStampOrder());

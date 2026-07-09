@@ -111,13 +111,6 @@ public class ContractAuditFormVo {
     private String inouttype;
 
     /**
-     * 所属项目
-     */
-    @ExcelProperty(value = "所属项目")
-    @ApiModelProperty("所属项目")
-    private Long projectId;
-
-    /**
      * 生效时间
      */
     @ExcelProperty(value = "生效时间")
@@ -153,20 +146,6 @@ public class ContractAuditFormVo {
     @ExcelProperty(value = "备注")
     @ApiModelProperty("备注")
     private String remarks;
-
-    /**
-     * 扩展表单配置
-     */
-    @ExcelProperty(value = "扩展表单配置")
-    @ApiModelProperty("扩展表单配置")
-    private String extForm;
-
-    /**
-     * 扩展表单字段
-     */
-    @ExcelProperty(value = "扩展表单字段")
-    @ApiModelProperty("扩展表单字段")
-    private String extData;
 
     /**
      * 申请人
@@ -255,25 +234,9 @@ public class ContractAuditFormVo {
      */
     private String isTemplate; 
     /**
-     * 合同项目名
-     */
-    private String projectName; 
-    /**
-     * 项目经理
-     */
-    private String projectManager; 
-    /**
-     * 项目编号
-     */
-    private String projectCode; 
-    /**
      * 账期
      */
     private String moneyPeriod; 
-    /**
-     * 公司资质
-     */
-    private String certificateType;
     /**
      * 是否续约
      */
@@ -297,18 +260,6 @@ public class ContractAuditFormVo {
      * 修订中的文件json
      */
     private String modifyFiles;
-    /**
-     * 申请资质详情
-     */
-    private String qualificationsArray;
-    /**
-     * 资质申请天数
-     */
-    private String qualificationApplyDays;
-    /**
-     * 预计资质归还时间
-     */
-    private Date qualificationBackPreTime; 
     /**
      * 结束时间类型，有固定期限和无固定期限
      */

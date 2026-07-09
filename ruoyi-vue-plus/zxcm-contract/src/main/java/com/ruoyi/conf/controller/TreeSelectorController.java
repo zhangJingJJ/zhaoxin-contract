@@ -32,7 +32,6 @@ import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.ruoyi.common.core.domain.R;
 import com.ruoyi.common.core.domain.entity.SysDept;
 import com.ruoyi.common.core.domain.entity.SysRole;
-import com.ruoyi.common.core.domain.model.LoginUser;
 import com.ruoyi.common.exception.ServiceException;
 import com.ruoyi.common.helper.LoginHelper;
 import com.ruoyi.conf.domain.TSigningSubject;
@@ -144,14 +143,23 @@ public class TreeSelectorController {
 	 */
 	@GetMapping("/getMyDept")
 	public R<List<SysDept>> getMyDept() {
-		LoginUser user = LoginHelper.getLoginUser();
-		Long[] depts = user.getDeptIds();
+		QueryWrapper<SysUserDeptVo> wrapper = new QueryWrapper<>();
+		wrapper.eq("u.user_id", LoginHelper.getUserId());
+		List<SysUserDeptVo> depts = sysUserDeptMapper.getListJoinUser(wrapper);
 		Map<String, SysDept> deptMap = new HashMap<String, SysDept>();
 		List<SysDept> myDept = new ArrayList<SysDept>();
-		for (Long id : depts) {
+		if (depts == null || depts.isEmpty()) {
+			return R.ok(myDept);
+		}
+		for (SysUserDeptVo userDept : depts) {
+			Long id = userDept.getDeptId();
+			if (id == null) {
+				continue;
+			}
 			try {
 				SysDept dept = deptService.selectParentDeptByType(id, "dept");
-				if (!deptMap.containsKey(dept.getDeptId().toString())) {
+				if (dept != null && "dept".equals(dept.getDeptType())
+						&& !deptMap.containsKey(dept.getDeptId().toString())) {
 					myDept.add(dept);
 					deptMap.put(dept.getDeptId().toString(), dept);
 				}

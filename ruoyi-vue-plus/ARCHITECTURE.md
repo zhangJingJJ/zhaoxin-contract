@@ -17,6 +17,7 @@
 | 数据 | MySQL 8、Redis（会话/锁/限流） |
 | 前端 | Vue 2.6 + Element UI 2.15（`zxcm-ui`） |
 | 在线编辑 | OnlyOffice（推荐）、WPS（旧接口，仅参考） |
+| 企业通讯 | 钉钉开放平台 / JustAuth（组织与用户同步，可选 OAuth / 消息推送） |
 | 调度 | XXL-JOB |
 | 文档处理 | docx4j、iText、Apache POI、EasyPOI |
 | 部署 | Docker + Docker Compose |
@@ -37,7 +38,8 @@ ruoyi-vue-plus (root, pom)
 ├── zxcm-workflow          合同工作流（Activiti 引擎 + 流程设计器）
 ├── zxcm-notify            消息通知（邮件 / 短信 / 系统消息）
 └── zxcm-third
-    └── zxcm-excel         Excel/Word 导入导出（EasyPOI 衍生）
+    ├── zxcm-excel         Excel/Word 导入导出（EasyPOI 衍生）
+    └── zxcm-syncData      钉钉组织架构 / 用户同步、第三方账号映射
 前端：zxcm-ui（独立 Vue 2 工程）
 ```
 
@@ -64,6 +66,7 @@ ruoyi-vue-plus (root, pom)
 - **事件驱动状态机**：合同状态变更通过 Spring 事件（`ContractEvent`）解耦发布/订阅。
 - **多租户**：`ruoyi-tenant` 提供租户隔离，计划任务按租户循环执行。
 - **相对方资信核查**：`TycController`（`/conf/tyc/*`）对接天眼查开放接口，录入相对方时自动带出工商基本信息并按需拉取风险信息（被执行/失信/违法等），落库缓存（10 天内复用，`forceUpdate` 可强刷）并给相对方打信用标记；默认关闭、token 占位、内置 `demoMode` 演示开关。
+- **钉钉组织与用户同步**：`zxcm-third/zxcm-syncData` 对接钉钉通讯录，同步部门、用户与第三方账号映射；用户管理页提供"同步钉钉"入口，定时任务 handler 为 `syncDing`。
 - **计划任务**：XXL-JOB 执行器（`XxlJobConfig`，`@ConditionalOnProperty xxl.job.enabled`），内置 `archiveReturnHandler`（档案归还）、`errorMsgScheduleHandler`（日志清理）。
 
 ## 请求主链路

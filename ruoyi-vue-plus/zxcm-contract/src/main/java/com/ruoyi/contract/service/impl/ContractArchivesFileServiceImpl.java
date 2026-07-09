@@ -401,18 +401,12 @@ public class ContractArchivesFileServiceImpl implements IContractArchivesFileSer
         String sql2 = "update contract_seal set del_flag='2' where CONTRACT_DRAFT_ID in (" + idsStr + ")";
         String sql3 = "update CONTRACT_SEAL_NOTES set del_flag='2' where CONTRACT_DRAFT_ID in (" + idsStr + ")";
 
-        // 隐藏资质记录
-        String sql4 = "update contract_certificate set del_flag='2' where CONTRACT_DRAFT_ID in (" + idsStr + ")";
-        String sql5 = "update contract_certificate_notes set del_flag='2' where CONTRACT_DRAFT_ID in (" + idsStr + ")";
-
         // 隐藏复核记录
-        String sql6 = "update contract_review set del_flag='2' where CONTRACT_DRAFT_ID in (" + idsStr + ")";
+        String sql4 = "update contract_review set del_flag='2' where CONTRACT_DRAFT_ID in (" + idsStr + ")";
         this.confArchiveMapper.runSql(sql1);
         this.confArchiveMapper.runSql(sql2);
         this.confArchiveMapper.runSql(sql3);
         this.confArchiveMapper.runSql(sql4);
-        this.confArchiveMapper.runSql(sql5);
-        this.confArchiveMapper.runSql(sql6);
 
     }
 
@@ -447,18 +441,12 @@ public class ContractArchivesFileServiceImpl implements IContractArchivesFileSer
         String sql2 = "update contract_seal set del_flag='0' where CONTRACT_DRAFT_ID in (" + idsStr + ")";
         String sql3 = "update CONTRACT_SEAL_NOTES set del_flag='0' where CONTRACT_DRAFT_ID in (" + idsStr + ")";
 
-        // 隐藏资质记录
-        String sql4 = "update contract_certificate set del_flag='0' where CONTRACT_DRAFT_ID in (" + idsStr + ")";
-        String sql5 = "update contract_certificate_notes set del_flag='0' where CONTRACT_DRAFT_ID in (" + idsStr + ")";
-
         // 隐藏复核记录
-        String sql6 = "update contract_review set del_flag='0' where CONTRACT_DRAFT_ID in (" + idsStr + ")";
+        String sql4 = "update contract_review set del_flag='0' where CONTRACT_DRAFT_ID in (" + idsStr + ")";
         this.confArchiveMapper.runSql(sql1);
         this.confArchiveMapper.runSql(sql2);
         this.confArchiveMapper.runSql(sql3);
         this.confArchiveMapper.runSql(sql4);
-        this.confArchiveMapper.runSql(sql5);
-        this.confArchiveMapper.runSql(sql6);
     }
 
     @EventListener

@@ -5,6 +5,8 @@
 **Zhaoxin Contract Management System — Open Source Edition**
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/zhaoxinms/zxcm-contract/actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![CodeQL](https://github.com/zhaoxinms/zxcm-contract/actions/workflows/codeql.yml/badge.svg)](../../actions/workflows/codeql.yml)
 [![Java](https://img.shields.io/badge/Java-11-orange.svg)](https://www.oracle.com/java/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.6.x-brightgreen.svg)](https://spring.io/projects/spring-boot)
 [![Vue](https://img.shields.io/badge/Vue-2.6-42b883.svg)](https://v2.vuejs.org/)
@@ -73,6 +75,7 @@
 | 在线编辑 | OnlyOffice / WPS | 合同文档在线编辑、多人协同 |
 | 文件存储 | 本地文件系统 | |
 | 前端框架（PC） | Vue 2.6 + Element UI 2.15 | `zxcm-ui` 模块 |
+| 企业通讯 | 钉钉开放平台 / JustAuth | 钉钉组织架构与用户同步，可选 OAuth 登录、消息推送 |
 | 部署 | Docker + Compose | 容器化部署 |
 
 > 本系统基于优秀的开源框架 [RuoYi-Vue-Plus](https://gitee.com/JavaLionLi/RuoYi-Vue-Plus)（MIT 协议）二次开发，在此致谢。
@@ -91,7 +94,7 @@
 
 - **🔄 合同全生命周期流程（基于 Activiti 工作流）**
   内置自研流程引擎与设计器，支持起草 → 审批 → 用印（盖章/上传双章）→ 履行的完整闭环流转，并通过领域事件（`ContractEvent`）驱动状态扭转、记录全程节点日志。
-  > ℹ️ 说明：商业版还包含复核、变更、履约、资质借阅、合同借阅归档、历史合同导入、合同交接等扩展环节；**开源版聚焦"起草 → 审批 → 用印 → 履行"核心闭环**，上述扩展环节的前后端未包含在本仓库。
+  > ℹ️ 说明：商业版还包含复核、变更、履约、合同借阅归档、历史合同导入、合同交接等扩展环节；**开源版聚焦"起草 → 审批 → 用印 → 履行"核心闭环**，上述扩展环节的前后端未包含在本仓库。
 
 - **🔢 合同编号规则引擎**
   可视化配置编号规则（前缀、日期、按主体/类型/年月维度的独立流水、自动重置），规则解释执行 + 同步事务保证并发下编号唯一，业务零代码适配任意编号规范。
@@ -108,6 +111,9 @@
 
 - **📨 多渠道通知**
   邮件 + 短信（sms4j）通知，覆盖审批、到期等关键节点提醒。
+
+- **🏢 钉钉组织与用户同步**
+  保留 `zxcm-third/zxcm-syncData` 模块，支持从钉钉通讯录同步部门、用户和第三方账号映射到系统用户；用户管理页在开启钉钉配置后显示"同步钉钉"入口，可选配钉钉 OAuth 登录与消息推送。
 
 ## 🚀 最新版本（2.x）架构 —— 全新 AI 解决方案
 
@@ -157,7 +163,8 @@ ruoyi-vue-plus (root)
 ├── zxcm-workflow          # 合同工作流（基于 Activiti）
 ├── zxcm-notify            # 消息通知（邮件、短信）
 ├── zxcm-third             # 第三方能力
-│   └── zxcm-excel         # Excel/Word 导入导出
+│   ├── zxcm-excel         # Excel/Word 导入导出
+│   └── zxcm-syncData      # 钉钉组织架构 / 用户同步、第三方账号映射
 └── zxcm-ui                # PC 前端（Vue 2 + Element UI）
 ```
 
@@ -180,6 +187,7 @@ ruoyi-vue-plus (root)
 | `zxcm-workflow` | 合同工作流（基于 Activiti，审批/用印/变更） |
 | `zxcm-notify` | 消息通知（邮件、短信） |
 | `zxcm-third/zxcm-excel` | Excel / Word 导入导出 |
+| `zxcm-third/zxcm-syncData` | 钉钉组织架构 / 用户同步、第三方账号映射 |
 
 ### 前端
 
@@ -277,7 +285,11 @@ npm run dev
 
 ## 开源协议
 
-本项目基于 [MIT 协议](LICENSE) 开源。
+本项目基于 [MIT 协议](LICENSE) 开源，允许商业使用、修改、分发、再许可和销售软件副本。
+
+任何副本或实质部分必须保留 [LICENSE](LICENSE)、[NOTICE.md](NOTICE.md)、源代码/文档/界面中已有的版权与归属标记，包括“肇新合同管理系统”“山西肇新科技有限公司”版权声明以及 RuoYi-Vue-Plus 来源声明。
+
+MIT 协议不授予商标或品牌背书权，未经书面许可，不得使用“肇新”“肇新合同管理系统”“山西肇新科技有限公司”等名称或标识暗示官方授权、认证、合作或背书。
 
 ```
 Copyright (c) 2021-2026 山西肇新科技有限公司 (Shanxi Zhaoxin Technology Co., Ltd.)

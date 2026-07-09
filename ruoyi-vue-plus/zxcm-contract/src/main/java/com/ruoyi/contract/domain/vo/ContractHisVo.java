@@ -300,15 +300,6 @@ public class ContractHisVo {
      * 截止时间
      */
     private Date endTime;
-    /**
-     * 扩展表单配置
-     */
-    private String extForm;
-    /**
-     * 扩展表单字段
-     */
-    private String extData;
-
     private Long changeId;
 
     private Long auditId;

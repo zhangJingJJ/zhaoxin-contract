@@ -133,11 +133,10 @@ function mixinMethod ( type ) {
             if(!valid) return
             if (!isTableValid) return
             this.$notify({
-              title: '表单数据',
-              message: '请在控制台中查看数据输出',
+              title: '表单校验',
+              message: '表单校验通过，请补充提交逻辑',
               position: 'bottom-right'
             });
-            console.log('表单数据', this.formData)
             // TODO 提交表单
           })
         },`,

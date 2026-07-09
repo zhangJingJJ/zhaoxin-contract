@@ -60,6 +60,10 @@ import jodd.util.StringUtil;
 @Service
 @Slf4j
 public class FlowAuditService {
+    private static final String NEXT_APPROVER_CONFIG_MESSAGE = "找不到下一位审批人，审批暂时无法继续。请联系管理员检查流程审批节点、岗位成员或部门负责人配置。";
+    private static final String WORKFLOW_START_FAIL_MESSAGE = "发起审批失败，请稍后重试；如果仍然失败，请联系管理员检查流程配置。";
+    private static final String WORKFLOW_HANDLE_FAIL_MESSAGE = "审批处理失败，请稍后重试；如果仍然失败，请联系管理员检查流程配置。";
+
     @Autowired
     private IProcessService processService;
     @Autowired
@@ -99,7 +103,6 @@ public class FlowAuditService {
             variables.put("收支类型", event.getForm().getInouttype()); // 收支类型
             variables.put("合同金额", event.getForm().getAmount()); // 合同金额
             variables.put("币种", event.getForm().getCurrency()); // 币种
-            // variables.put("所属项目", event.getForm().getProjectId()); //所属项目
             variables.put("生效时间", event.getForm().getEffectiveTime()); // 生效时间
             variables.put("截止时间", event.getForm().getEndTime()); // 截止时间
             variables.put("印章类型", event.getForm().getStampType()); // 印章类型
@@ -145,14 +148,6 @@ public class FlowAuditService {
                 }
             }
 
-            // 注入扩展字段
-            String extData = event.getForm().getExtData();
-            if (StringUtils.isNotEmpty(extData)) {
-                JSONObject object = JSONUtil.parseObj(extData);
-                for (String s : object.keySet()) {
-                    variables.put(s, object.getStr(s));
-                }
-            }
             // flowUtil.validateFlow(event.getForm().getInstanceDefKey(), variables);
             try {
                 ProcessInstance instance = processService.submitApply(event.getForm().getId(),
@@ -168,14 +163,14 @@ public class FlowAuditService {
                 asyncUpdateService.updateAuditTaskInfo(tasks);;
             } catch (ActivitiException ae) {
                 if (StringUtils.isNotEmpty(ae.getMessage()) && ae.getMessage().contains("Unknown property")) {
-                    throw new ServiceException("获取下一个审批人数据出错，请检查流程或者用户岗位配置信息");
+                    throw new ServiceException(NEXT_APPROVER_CONFIG_MESSAGE);
                 }
-                throw new ServiceException("流程处理失败");
+                throw new ServiceException(WORKFLOW_HANDLE_FAIL_MESSAGE);
             } catch (ServiceException e) {
                 throw new ServiceException(e.getMessage());
             } catch (Exception e) {
                 log.error("发起流程失败", e);
-                throw new ServiceException("发起流程失败");
+                throw new ServiceException(WORKFLOW_START_FAIL_MESSAGE);
             }
         }
     }

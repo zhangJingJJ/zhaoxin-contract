@@ -64,6 +64,43 @@ public class SysDeptServiceImpl implements ISysDeptService {
     private final SysRoleMapper roleMapper;
     private final SysUserMapper userMapper;
     private final SysUserDeptMapper sysUserDeptMapper;
+    private static final String DEPT_MAINTENANCE_GUIDE = "请联系管理员在【人员组织管理 > 部门管理】中检查部门类型、层级和负责人。";
+
+    private String getDeptTypeName(String type) {
+        if ("company".equals(type)) {
+            return "公司";
+        }
+        if ("dept".equals(type)) {
+            return "部门";
+        }
+        if ("childDept".equals(type)) {
+            return "子部门";
+        }
+        return "指定类型的部门";
+    }
+
+    private ServiceException missingParentDeptException(SysDept dept, String type) {
+        String deptName = dept == null || StringUtils.isEmpty(dept.getDeptName()) ? "当前组织" : "“" + dept.getDeptName() + "”";
+        return new ServiceException("未找到" + deptName + "对应的" + getDeptTypeName(type) + "，审批暂时无法提交。" + DEPT_MAINTENANCE_GUIDE);
+    }
+
+    private SysUser getAvailableLeader(SysDept dept, String orgTypeName) {
+        if (dept == null) {
+            throw new ServiceException("未找到发起人所属组织，审批暂时无法提交。" + DEPT_MAINTENANCE_GUIDE);
+        }
+        String deptName = StringUtils.isEmpty(dept.getDeptName()) ? orgTypeName : "“" + dept.getDeptName() + "”";
+        if (StringUtils.isEmpty(dept.getLeader())) {
+            throw new ServiceException(deptName + "还没有设置负责人，审批暂时无法提交。" + DEPT_MAINTENANCE_GUIDE);
+        }
+        SysUser user = this.userMapper.selectById(dept.getLeader());
+        if (user == null) {
+            throw new ServiceException(deptName + "设置的负责人账号不存在，审批暂时无法提交。请联系管理员重新选择负责人。");
+        }
+        if ("1".equals(user.getStatus())) {
+            throw new ServiceException(deptName + "的负责人账号已停用，审批暂时无法提交。请联系管理员更换为有效负责人。");
+        }
+        return user;
+    }
 
     /**
      * 查询部门管理数据
@@ -124,7 +161,10 @@ public class SysDeptServiceImpl implements ISysDeptService {
     @Override
     public SysDept selectParentDeptByType(Long deptId, String type) {
         SysDept dept = this.baseMapper.selectById(deptId);
-        if(dept.getDeptType().equals(type)) {
+        if (dept == null) {
+            throw missingParentDeptException(null, type);
+        }
+        if(type != null && type.equals(dept.getDeptType())) {
             return dept;
         } else {
             SysDept searchDept = new SysDept();
@@ -144,7 +184,7 @@ public class SysDeptServiceImpl implements ISysDeptService {
             }
             
             if(myDept == null) {
-                throw new ServiceException("查找用户的直属部门，类型是"+type+"的部门失败");
+                throw missingParentDeptException(dept, type);
             } else {
                 return myDept;
             }
@@ -327,54 +367,35 @@ public class SysDeptServiceImpl implements ISysDeptService {
      */
     @Override
     public SysUser getDeptLeader(String deptId) {
-    	SysDept dept = this.baseMapper.selectById(deptId);
-    	if(dept.getDeptType().equals("dept")) {
-    		if(StringUtils.isEmpty(dept.getLeader())) {
-    			throw new ServiceException("部门'"+dept.getDeptName()+"'未指定负责人");
-    		} else {
-    			SysUser user = this.userMapper.selectById(dept.getLeader());
-    			if(user == null) {
-    				throw new ServiceException("部门'"+dept.getDeptName()+"'的负责人数据异常");
-    			}else if(user.getStatus().equals("1")) {
-    				throw new ServiceException("部门'"+dept.getDeptName()+"'的负责人已被禁用");
-    			} else {
-    				return user;
-    			}
-    		}
-    	} else {
-    		SysDept searchDept = new SysDept();
-    		searchDept.setStatus("0");
-    		searchDept.setDeptType("dept");
-    		List<SysDept> deptTypeDept = this.selectDeptList(searchDept);
-    		Map<Long, SysDept> deptTypeMap = deptTypeDept.stream().collect(Collectors.toMap(SysDept::getDeptId, SysDept -> SysDept));
-    		
-    		String[] parents = dept.getAncestors().split(",");
-    		//逆序查找第一个部门
-    		SysDept myDept = null;
-    		for (int i=(parents.length-1);i>0;i--) {
-    			if(deptTypeMap.containsKey(Long.valueOf(parents[i]))) {
-    				myDept = deptTypeMap.get(Long.valueOf(parents[i]));
-    				break;
-    			}
-    		}
-    		
-    		if(myDept == null) {
-    			throw new ServiceException("该用户不归属于任何部门，无法发起审批");
-    		} else {
-    			if(StringUtils.isEmpty(myDept.getLeader())) {
-        			throw new ServiceException("部门'"+myDept.getDeptName()+"'未指定负责人");
-        		} else {
-        			SysUser user = this.userMapper.selectById(myDept.getLeader());
-        			if(user == null) {
-        				throw new ServiceException("部门'"+myDept.getDeptName()+"'的负责人数据异常");
-        			}else if(user.getStatus().equals("1")) {
-        				throw new ServiceException("部门'"+myDept.getDeptName()+"'的负责人已被禁用");
-        			} else {
-        				return user;
-        			}
-        		}
-    		}
-    	}
+        SysDept dept = this.baseMapper.selectById(deptId);
+        if (dept == null) {
+            throw new ServiceException("未找到发起人所属部门，审批暂时无法提交。" + DEPT_MAINTENANCE_GUIDE);
+        }
+        if("dept".equals(dept.getDeptType())) {
+            return getAvailableLeader(dept, "部门");
+        } else {
+            SysDept searchDept = new SysDept();
+            searchDept.setStatus("0");
+            searchDept.setDeptType("dept");
+            List<SysDept> deptTypeDept = this.selectDeptList(searchDept);
+            Map<Long, SysDept> deptTypeMap = deptTypeDept.stream().collect(Collectors.toMap(SysDept::getDeptId, SysDept -> SysDept));
+
+            String[] parents = dept.getAncestors().split(",");
+            //逆序查找第一个部门
+            SysDept myDept = null;
+            for (int i=(parents.length-1);i>0;i--) {
+                if(deptTypeMap.containsKey(Long.valueOf(parents[i]))) {
+                    myDept = deptTypeMap.get(Long.valueOf(parents[i]));
+                    break;
+                }
+            }
+
+            if(myDept == null) {
+                throw missingParentDeptException(dept, "dept");
+            } else {
+                return getAvailableLeader(myDept, "部门");
+            }
+        }
     }
     
     /**
@@ -383,19 +404,11 @@ public class SysDeptServiceImpl implements ISysDeptService {
     @Override
     public SysUser getCompanyLeader(String deptId) {
         SysDept dept = this.baseMapper.selectById(deptId);
-        if(dept.getDeptType().equals("company")) {
-            if(StringUtils.isEmpty(dept.getLeader())) {
-                throw new ServiceException("部门'"+dept.getDeptName()+"'未指定负责人");
-            } else {
-                SysUser user = this.userMapper.selectById(dept.getLeader());
-                if(user == null) {
-                    throw new ServiceException("部门'"+dept.getDeptName()+"'的负责人数据异常");
-                }else if(user.getStatus().equals("1")) {
-                    throw new ServiceException("部门'"+dept.getDeptName()+"'的负责人已被禁用");
-                } else {
-                    return user;
-                }
-            }
+        if (dept == null) {
+            throw new ServiceException("未找到发起人所属公司，审批暂时无法提交。" + DEPT_MAINTENANCE_GUIDE);
+        }
+        if("company".equals(dept.getDeptType())) {
+            return getAvailableLeader(dept, "公司");
         } else {
             SysDept searchDept = new SysDept();
             searchDept.setStatus("0");
@@ -414,20 +427,9 @@ public class SysDeptServiceImpl implements ISysDeptService {
             }
             
             if(myDept == null) {
-                throw new ServiceException("该用户不归属于任何公司，无法发起审批");
+                throw missingParentDeptException(dept, "company");
             } else {
-                if(StringUtils.isEmpty(myDept.getLeader())) {
-                    throw new ServiceException("公司'"+myDept.getDeptName()+"'未指定负责人");
-                } else {
-                    SysUser user = this.userMapper.selectById(myDept.getLeader());
-                    if(user == null) {
-                        throw new ServiceException("公司'"+myDept.getDeptName()+"'的负责人数据异常");
-                    }else if(user.getStatus().equals("1")) {
-                        throw new ServiceException("公司'"+myDept.getDeptName()+"'的负责人已被禁用");
-                    } else {
-                        return user;
-                    }
-                }
+                return getAvailableLeader(myDept, "公司");
             }
         }
     }

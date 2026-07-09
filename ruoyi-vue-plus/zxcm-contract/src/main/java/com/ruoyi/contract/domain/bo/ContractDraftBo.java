@@ -155,24 +155,6 @@ public class ContractDraftBo extends BaseEntity {
     private String currentReviewerId;
 
     /**
-     * 所属项目id
-     */
-    @ApiModelProperty(value = "所属项目id", required = true)
-    private String projectId;
-
-    /**
-     * 所属项目
-     */
-    @ApiModelProperty(value = "所属项目", required = true)
-    private String projectName;
-
-    /**
-     * 所属项目编号
-     */
-    @ApiModelProperty(value = "所属项目编号", required = true)
-    private String projectCode;
-
-    /**
      * 文件组id
      */
     @ApiModelProperty(value = "文件组id", required = true)
@@ -281,20 +263,10 @@ public class ContractDraftBo extends BaseEntity {
     @ApiModelProperty(value = "是否是模板合同")
     private String isTemplate;
     /**
-     * 项目经理
-     */
-    @ApiModelProperty(value = "项目经理")
-    private String projectManager;
-    /**
      * 账期
      */
     @ApiModelProperty(value = "账期")
     private String moneyPeriod; // 账期
-    /**
-     * 公司资质
-     */
-    @ApiModelProperty(value = "公司资质")
-    private String certificateType;// 公司资质
     /**
      * 是否续约
      */

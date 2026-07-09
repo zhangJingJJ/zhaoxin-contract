@@ -751,8 +751,7 @@ export default {
       this.form = {
         id: undefined,
         contractName: undefined,
-        contractType: undefined,
-        projectId: undefined
+        contractType: undefined
       }
       this.selectedFiles = []
       this.resetForm('form')
@@ -785,7 +784,7 @@ export default {
     handleSeal(row) {
       const auditId = row.auditId
       this.sealOpen = true
-      this.title = '用印&资质申请详情'
+      this.title = '用印申请详情'
       this.auditId = row.auditId
       this.openId = row.id
       this.sealList = []

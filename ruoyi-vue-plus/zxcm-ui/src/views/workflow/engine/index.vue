@@ -139,14 +139,7 @@ export default {
           method: 'put',
           data: param
         }).then(res => {
-          this.$message({
-            message: res.msg,
-            type: 'success',
-            duration: 1000,
-            onClose: () => {
-              this.$emit('refresh', true)
-            }
-          })
+          this.showSaveSuccess(res.msg)
         })
       } else {
         request({
@@ -165,6 +158,16 @@ export default {
         })
       }
       // console.log('配置数据', param);
+    },
+    showSaveSuccess(message) {
+      this.$message({
+        message,
+        type: 'success',
+        duration: 1000,
+        onClose: () => {
+          this.$emit('refresh', true)
+        }
+      })
     },
     close() {
       this.$emit('refresh', true)

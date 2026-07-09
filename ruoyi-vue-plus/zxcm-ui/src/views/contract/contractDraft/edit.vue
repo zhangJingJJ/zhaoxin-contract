@@ -406,57 +406,10 @@
                           </el-select>
                         </el-form-item>
                       </td>
-                      <td class="tdLabel" style="width: 15%">资质信息</td>
-                      <td>
-                        <el-form-item
-                          label="申请资质明细"
-                          prop="qualifications"
-                        >
-                          <credential-select
-                            ref="credentialSelect"
-                            v-model="form.qualifications"
-                            button-type="input"
-                            title="申请资质明细"
-                            type="qualification"
-                          />
-                        </el-form-item>
-                      </td>
+                      <td class="tdLabel" style="width: 15%">&nbsp;</td>
+                      <td />
                     </tr>
                     <tr>
-                      <td class="tdLabel" style="width: 15%">所属项目</td>
-                      <td>
-                        <el-form-item label="所属项目" prop="projectName">
-                          <el-input
-                            v-model="form.projectName"
-                            placeholder="请输入所属项目"
-                            style="width: 100%"
-                            maxlength="50"
-                            clearable
-                          />
-                        </el-form-item>
-                      </td>
-                      <td class="tdLabel" style="width: 15%">项目编号</td>
-                      <td>
-                        <el-form-item label="项目编号" prop="projectCode">
-                          <el-input
-                            v-model="form.projectCode"
-                            placeholder="请输入项目编号"
-                            maxlength="30"
-                          />
-                        </el-form-item>
-                      </td>
-                    </tr>
-                    <tr>
-                      <!-- <td class="tdLabel" style="width: 15%">项目经理</td>
-                      <td>
-                        <el-form-item label="项目经理" prop="projectManager">
-                          <el-input
-                            v-model="form.projectManager"
-                            placeholder="请输入项目经理"
-                            maxlength="30"
-                          />
-                        </el-form-item>
-                      </td> -->
                       <td class="tdLabel">
                         <span style="color: #ff6060">*</span>&nbsp;合同摘要
                       </td>
@@ -490,7 +443,7 @@
                         <span style="color: #ff6060">*</span>&nbsp;是否为公司模板
                       </td>
                       <td>
-                        <el-form-item label="项目编号" prop="isTemplate">
+                        <el-form-item label="是否为公司模板" prop="isTemplate">
                           <el-radio-group v-model="form.isTemplate">
                             <el-radio
                               v-for="dict in dict.type.sys_yes_no"
@@ -611,15 +564,11 @@ import {
   highPrecisionDiv,
 } from "@/utils/math";
 import merchant from "./merchant.vue";
-import CredentialTransfer from "@/components/CredentialTransfer";
-import CredentialSelect from "@/components/CredentialSelect";
 export default {
   components: {
     flowPane,
     selectContractDialog,
     merchant,
-    CredentialTransfer,
-    CredentialSelect,
   },
   dicts: [
     "CONTRACT_CURRENCY",
@@ -628,7 +577,6 @@ export default {
     "CONTRACT_STAMP_ORDER",
     "INVOICE_TYPE",
     "sys_yes_no",
-    "CERTIFICATE_TYPE",
     "end_time_type",
   ],
   data() {
@@ -659,7 +607,6 @@ export default {
       myDepts: [],
       taskId: "",
       instanceId: "",
-      hasExt: false,
       // 表单参数
       form: {
         contractId: undefined,
@@ -671,10 +618,8 @@ export default {
         applyUserName: undefined,
         applyDeptName: undefined,
         stampTypeArray: [],
-        certificateType: [],
         subjectsArray: [],
         partnersArray: [],
-        certificateTypeArray: [],
         uploadFileArray: [],
         contractName: undefined,
         amount: 0,
@@ -691,17 +636,12 @@ export default {
         stampOrder: undefined,
         invoiceType: "special",
         remarks: "",
-        projectId: "",
-        projectName: "",
-        projectCode: "",
         isTemplate: undefined,
         renewal: undefined,
         renewalText: undefined,
-        projectManager: undefined,
         moneyPeriod: "",
         merchant: "",
         endTimeType: undefined,
-        qualifications: [],
         relatedType: undefined,
       },
       // 表单校验
@@ -818,29 +758,12 @@ export default {
           this.form.endTime = this.contractInfo.auditForm.endTime;
           this.form.endTimeType = this.contractInfo.auditForm.endTimeType;
           this.form.contractType = this.contractInfo.auditForm.contractType;
-          this.form.projectId = this.contractInfo.auditForm.projectId;
-          this.form.projectName = this.contractInfo.auditForm.projectName;
-          this.form.projectCode = this.contractInfo.auditForm.projectCode;
-          this.form.projectManager = this.contractInfo.auditForm.projectManager;
           this.form.effectiveTime = this.contractInfo.auditForm.effectiveTime;
           this.form.isTemplate = this.contractInfo.auditForm.isTemplate;
           this.form.moneyPeriod = this.contractInfo.auditForm.moneyPeriod;
           this.form.renewalText = this.contractInfo.auditForm.renewalText;
           this.form.renewal = this.contractInfo.auditForm.renewal;
           this.form.relatedType = this.contractInfo.relatedType;
-
-          if (
-            this.contractInfo.auditForm.qualificationsArray != null &&
-            this.contractInfo.auditForm.qualificationsArray.length > 0
-          ) {
-            this.form.qualifications = JSON.parse(
-              this.contractInfo.auditForm.qualificationsArray
-            );
-          }
-
-          this.form.certificateTypeArray = JSON.parse(
-            this.contractInfo.auditForm.certificateType
-          );
 
           if (this.contractInfo.auditForm.applyDept) {
             this.form.applyDept = this.contractInfo.auditForm.applyDept;
@@ -883,9 +806,6 @@ export default {
           );
           this.form.stampTypeArray = JSON.parse(
             this.contractInfo.auditForm.stampType
-          );
-          this.form.certificateType = JSON.parse(
-            this.contractInfo.auditForm.certificateType
           );
           this.form.tax = this.contractInfo.auditForm.tax;
           this.form.taxAmount = this.contractInfo.auditForm.taxAmount;
@@ -1077,9 +997,6 @@ export default {
           that.form.subjects = JSON.stringify(that.form.subjectsArray);
           that.form.partners = JSON.stringify(that.form.partnersArray);
           that.form.stampType = JSON.stringify(that.form.stampTypeArray);
-          that.form.certificateType = JSON.stringify(
-            that.form.certificateTypeArray
-          );
           that.form.uploadFile = JSON.stringify(that.form.uploadFileArray);
 
           // 提交数据

@@ -114,14 +114,6 @@ public class ContractAuditForm extends BaseEntity {
      */
     private String remarks;
     /**
-     * 扩展表单配置
-     */
-    private String extForm;
-    /**
-     * 扩展表单字段
-     */
-    private String extData;
-    /**
      * 申请人
      */
     private String applyUserId;
@@ -205,11 +197,6 @@ public class ContractAuditForm extends BaseEntity {
      */
     private String currentAssignee;
     /**
-     * 资质类型
-     */
-    private String certificateType;
-
-    /**
      * 是否是模板合同
      */
     private String isTemplate;
@@ -258,20 +245,6 @@ public class ContractAuditForm extends BaseEntity {
      */
     private String contractCode;
     
-    /**
-     * 申请资质详情
-     */
-    private String qualificationsArray;
-    
-    /**
-     * 资质申请天数
-     */
-    private String qualificationApplyDays;
-    
-    /**
-     * 预计资质归还时间
-     */
-    private Date qualificationBackPreTime; 
     /**
      * 结束时间类型，有固定期限和无固定期限
      */

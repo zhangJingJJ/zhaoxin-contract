@@ -164,7 +164,7 @@ public class ApproverNodeCreator {
             userListField.setStringValue("role");
             fieldExtensions.add(userListField);
         } else {
-            throw new ServiceException("请求的参数不合法");
+            throw new ServiceException("审批人设置不完整，请重新选择审批人或审批角色后保存流程。");
         }
         activitiListener.setFieldExtensions(fieldExtensions);
         listeners.add(activitiListener);

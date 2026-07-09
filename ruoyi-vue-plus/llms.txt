@@ -12,7 +12,7 @@
 - 自研工作流：基于 Activiti 6 的流程设计器、会签/或签/抄送
 - 合同档案与借阅：密级管理、借阅归还、工作交接
 - 相对方资信核查：天眼查集成（`TycController` `/conf/tyc/*`），录入相对方自动带出工商信息并标记信用风险
-- 台账与统计看板、OnlyOffice 在线编辑、多租户、多渠道通知（邮件/短信）
+- 台账与统计看板、OnlyOffice 在线编辑、多租户、多渠道通知（邮件/短信）、钉钉组织与用户同步
 
 ## 文档
 
@@ -34,6 +34,7 @@
 - zxcm-workflow：合同工作流（Activiti 引擎 + 自研设计器）
 - zxcm-notify：消息通知
 - zxcm-third/zxcm-excel：Excel/Word 导入导出
+- zxcm-third/zxcm-syncData：钉钉组织架构 / 用户同步、第三方账号映射
 - zxcm-ui：PC 前端（Vue 2 + Element UI，端口 80）
 
 ## 参与
@@ -45,4 +46,4 @@
 
 ## 协议
 
-MIT License。Copyright (c) 2021-2026 山西肇新科技有限公司。基于 RuoYi-Vue-Plus (MIT) 二次开发，保留第三方开源作者署名。
+MIT License，允许商业使用、修改、分发、再许可和销售。Copyright (c) 2021-2026 山西肇新科技有限公司。使用、复制、修改或分发本项目时必须保留 LICENSE、NOTICE.md、源代码/文档/界面中已有的“肇新合同管理系统”“山西肇新科技有限公司”等版权与归属标记，并保留 RuoYi-Vue-Plus 及其他第三方开源作者署名。MIT License 不授予“肇新”“肇新合同管理系统”“山西肇新科技有限公司”等名称或标识的商标/品牌背书权。

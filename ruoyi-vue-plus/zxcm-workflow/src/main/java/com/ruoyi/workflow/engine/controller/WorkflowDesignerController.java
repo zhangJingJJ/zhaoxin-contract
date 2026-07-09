@@ -16,7 +16,6 @@ package com.ruoyi.workflow.engine.controller;
 import java.util.Date;
 import java.util.List;
 
-import org.apache.xmlbeans.impl.values.XmlNCNameImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,7 +34,6 @@ import com.ruoyi.common.helper.LoginHelper;
 import com.ruoyi.common.utils.JsonUtil;
 import com.ruoyi.workflow.engine.designer.DesignerAdapterUtil;
 import com.ruoyi.workflow.engine.designer.entity.FlowDesignerModel;
-import com.ruoyi.workflow.engine.designer.entity.ProcessData;
 import com.ruoyi.workflow.engine.entity.FlowDesignerEntity;
 import com.ruoyi.workflow.engine.model.flowDesigner.PaginationFlowDesigner;
 import com.ruoyi.workflow.engine.service.FlowDesignerService;
@@ -141,22 +139,31 @@ public class WorkflowDesignerController {
      */
     @ApiOperation("更新流程设计")
     @PutMapping("/{id}")
-    public ActionResult update(@RequestBody String json) {
+    @Transactional
+    public ActionResult update(@PathVariable("id") String id, @RequestBody String json) {
         FlowDesignerModel model = JsonUtil.getJsonToBean(json, FlowDesignerModel.class);
-        ProcessData process = model.getProcessData();
-        FlowDesignerEntity flowDesignerEntity = flowDesignerService.getById(model.getBasicSetting().getId());
-        flowDesignerEntity.setJson(json);
+        FlowDesignerEntity flowDesignerEntity = flowDesignerService.getById(id);
+        if (flowDesignerEntity == null) {
+            return ActionResult.success("更新失败，数据不存在");
+        }
+        model.getBasicSetting().setId(id);
+        String designerJson = JsonUtil.getObjectToString(model);
+        flowDesignerEntity.setJson(designerJson);
         flowDesignerEntity.setIcon(model.getBasicSetting().getFlowIcon());
         flowDesignerEntity.setIconBackground(model.getBasicSetting().getFlowIconBackground());
         flowDesignerEntity.setFullName(model.getBasicSetting().getFlowName());
         flowDesignerEntity.setSortCode(model.getBasicSetting().getSortCode());
         flowDesignerEntity.setEnabledMark(model.getBasicSetting().getFlowEnabledMark());
         //flowDesignerEntity.setCategory(model.getBasicSetting().getFlowGroup()); 分类不允许修改
-        boolean flag = flowDesignerService.update(model.getBasicSetting().getId(), flowDesignerEntity);
+        boolean flag = flowDesignerService.update(id, flowDesignerEntity);
         if (flag == false) {
             return ActionResult.success("更新失败，数据不存在");
         }
-        return ActionResult.success("更新成功");
+
+        String xml = DesignerAdapterUtil.JSONToBPMN(flowDesignerEntity.getJson());
+        processDefinitionService.deployXMLProcessDefinition(LoginHelper.getTenantId(), model.getBasicSetting().getFlowName(), xml);
+
+        return ActionResult.success("更新并部署成功");
     }
     
     @ApiOperation("根据code获取流程设计信息")

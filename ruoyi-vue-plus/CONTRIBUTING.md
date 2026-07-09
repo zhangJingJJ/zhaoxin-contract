@@ -13,6 +13,7 @@
 - [提交 Pull Request](#提交-pull-request)
 - [代码规范](#代码规范)
 - [提交信息规范](#提交信息规范)
+- [版权与许可](#版权与许可)
 - [安全问题](#安全问题)
 
 ## 行为准则
@@ -64,8 +65,9 @@ cd zxcm-ui && npm install && npm run dev
    git checkout -b feat/your-feature
    ```
 2. 完成开发，确保：
-   - 后端 `mvn -o clean compile` 通过；
+   - 后端 `mvn -o clean test` 通过；
    - 前端 `npm run lint` 无新增错误；
+   - 新增代码不包含 `System.out.println`、`printStackTrace()`、`console.log`、`debugger` 等调试残留；
    - 不引入无关的格式化改动。
 3. 按 [提交信息规范](#提交信息规范) 撰写 commit。
 4. 推送分支并发起 PR，填写 PR 模板，关联相关 Issue（如 `Closes #123`）。
@@ -76,9 +78,9 @@ cd zxcm-ui && npm install && npm run dev
 ## 代码规范
 
 - **后端**：遵循项目现有风格；统一使用 SLF4J 日志（`log.error("描述", e)`），**禁止** `printStackTrace()` 与 `System.out.println`；异常不要静默吞掉。
-- **前端**：遵循 `.eslintrc.js`；**禁止**遗留 `console.log` 调试语句。
-- **注释与版权**：新增 Java 文件请保留文件顶部的版权头；作者标签统一使用 `@author zhaoxinms`。
-- **第三方署名**：请勿删除第三方开源代码的原作者署名。
+- **前端**：遵循 `.eslintrc.js`；**禁止**遗留 `console.log`、`debugger` 调试语句。
+- **注释与版权**：新增 Java 文件请保留文件顶部的版权头；作者标签统一使用 `@author zhaoxinms`。修改已有文件时请勿删除原有版权声明、许可声明或归属标记。
+- **第三方署名**：请勿删除第三方开源代码的原作者署名、许可证文本或 NOTICE 信息。
 
 ## 提交信息规范
 
@@ -107,6 +109,17 @@ feat(contract): 支持合同模板按条款拼装起草
 fix(workflow): 修复会签节点候选人为空时的空指针
 docs: 补充 XXL-JOB 计划任务配置说明
 ```
+
+## 版权与许可
+
+本项目基于 [MIT 协议](LICENSE) 开源，允许商业使用、修改、分发、再许可和销售软件副本。贡献代码即表示你同意你的贡献按本项目当前开源协议发布。
+
+提交 PR 时请确认：
+
+- 保留 [LICENSE](LICENSE) 和 [NOTICE.md](NOTICE.md) 中要求保留的版权、许可和归属信息；
+- 不删除或弱化源代码、文档、关于页面、页面底部等位置已有的“肇新合同管理系统”“山西肇新科技有限公司”等版权或归属标记；
+- 不删除 RuoYi-Vue-Plus 及其他第三方开源组件的原始版权、许可和署名信息；
+- 如引入新的第三方代码、资源或依赖，请确保其许可证允许在 MIT 项目中使用，并补充必要的版权与许可说明。
 
 ## 安全问题
 

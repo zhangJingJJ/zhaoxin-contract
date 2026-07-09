@@ -33,26 +33,20 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.ruoyi.common.config.RuoYiConfig;
-import com.ruoyi.common.constant.Constants;
 import com.ruoyi.common.core.domain.PageQuery;
 import com.ruoyi.common.core.domain.entity.SysDept;
 import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.core.page.TableDataInfo;
-import com.ruoyi.common.core.service.DictService;
 import com.ruoyi.common.exception.ServiceException;
 import com.ruoyi.common.helper.LoginHelper;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.JsonUtils;
 import com.ruoyi.common.utils.StringUtils;
-import com.ruoyi.conf.domain.ConfFile;
 import com.ruoyi.conf.domain.bo.TContractCounterpartBo;
 import com.ruoyi.conf.domain.vo.BankInfo;
 import com.ruoyi.conf.domain.vo.ContactInfo;
 import com.ruoyi.conf.domain.vo.TSigningSubjectVo;
-import com.ruoyi.conf.mapper.ConfFileMapper;
 import com.ruoyi.conf.service.IConfBillRuleService;
-import com.ruoyi.conf.service.IConfFileService;
 import com.ruoyi.conf.service.ITContractCounterpartService;
 import com.ruoyi.conf.service.ITSigningSubjectService;
 import com.ruoyi.conf.util.JsonUtil;
@@ -70,7 +64,6 @@ import com.ruoyi.contract.enums.ContractEnums.StampStatusEnums;
 import com.ruoyi.contract.mapper.ContractAuditFormMapper;
 import com.ruoyi.contract.mapper.ContractDraftMapper;
 import com.ruoyi.contract.mapper.ContractDraftPartneridsMapper;
-import com.ruoyi.contract.model.ContractCertificateModel;
 import com.ruoyi.contract.model.ContractCollaborators;
 import com.ruoyi.contract.model.ContractDraftFilesModel;
 import com.ruoyi.contract.service.IContractAuditService;
@@ -85,14 +78,9 @@ import com.ruoyi.notify.util.PushNotifyUtil;
 import com.ruoyi.report.domain.bo.ContractDraftDetailSign;
 import com.ruoyi.report.domain.bo.TContractCounterpartExBo;
 import com.ruoyi.report.domain.bo.TSigningSubjectExBo;
-import com.ruoyi.system.service.ISysConfigService;
 import com.ruoyi.system.service.ISysDeptService;
-import com.ruoyi.system.service.ISysDictDataService;
 import com.ruoyi.system.service.ISysUserService;
 import com.ruoyi.template.domain.ContractDraftDetailClause;
-import com.ruoyi.template.domain.bo.TemplateElementBo;
-import com.ruoyi.template.domain.vo.TemplateElementVo;
-import com.ruoyi.template.service.ITemplateElementService;
 import com.ruoyi.util.officeUtil.DocContent;
 import com.ruoyi.util.officeUtil.DocMergeUtil;
 
@@ -123,8 +111,6 @@ public class ContractAuditServiceImpl implements IContractAuditService {
     @Autowired
     private ApplicationEventPublisher applicationEventPublisher;
     private final ISysUserService iSysUserService;
-    @Autowired
-    private ISysDictDataService iSysDictDataService;
     private final ContractDraftPartneridsMapper contractDraftPartneridsMapper;
     private final ISysDeptService sysDeptService;
     /**
@@ -136,12 +122,6 @@ public class ContractAuditServiceImpl implements IContractAuditService {
     private static final String CODE_SUB = "SUB_CODE_RULE";
     private static final String CODE_SP = "SP_CODE_RULE";
     private final IFormService formService;
-    private final ISysConfigService sysConfigService;
-    @Autowired
-    private ConfFileMapper confFileMapper;
-    private final IConfFileService confFileServiceImpl;
-    private final ITemplateElementService templateElementService;
-    private final DictService dictService;
     private final IContractDraftService contractDraftService;
 
     /**
@@ -312,25 +292,6 @@ public class ContractAuditServiceImpl implements IContractAuditService {
             contract.setInvoiceType(form.getInvoiceType());
         }
 
-        // 检验资质信息，如果有资质信息提醒用户必须要选择公章
-        boolean hasGZ = false;
-        if (StringUtils.isNotEmpty(add.getCertificateType())) {
-            JSONArray certificateArray = JSONUtil.parseArray(add.getCertificateType());
-            JSONArray array = JSONUtil.parseArray(add.getStampType());
-            if (certificateArray.size() > 0) {
-                for (int i = 0; i < array.size(); i++) {
-                    if (array.getStr(i).equals("0")) {
-                        hasGZ = true;
-                    }
-                }
-                if (hasGZ) {
-                    // 跳过
-                } else {
-                    throw new ServiceException("资质文件需要盖公章，请在印章类型中增加公章");
-                }
-            }
-        }
-
         // 设置发起人和发起部门信息，不能以用户提交的为主
         add.setApplyUserId("" + LoginHelper.getUserId());
         add.setApplyUserName(LoginHelper.getLoginUser().getNickName());
@@ -359,8 +320,6 @@ public class ContractAuditServiceImpl implements IContractAuditService {
         if (add.getInouttype().equals("0")) {
             add.setAmount("0");
         }
-
-        add.setCertificateType(form.getCertificateType());
 
         // 判断合同是否生成了编号，如果没有就生成编号
         if (StringUtils.isEmpty(contract.getContractCode()) && StringUtils.isEmpty(form.getContractCode())) {
@@ -422,20 +381,13 @@ public class ContractAuditServiceImpl implements IContractAuditService {
         contract.setPartners(add.getPartners());
         contract.setInouttype(add.getInouttype());
         contract.setCurrency(add.getCurrency());
-        contract.setExtData(add.getExtData());
-        contract.setExtForm(add.getExtForm());
         contract.setAuditId(add.getId());
         contract.setSubjectNames(add.getSubjectNames());
         contract.setPartnerNames(add.getPartnerNames());
         contract.setInvoiceType(add.getInvoiceType());
         contract.setEndTimeType(add.getEndTimeType());
-        contract.setProjectCode(add.getProjectCode());
-        contract.setProjectId(add.getProjectId() == null ? "" : add.getProjectId().toString());
-        contract.setProjectManager(add.getProjectManager());
-        contract.setProjectName(add.getProjectName());
         contract.setIsTemplate(add.getIsTemplate());
         contract.setMoneyPeriod(add.getMoneyPeriod());
-        contract.setCertificateType(add.getCertificateType());
         contract.setRenewal(add.getRenewal());
         contract.setRenewalText(add.getRenewalText());
         contract.setRemarks(add.getRemarks());

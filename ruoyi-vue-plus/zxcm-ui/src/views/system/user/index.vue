@@ -167,6 +167,18 @@
               >导入</el-button>
             </el-col>
 
+            <el-col v-if="dingEnabled === 'true'" :span="1.5">
+              <el-button
+                v-hasPermi="['system:user:import']"
+                :loading="syncDingLoading"
+                type="success"
+                plain
+                icon="el-icon-refresh"
+                size="mini"
+                @click="syncDing"
+              >同步钉钉</el-button>
+            </el-col>
+
             <el-col :span="1.5">
               <el-button
                 v-hasPermi="['system:user:export']"
@@ -553,6 +565,7 @@ import {
   resetUserPwd,
   changeUserStatus
 } from '@/api/system/user'
+import { syncDingUser } from '@/api/syncData/syncData'
 import { getToken } from '@/utils/auth'
 import { treeselect } from '@/api/system/dept'
 import Treeselect from '@riophae/vue-treeselect'
@@ -580,6 +593,8 @@ export default {
       total: 0,
       // 用户表格数据
       userList: null,
+      // 钉钉同步状态
+      syncDingLoading: false,
       // 弹出层标题
       title: '',
       // 部门树选项
@@ -677,6 +692,11 @@ export default {
           { required: true, message: '用户角色不能为空', trigger: 'blur' }
         ]
       }
+    }
+  },
+  computed: {
+    dingEnabled() {
+      return this.$store.state.settings.dingEnabled
     }
   },
   watch: {
@@ -917,6 +937,22 @@ export default {
         { dangerouslyUseHTMLString: true }
       )
       this.getList()
+    },
+    // 同步钉钉组织与用户
+    syncDing() {
+      this.$modal.confirm('确认从钉钉同步组织架构和用户到本系统吗？')
+        .then(() => {
+          this.syncDingLoading = true
+          return syncDingUser()
+        })
+        .then((response) => {
+          this.$modal.msgSuccess(response.msg || response.data || '已提交同步任务')
+          this.getList()
+        })
+        .catch(() => {})
+        .finally(() => {
+          this.syncDingLoading = false
+        })
     },
     // 提交上传文件
     submitFileForm() {

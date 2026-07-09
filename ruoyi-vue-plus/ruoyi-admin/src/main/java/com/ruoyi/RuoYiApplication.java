@@ -13,6 +13,8 @@
 
 package com.ruoyi;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
@@ -37,12 +39,14 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableScheduling
 public class RuoYiApplication {
 
+    private static final Logger log = LoggerFactory.getLogger(RuoYiApplication.class);
+
     public static void main(String[] args) {
         System.setProperty("spring.devtools.restart.enabled", "false");
         SpringApplication application = new SpringApplication(RuoYiApplication.class);
         application.setApplicationStartup(new BufferingApplicationStartup(2048));
         application.run(args);
-        System.out.println("(♥◠‿◠)ﾉﾞ  恭喜啊！启动成功！！！！！   ლ(´ڡ`ლ)ﾞ");
+        log.info("(♥◠‿◠)ﾉﾞ  恭喜啊！启动成功！！！！！   ლ(´ڡ`ლ)ﾞ");
     }
 
 }

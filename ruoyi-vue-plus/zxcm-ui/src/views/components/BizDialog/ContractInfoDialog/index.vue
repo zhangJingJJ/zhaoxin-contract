@@ -97,20 +97,6 @@
                   :value="contractDetail.draft.invoiceType"
                 />
               </el-descriptions-item>
-              <el-descriptions-item label="所属项目">
-                {{
-                  contractDetail.draft && contractDetail.draft.projectName
-                    ? contractDetail.draft.projectName
-                    : "无"
-                }}
-              </el-descriptions-item>
-              <el-descriptions-item label="项目编号">
-                {{
-                  contractDetail.draft && contractDetail.draft.projectCode
-                    ? contractDetail.draft.projectCode
-                    : "无"
-                }}
-              </el-descriptions-item>
               <el-descriptions-item label="生效时间">
                 {{
                   parseTime(contractDetail.draft.effectiveTime, "{y}-{m}-{d}")
@@ -513,7 +499,6 @@ export default {
     'JOB_LEAVE_MESSAGE_FILE_TYPE',
     'CONTRACT_IN_OUT_CASH',
     'sys_yes_no',
-    'CERTIFICATE_TYPE',
     'INVOICE_TYPE',
     'RENEWED_STATUS'
   ],

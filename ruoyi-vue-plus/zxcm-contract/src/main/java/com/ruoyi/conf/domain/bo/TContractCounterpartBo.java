@@ -125,13 +125,6 @@ public class TContractCounterpartBo extends BaseEntity {
     private String contacts;
 
     /**
-     * 资质信息
-     */
-    @ApiModelProperty(value = "资质信息")
-    @Length(max = 4000, message = "资质信息信息过多，请不要填写过多的资质信息")
-    private String attachments;
-
-    /**
      * 银行信息
      */
     @ApiModelProperty(value = "银行信息")

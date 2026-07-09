@@ -98,12 +98,6 @@ public class ContractAuditFormBo extends BaseEntity {
     private String inouttype;
 
     /**
-     * 所属项目
-     */
-    @ApiModelProperty(value = "所属项目", required = true)
-    private Long projectId;
-
-    /**
      * 生效时间
      */
     @ApiModelProperty(value = "生效时间", required = true)
@@ -135,20 +129,6 @@ public class ContractAuditFormBo extends BaseEntity {
      */
     @ApiModelProperty(value = "备注", required = true)
     private String remarks;
-
-    /**
-     * 扩展表单配置
-     */
-    @ApiModelProperty(value = "扩展表单配置", required = true)
-    @NotBlank(message = "扩展表单配置不能为空", groups = {AddGroup.class, EditGroup.class})
-    private String extForm;
-
-    /**
-     * 扩展表单字段
-     */
-    @ApiModelProperty(value = "扩展表单字段", required = true)
-    @NotBlank(message = "扩展表单字段不能为空", groups = {AddGroup.class, EditGroup.class})
-    private String extData;
 
     /**
      * 申请人
@@ -223,31 +203,10 @@ public class ContractAuditFormBo extends BaseEntity {
     private BigDecimal taxAmount; 
 
     /**
-     * 资质类型
-     */
-    @ApiModelProperty(value = "资质类型")
-    private String certificateType;
-
-    /**
      * 是否是模板合同
      */
     @ApiModelProperty(value = "是否是模板合同")
     private String isTemplate; 
-    /**
-     * 合同项目名
-     */
-    @ApiModelProperty(value = "合同项目名")
-    private String projectName; 
-    /**
-     * 项目经理
-     */
-    @ApiModelProperty(value = "项目经理")
-    private String projectManager; 
-    /**
-     * 项目编号
-     */
-    @ApiModelProperty(value = "项目编号")
-    private String projectCode; 
     /**
      * 账期
      */
@@ -281,24 +240,6 @@ public class ContractAuditFormBo extends BaseEntity {
      */
     @ApiModelProperty(value = "合同编号")
     private String contractCode;
-    
-    /**
-     * 申请资质详情
-     */
-    @ApiModelProperty(value = "申请资质详情", required = true)
-    private String qualificationsArray;
-    
-    /**
-     * 资质申请天数
-     */
-    @ApiModelProperty(value = "资质申请天数")
-    private String qualificationApplyDays;
-    
-    /**
-     * 预计资质归还时间
-     */
-    @ApiModelProperty(value = "预计资质归还时间")
-    private Date qualificationBackPreTime; 
     
     /**
      * 结束时间类型，有固定期限和无固定期限

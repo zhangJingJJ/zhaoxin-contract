@@ -8,6 +8,47 @@ permissions:
   contents: read
 
 jobs:
+  quality:
+    name: Quality Guard
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Block committed debug output
+        run: |
+          set -euo pipefail
+
+          java_quality_paths=(
+            ruoyi-vue-plus/ruoyi-admin/src/main/java
+            ruoyi-vue-plus/ruoyi-base
+            ruoyi-vue-plus/zxcm-contract/src/main/java
+            ruoyi-vue-plus/zxcm-form/src/main/java
+            ruoyi-vue-plus/zxcm-notify/src/main/java
+            ruoyi-vue-plus/zxcm-workflow/src/main/java
+          )
+
+          if grep -RInE --include='*.java' --exclude-dir=target '^[[:space:]]*System\.out\.println\(' "${java_quality_paths[@]}"; then
+            echo "::error::Do not commit System.out.println; use SLF4J logging instead."
+            exit 1
+          fi
+
+          if grep -RInE --include='*.java' --exclude-dir=target '^[[:space:]]*[^/[:space:]].*\.printStackTrace\(' "${java_quality_paths[@]}"; then
+            echo "::error::Do not commit printStackTrace; log exceptions with context."
+            exit 1
+          fi
+
+          if grep -RInE --include='*.js' --include='*.vue' --exclude-dir=lib --exclude-dir=dist --exclude-dir=node_modules '^[[:space:]]*console\.log\(' ruoyi-vue-plus/zxcm-ui/src; then
+            echo "::error::Do not commit console.log in frontend source."
+            exit 1
+          fi
+
+          if grep -RInE --include='*.js' --include='*.vue' --exclude-dir=lib --exclude-dir=dist --exclude-dir=node_modules '^[[:space:]]*debugger[;[:space:]]' ruoyi-vue-plus/zxcm-ui/src; then
+            echo "::error::Do not commit debugger statements."
+            exit 1
+          fi
+
   backend:
     name: Backend
     runs-on: ubuntu-latest

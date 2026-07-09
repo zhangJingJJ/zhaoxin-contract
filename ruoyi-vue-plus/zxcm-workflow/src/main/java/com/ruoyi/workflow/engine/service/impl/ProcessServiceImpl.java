@@ -117,6 +117,8 @@ public class ProcessServiceImpl implements IProcessService {
 	public static final String CONTRACT_CODE = "CONTRACT_CODE";
 	public static final String NEXT_TASK_ID = "NEXT_TASK_ID";
 	public static final String CONTRACT_ID = "CONTRACT_ID";
+	private static final String NEXT_APPROVER_CONFIG_MESSAGE = "找不到下一位审批人，审批暂时无法继续。请联系管理员检查流程审批节点、岗位成员或部门负责人配置。";
+	private static final String WORKFLOW_HANDLE_FAIL_MESSAGE = "审批处理失败，请稍后重试；如果仍然失败，请联系管理员检查流程配置。";
 
 	/**
 	 * 提交申请
@@ -636,15 +638,15 @@ public class ProcessServiceImpl implements IProcessService {
 			taskService.complete(taskId, variables);
 		} catch (ActivitiException ae) {
 		    if(StringUtils.isNotEmpty(ae.getMessage()) && ae.getMessage().contains("Unknown property")){
-		        throw new ServiceException("获取下一个审批人数据出错，请检查流程或者用户岗位配置信息");
+		        throw new ServiceException(NEXT_APPROVER_CONFIG_MESSAGE);
 		    }
 		    logger.error("完成审批任务失败", ae);
-		    throw new ServiceException("流程处理失败");
+		    throw new ServiceException(WORKFLOW_HANDLE_FAIL_MESSAGE);
 		} catch (ServiceException e) {
 		     throw new ServiceException(e.getMessage());
 		} catch (Exception e) {
 			logger.error("error on complete task {}, variables={}", new Object[] { taskId, variables, e });
-			throw new ServiceException("流程处理失败");
+			throw new ServiceException(WORKFLOW_HANDLE_FAIL_MESSAGE);
 		}
 		
 		//流程自动跳过判断

@@ -221,16 +221,8 @@
                 {{ showDictArray(dict.type.SEAL_TYPE, form.stampTypeArray) }}
               </el-form-item>
             </td>
-            <td class="tdLabel" style="width: 15%">
-              <el-form-item>
-              资质信息
-              </el-form-item>
-            </td>
-            <td style="width: 35%">
-              <el-form-item>
-              {{ form.qualificationsName }}
-              </el-form-item>
-            </td>
+            <td class="tdLabel" style="width: 15%">&nbsp;</td>
+            <td style="width: 35%" />
             <!-- <td class="tdLabel" style="width：15%">盖章顺序</td>
             <td style="width: 35%">
               <el-form-item label="盖章顺序" prop="stampOrder">
@@ -239,37 +231,6 @@
             </td> -->
           </tr>
           <tr>
-            <td class="tdLabel" style="width：15%">
-              <el-form-item label="所属项目" prop="projectName">所属项目
-              </el-form-item>
-            </td>
-            <td style="width: 35%">
-              <el-form-item>
-                {{ form.projectName }}
-              </el-form-item>
-            </td>
-            <td class="tdLabel" style="width：15%">
-              <el-form-item>
-                项目编号
-              </el-form-item>
-            </td>
-            <td style="width: 35%">
-              <el-form-item>
-                 {{ form.projectCode }}
-              </el-form-item>
-            </td>
-          </tr> 
-          <tr>
-            <!-- <td class="tdLabel" width="15%">
-              <el-form-item>
-                项目编号
-              </el-form-item>
-            </td>
-            <td width="35%">
-              <el-form-item>
-                {{ form.projectCode }}
-              </el-form-item>
-            </td> -->
             <td class="tdLabel" width="15%">合同摘要</td>
             <td width="35%">
               <el-form-item label="合同摘要" prop="remarks">
@@ -306,16 +267,6 @@
           </tr> -->
 
           <!-- <tr>
-            <td class="tdLabel" style="width：15%">
-                <el-form-item>
-                    资质信息
-                </el-form-item>
-            </td>
-            <td style="width: 35%">
-                <el-form-item>
-                {{ selectDictLabelsJSON(dict.type.CERTIFICATE_TYPE, form.certificateType) }}
-                </el-form-item>
-            </td>
             <td class="tdLabel" style="width：15%">是否自动续签</td>
             <td style="width: 35%">
                 <dict-tag
@@ -323,6 +274,8 @@
                   :value="form.renewal"
                 />
             </td>
+            <td class="tdLabel" style="width：15%"></td>
+            <td></td>
           </tr>
           <tr v-if="form.renewal == 'Y'">
             <td class="tdLabel" style="width：15%">
@@ -369,13 +322,12 @@
 <script>
 import recordList from '../form/RecordList'
 import request from '@/utils/request'
-import dynamicForm from '@/views/components/dynamicForm'
 import { mapGetters } from 'vuex'
 import contractInfoDialog from '@/views/components/BizDialog/ContractInfoDialog/index.vue'
 import merchant from '@/views/contract/contractDraft/merchant'
 import {getAmountChinese} from '@/utils/activiti'
 export default {
-  components: { dynamicForm, contractInfoDialog, recordList, merchant },
+  components: { contractInfoDialog, recordList, merchant },
   props: ['conf', 'recordList'],
   dicts: [
     'CONTRACT_CURRENCY',
@@ -384,7 +336,6 @@ export default {
     'CONTRACT_STAMP_ORDER',
     'INVOICE_TYPE',
     'sys_yes_no',
-    'CERTIFICATE_TYPE',
     'relate_type'
   ],
   data() {
@@ -392,7 +343,6 @@ export default {
       pageLoading: false,
       contractInfo: {},
       auditForm: {},
-      hasExt: false,
       // 表单参数
       form: {
         contractId: undefined,
@@ -406,8 +356,7 @@ export default {
         contractName: undefined,
         amount: 0,
         instanceDefKey: '',
-        instanceDefKeyName: '',
-        projectName: ''
+        instanceDefKeyName: ''
       }
     }
   },
@@ -425,6 +374,29 @@ export default {
     this.init()
   },
   methods: {
+    parseJson(value, fallback) {
+      if (value === undefined || value === null || value === '') {
+        return fallback
+      }
+      if (typeof value !== 'string') {
+        return value
+      }
+      try {
+        return JSON.parse(value)
+      } catch (e) {
+        return fallback
+      }
+    },
+    parseJsonArray(value) {
+      const result = this.parseJson(value, [])
+      return Array.isArray(result) ? result : []
+    },
+    parseMerchant(value) {
+      const result = this.parseJson(value, { sfs: [], cfs: [] })
+      return result && typeof result === 'object'
+        ? Object.assign({ sfs: [], cfs: [] }, result)
+        : { sfs: [], cfs: [] }
+    },
     init() {
       this.pageLoading = true
       request({
@@ -433,38 +405,29 @@ export default {
         params: { instanceId: this.conf.instanceId, contractId: this.conf.contractId }
       }).then((res) => {
         this.pageLoading = false
-        this.form = res.data.form
-        this.form.applyUserName = res.data.applyUser
-        this.form.uploadFileArray = JSON.parse(res.data.form.uploadFile)
-        this.form.stampTypeArray = JSON.parse(res.data.form.stampType)
-        let qualificationsName = ''
-        this.form.qualificationsArray = JSON.parse(this.form.qualificationsArray);
-        if (this.form.qualificationsArray != null && this.form.qualificationsArray.length > 0) {
-          for (let i = 0; i < this.form.qualificationsArray.length; i++) {
-            qualificationsName += '、' + this.form.qualificationsArray[i].jointName
-            
-          }
-          qualificationsName = qualificationsName.substring(1, qualificationsName.length)
-        }
+        const data = res.data || {}
+        const form = data.form || {}
+        const draft = data.draft || {}
+        const draftFiles = data.files || data.draftFiles || {}
 
-        this.form.qualificationsName = qualificationsName
-
-        // 初始化 审批表扩展数据
-        if (res.data.dynamicForm.fields.length > 0) {
-          this.$refs.dynamicForm.init(res.data.dynamicForm)
-          this.$refs.dynamicForm.setData(JSON.parse(res.data.form.extData))
-          this.$refs.dynamicForm.setDisabled(true)
-          this.hasExt = true
-        }
+        this.form = form
+        this.form.applyUserName = data.applyUser
+        this.form.uploadFileArray = this.parseJsonArray(form.uploadFile)
+        this.form.stampTypeArray = this.parseJsonArray(form.stampType)
 
         // 初始化文件
-        this.contractInfo = res.data.draft
-        this.contractInfo.fileGroupJson = JSON.parse(
-          res.data.draftFiles.fileGroupsJson
-        )
+        this.contractInfo = Object.assign({}, draft, {
+          fileGroupJson: this.parseJsonArray(draftFiles.fileGroupsJson),
+          fileGroupsVersionName: draftFiles.fileGroupsVersionName || draft.fileGroupsVersionName,
+          coordinationStatus: draftFiles.coordinationStatus === undefined
+            ? draft.coordinationStatus
+            : draftFiles.coordinationStatus
+        })
 
-        this.$refs.merchant.setReadonly(true)
-        this.$refs.merchant.setValue(JSON.parse(this.form.merchant))
+        if (this.$refs.merchant) {
+          this.$refs.merchant.setReadonly(true)
+          this.$refs.merchant.setValue(this.parseMerchant(form.merchant || draft.merchant))
+        }
 
       })
     },

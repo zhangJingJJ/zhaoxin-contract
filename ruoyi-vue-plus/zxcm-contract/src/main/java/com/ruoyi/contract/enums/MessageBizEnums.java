@@ -17,7 +17,7 @@ public enum MessageBizEnums {
 
     CONTRACT_END("contract_end", "合同到期提醒"), INVOICE_END("invoice_end", "开票任务到期提醒"),
     RECEIPT_END("receipt_end", "收款任务到期提醒"), PAY_END("pay_end", "付款任务到期提醒"),
-    CERTIFICATE_END("certificate_end", "相对方资质过期提醒"), BACK_CONTRACT("back_contract", "合同收回提醒");
+    BACK_CONTRACT("back_contract", "合同收回提醒");
 
     private String index;
     private String name;

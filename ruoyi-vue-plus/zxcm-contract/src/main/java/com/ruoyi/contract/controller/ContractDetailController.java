@@ -291,6 +291,11 @@ public class ContractDetailController extends BaseController {
         // 查询合同草稿文件
         ContractDraftFilesVo draftFiles =
             contractDraftFilesService.queryDraftFileByContractId(draft.getId(), draft.getFileGroupsVersionName());
+        // 查询合同双章文件
+        ContractDraftFilesVo reviewFiles = null;
+        if (draft.getSealFilesId() != null) {
+            reviewFiles = contractDraftFilesService.queryById("" + draft.getSealFilesId());
+        }
 
         // 获取applyUser
         SysUser applyUser = userService.selectUserById(Long.valueOf(form.getApplyUserId()));
@@ -298,6 +303,7 @@ public class ContractDetailController extends BaseController {
         Map<String, Object> result = new HashMap<String, Object>();
         result.put("draft", draft);
         result.put("draftFiles", draftFiles);
+        result.put("files", reviewFiles == null ? draftFiles : reviewFiles);
         result.put("fulfilStatus", ContractDraftServiceImpl.getFulfilStatus(draft.getEffectiveTime(),
             draft.getEndTime(), draft.getContractChangeStatus()));
         result.put("form", form);
@@ -369,17 +375,6 @@ public class ContractDetailController extends BaseController {
         draft.setInouttype(dictService.getDictLabel("CONTRACT_IN_OUT_CASH", draft.getInouttype()));
         // 币种查询
         form.setCurrency(dictService.getDictLabel("CONTRACT_CURRENCY", form.getCurrency()));
-
-        // 资质文件
-        String certificate = "";
-        JSONArray certificateArray = JSONUtil.parseArray(form.getCertificateType());
-        for (int i = 0; i < certificateArray.size(); i++) {
-            certificate += dictService.getDictLabel("CERTIFICATE_TYPE", certificateArray.getStr(i)) + "、";
-        }
-        if (certificate.length() > 0) {
-            certificate = certificate.substring(0, certificate.length() - 1);
-        }
-        form.setCertificateType(certificate);
 
         // 是否续签
         if (StringUtils.isNotEmpty(form.getRenewal())) {

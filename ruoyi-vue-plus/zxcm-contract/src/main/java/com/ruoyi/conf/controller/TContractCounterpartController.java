@@ -56,7 +56,6 @@ import com.ruoyi.common.utils.poi.ExcelUtil;
 import com.ruoyi.conf.domain.bo.TContractCounterpartBo;
 import com.ruoyi.conf.domain.vo.ContractCounterpartContactsVo;
 import com.ruoyi.conf.domain.vo.ContractCounterpartFinanceVo;
-import com.ruoyi.conf.domain.vo.ContractCounterpartQualificationsVo;
 import com.ruoyi.conf.domain.vo.TContractCounterpartImportVo;
 import com.ruoyi.conf.domain.vo.TContractCounterpartVo;
 import com.ruoyi.conf.service.ITContractCounterpartService;
@@ -116,10 +115,9 @@ public class TContractCounterpartController extends BaseController {
         String[] detail = new String[] {"注册开始时间", "注册结束时间", "营业范围", "长期"};
         String[] finance = new String[] {"开户行", "银行账号"};
         String[] contacts = new String[] {"姓名", "手机号", "联系人备注"};
-        String[] qualifications = new String[] {"资质文件", "证照编号", "资质开始时间", "资质结束时间", "长期", "资质备注"};
         int begin = 1;
         // 生成表头
-        eb.addOneRow("相对方信息", 24, 50, getHeaderStyle(eb.getWorkbook())).addOneRow("", 24)
+        eb.addOneRow("相对方信息", 17, 50, getHeaderStyle(eb.getWorkbook())).addOneRow("", 17)
             // 生成3行空数据，避免下面创建行
             .addNoneRow().addNoneRow().addNoneRow().addOneCell("序号", 4, 0, 4, 0)
             .addOneCell("基本信息", 3, begin, 3, begin + basic.length - 1)
@@ -127,13 +125,10 @@ public class TContractCounterpartController extends BaseController {
             .addOneCell("财务信息", 3, begin + basic.length + detail.length, 3,
                 begin + basic.length + detail.length + finance.length - 1)
             .addOneCell("相对方联系人", 3, begin + basic.length + detail.length + finance.length, 3,
-                begin + basic.length + detail.length + finance.length + contacts.length - 1)
-            .addOneCell("资质信息", 3, begin + basic.length + detail.length + finance.length + contacts.length, 3,
-                begin + basic.length + detail.length + finance.length + contacts.length + qualifications.length - 1);
+                begin + basic.length + detail.length + finance.length + contacts.length - 1);
 
         // 这里可以动态生成几个
-        eb.addCells(basic, 4, 1).addCells(detail, 4, 8).addCells(finance, 4, 12).addCells(contacts, 4, 14)
-            .addCells(qualifications, 4, 17);
+        eb.addCells(basic, 4, 1).addCells(detail, 4, 8).addCells(finance, 4, 12).addCells(contacts, 4, 14);
 
         // basicData.put("contractCounterpartName", "相对方名称");
         // basicData.put("contractCounterpartCode", "编号");
@@ -156,20 +151,11 @@ public class TContractCounterpartController extends BaseController {
         // contactsData.put("tel", "电话");
         // contactsData.put("remarks", "备注");
         //
-        // qualificationsData.put("name", "姓名");
-        // qualificationsData.put("licenseNumber", "证照编号");
-        // qualificationsData.put("startDate", "开始时间");
-        // qualificationsData.put("endDate", "结束时间");
-        // qualificationsData.put("forever", "长期");
-        // qualificationsData.put("remarks", "备注");
-
         // String[] basicCellNames = new String[]{"contractCounterpartName", "contractCounterpartCode", "uscc",
         // "businessStatus", "legalPersonName", "legalPersonIdCard", "companyType","contractCounterpartHead"};
         String[] detailCellNames = new String[] {"businessStartDate", "businessEndDate", "businessScope", "forever"};
         String[] financeCellNames = new String[] {"bankName", "cardNo"};
         String[] contactsCellNames = new String[] {"name", "tel", "remarks"};
-        String[] qualificationsCellNames =
-            new String[] {"name", "licenseNumber", "startDate", "endDate", "forever", "remarks"};
         Integer rowIndex = 5;
         Integer index = 1;
         for (TContractCounterpartVo vo : list) {
@@ -182,7 +168,6 @@ public class TContractCounterpartController extends BaseController {
             List<Map<String, String>> detailDataList = new ArrayList<>();
             List<Map<String, String>> financeDataList = new ArrayList<>();
             List<Map<String, String>> contactsDataList = new ArrayList<>();
-            List<Map<String, String>> qualificationsDataList = new ArrayList<>();
             basicData.put("contractCounterpartName", vo.getContractCounterpartName());
             basicData.put("contractCounterpartCode", vo.getContractCounterpartCode());
             basicData.put("uscc", vo.getUscc());
@@ -214,24 +199,6 @@ public class TContractCounterpartController extends BaseController {
                     financeDataList.add(financeData);
                 }
             }
-            // 资质信息
-            List<ContractCounterpartQualificationsVo> qualificationsList =
-                JsonUtil.getJsonToList(vo.getAttachments(), ContractCounterpartQualificationsVo.class);
-            if (qualificationsList != null) {
-                for (ContractCounterpartQualificationsVo contractCounterpartQualificationsVo : qualificationsList) {
-                    Map<String, String> qualificationsData = new HashMap<>();
-                    qualificationsData.put("name", contractCounterpartQualificationsVo.getName());
-                    qualificationsData.put("licenseNumber", contractCounterpartQualificationsVo.getLicenseNumber());
-                    qualificationsData.put("startDate",
-                        DateUtils.format(contractCounterpartQualificationsVo.getStartDate(), "yyyy-MM-dd"));
-                    qualificationsData.put("endDate",
-                        DateUtils.format(contractCounterpartQualificationsVo.getEndDate(), "yyyy-MM-dd"));
-                    qualificationsData.put("forever",
-                        "1".equals(contractCounterpartQualificationsVo.getForever()) ? "是" : "否");
-                    qualificationsData.put("remarks", contractCounterpartQualificationsVo.getRemarks());
-                    qualificationsDataList.add(qualificationsData);
-                }
-            }
 
             // 联系人信息
             List<ContractCounterpartContactsVo> contactsList =
@@ -247,9 +214,6 @@ public class TContractCounterpartController extends BaseController {
             }
 
             Integer maxSize = 1;
-            if (qualificationsDataList.size() > maxSize) {
-                maxSize = qualificationsDataList.size();
-            }
             if (financeDataList.size() > maxSize) {
                 maxSize = financeDataList.size();
             }
@@ -279,7 +243,6 @@ public class TContractCounterpartController extends BaseController {
             if (contactsDataList.size() > 0) {
                 contactsDataList.remove(0);
             }
-            eb.addRows(qualificationsDataList, qualificationsCellNames, rowIndex, 17);
             rowIndex = rowIndex + maxSize;
             index = index + 1;
 

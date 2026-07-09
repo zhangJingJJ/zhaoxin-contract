@@ -237,25 +237,34 @@
   padding: 15px 10px 0;
   position: relative;
 
+  .el-form {
+    width: 100%;
+  }
+
   /* 防止 el-col 被内部宽组件（如日期范围选择器）撑开 */
   .el-col {
     min-width: 0;
     overflow: hidden;
   }
 
+  .el-form--inline .el-form-item,
   .el-form-item {
     width: 100%;
-    display: flex;
+    display: flex !important;
+    flex-wrap: nowrap;
+    margin-right: 0;
     margin-bottom: 14px !important;
 
 
     .el-form-item__label {
-      flex-shrink: 0;
+      flex: 0 0 auto;
       padding-right: 12px;
+      white-space: nowrap;
     }
 
     .el-form-item__content {
-      flex: 1;
+      flex: 1 1 0;
+      min-width: 0;
     }
 
     .el-input,
@@ -270,6 +279,33 @@
     .el-date-editor--daterange,
     .el-date-editor--datetimerange {
       min-width: 0;
+      max-width: 100%;
+      display: flex !important;
+      align-items: center;
+      overflow: hidden;
+      white-space: nowrap;
+      box-sizing: border-box;
+
+      .el-range__icon,
+      .el-range__close-icon {
+        flex: 0 0 25px;
+        width: 25px;
+      }
+
+      .el-range-input {
+        flex: 1 1 0;
+        min-width: 0;
+        width: auto;
+      }
+
+      .el-range-separator {
+        flex: 0 0 auto;
+        width: auto;
+        min-width: 20px;
+        padding: 0 4px;
+        white-space: nowrap;
+        box-sizing: border-box;
+      }
     }
   }
 

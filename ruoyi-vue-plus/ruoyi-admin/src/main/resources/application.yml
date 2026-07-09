@@ -124,6 +124,32 @@ sa-token:
   # 是否输出操作日志
   is-log: true
 
+# 钉钉组织/用户同步与钉钉 OAuth 配置
+# 开启前需在钉钉开放平台创建企业内部应用，并授予通讯录读取权限。
+justauth:
+  enabled: ${JUSTAUTH_ENABLED:false}
+  # PC 端单点登录地址，前端路由通常为 http(s)://前端地址/sso
+  pcSSOUrl: ${JUSTAUTH_PC_SSO_URL:http://localhost/sso}
+  # 第三方登录失败后的前端跳转地址
+  pcErrorUrl: ${JUSTAUTH_PC_ERROR_URL:http://localhost}
+  type:
+    DINGTALK:
+      # 控制前端“同步钉钉”入口和钉钉 OAuth 入口是否启用
+      enabled: ${DINGTALK_ENABLED:false}
+      client-id: ${DINGTALK_CLIENT_ID:}
+      client-secret: ${DINGTALK_CLIENT_SECRET:}
+      redirect-uri: ${DINGTALK_REDIRECT_URI:http://localhost/dev-api/syncData/oauth/dingtalk/callback}
+  cache:
+    type: default
+
+dingMessage:
+  enabled: ${DINGTALK_MESSAGE_ENABLED:false}
+  agentId: ${DINGTALK_AGENT_ID:0}
+  client-id: ${DINGTALK_CLIENT_ID:}
+  client-secret: ${DINGTALK_CLIENT_SECRET:}
+  actionUrl: ${DINGTALK_ACTION_URL:}
+  pcActionUrl: ${DINGTALK_PC_ACTION_URL:}
+
 # security配置
 security:
   # 排除路径

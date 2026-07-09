@@ -442,155 +442,6 @@
       >
 
       <el-divider />
-      <div class="dialog-card-header">
-        <span class="dialog-card-title">资质信息</span>
-      </div>
-      <el-card
-        v-for="(attachment, index) in form.attachmentsArray"
-        :key="attachment.key"
-        class="dialog-card"
-      >
-        <div slot="header" class="clearfix">
-          <span>{{ "资质信息" + (index + 1) }}</span>
-          <span
-            v-if="viewShow"
-            class="el-icon-delete-solid"
-            style="float: right"
-            @click="removeAttachments(attachment)"
-          />
-        </div>
-        <el-row :gutter="20">
-          <el-col :span="12">
-            <el-form-item
-              label="资质文件"
-              :prop="'attachmentsArray.' + index + '.name'"
-              :rules="{
-                required: true,
-                message: '资质文件名称不能为空',
-                trigger: 'blur',
-              }"
-              label-width="88px"
-            >
-              <el-input
-                v-model="attachment.name"
-                placeholder="请输入资质文件名称"
-                maxlength="30"
-                show-word-limit
-                :disabled="formDisabled"
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item
-              label="上传附件"
-              :prop="'attachmentsArray.' + index + '.files'"
-              :rules="{
-                required: true,
-                message: '资质附件不能为空',
-                trigger: 'blur',
-              }"
-              label-width="88px"
-            >
-              <FileUploadLocal
-                v-model="attachment.files"
-                :limit="100"
-                :file-size="10"
-                :file-type="fileType"
-                style="width: 100%"
-                :disabled="formDisabled"
-                @input="fileUploadSuccess(attachment, $event)"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="20">
-          <el-col :span="12">
-            <el-form-item
-              label="开始时间"
-              :prop="'attachmentsArray.' + index + '.startDate'"
-              label-width="88px"
-            >
-              <el-date-picker
-                v-model="attachment.startDate"
-                clearable
-                style="width: 100%"
-                type="date"
-                value-format="yyyy-MM-dd"
-                placeholder="请选择资质开始时间"
-                :disabled="formDisabled"
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item
-              label="结束时间"
-              :prop="'attachmentsArray.' + index + '.endDate'"
-              label-width="88px"
-            >
-              <el-date-picker
-                v-model="attachment.endDate"
-                clearable
-                style="width: 70%"
-                type="date"
-                value-format="yyyy-MM-dd"
-                placeholder="请选择资质结束时间"
-                :disabled="formDisabled || attachment.forever == 1"
-              />
-              <el-checkbox
-                v-model="attachment.forever"
-                :true-label="1"
-                :false-label="0"
-                style="width: 30%; padding-left: 10px"
-                :disabled="formDisabled"
-                @change="changeAttachForever($event, attachment)"
-                >长期</el-checkbox
-              >
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item
-              label="证照编号"
-              :prop="'attachmentsArray.' + index + '.licenseNumber'"
-              label-width="88px"
-            >
-              <el-input
-                v-model="attachment.licenseNumber"
-                placeholder="请输入证照编号"
-                maxlength="100"
-                show-word-limit
-                :disabled="formDisabled"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item
-              label="备注"
-              :prop="'attachmentsArray.' + index + '.remarks'"
-              label-width="88px"
-            >
-              <el-input
-                v-model="attachment.remarks"
-                type="textarea"
-                placeholder="请输入备注"
-                maxlength="200"
-                show-word-limit
-                :disabled="formDisabled"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-card>
-      <el-button
-        v-if="viewShow"
-        :disabled="formDisabled"
-        @click="addAttachments"
-        ><span class="el-icon-plus" /> 添加资质文件</el-button
-      >
-      <el-divider />
       <div v-if="form.id != undefined" class="dialog-card-header">
         <span class="dialog-card-title">变更记录</span>
       </div>
@@ -626,7 +477,6 @@ import {
   changeStatus,
   deptTreeSelect,
 } from "@/api/conf/contractCounterpart";
-import { getToken } from "@/utils/auth";
 import orgSelect from "@/components/OrgSelect";
 import { mapGetters } from "vuex";
 import { searchCompany } from "@/api/tianyan";
@@ -656,7 +506,6 @@ export default {
       selectedUser: [],
       // 部门树
       deptPersonOptions: undefined,
-      fileType: ["png", "jpg", "jpeg", "pdf"],
       // 按钮loading
       buttonLoading: false,
       // 遮罩层
@@ -666,18 +515,6 @@ export default {
         bankJsonArray: [],
         contractCounterpartHead: "",
         contactsArray: [],
-        attachmentsArray: [
-          {
-            name: "",
-            files: "",
-            remarks: "",
-            realName: "",
-            startDate: undefined,
-            endDate: undefined,
-            forever: 0,
-            licenseNumber: "",
-          },
-        ],
         forever: 0,
       },
       // 表单校验
@@ -790,16 +627,11 @@ export default {
       getContractCounterpart(id).then((response) => {
         this.loading = false;
         response.data.contactsArray = JSON.parse(response.data.contacts);
-        response.data.attachmentsArray = JSON.parse(response.data.attachments);
         response.data.bankJsonArray = JSON.parse(response.data.bankJson);
         response.data.contactsArray =
           response.data.contactsArray == null
             ? []
             : response.data.contactsArray;
-        response.data.attachmentsArray =
-          response.data.attachmentsArray == null
-            ? []
-            : response.data.attachmentsArray;
         response.data.bankJsonArray =
           response.data.bankJsonArray == null
             ? []
@@ -821,16 +653,11 @@ export default {
       getContractCounterpart(id).then((response) => {
         this.loading = false;
         response.data.contactsArray = JSON.parse(response.data.contacts);
-        response.data.attachmentsArray = JSON.parse(response.data.attachments);
         response.data.bankJsonArray = JSON.parse(response.data.bankJson);
         response.data.contactsArray =
           response.data.contactsArray == null
             ? []
             : response.data.contactsArray;
-        response.data.attachmentsArray =
-          response.data.attachmentsArray == null
-            ? []
-            : response.data.attachmentsArray;
         response.data.bankJsonArray =
           response.data.bankJsonArray == null
             ? []
@@ -867,9 +694,7 @@ export default {
         businessStartDate: undefined,
         businessEndDate: undefined,
         contacts: undefined,
-        attachments: undefined,
         contactsArray: [],
-        attachmentsArray: [],
         bankJsonArray: [],
         createBy: undefined,
         createTime: undefined,
@@ -897,7 +722,6 @@ export default {
         if (valid) {
           this.buttonLoading = true;
           this.form.contacts = JSON.stringify(this.form.contactsArray);
-          this.form.attachments = JSON.stringify(this.form.attachmentsArray);
           this.form.bankJson = JSON.stringify(this.form.bankJsonArray);
           // 最少有一个联系人信息
           // if (this.form.contactsArray.length == 0) {
@@ -972,34 +796,9 @@ export default {
         this.form.contactsArray.splice(index, 1);
       }
     },
-    /** 表单新增资质信息操作 */
-    addAttachments() {
-      this.form.attachmentsArray.push({
-        key: Date.now(),
-        name: "",
-        files: [],
-        remarks: "",
-        forever: 0,
-        startDate: undefined,
-        endDate: undefined,
-      });
-    },
-    /** 表单删除资质信息操作 */
-    removeAttachments(item) {
-      var index = this.form.attachmentsArray.indexOf(item);
-      if (index !== -1) {
-        this.form.attachmentsArray.splice(index, 1);
-      }
-    },
-    fileUploadSuccess(attachment, list) {},
     changeForever(value) {
       if (value == 1) {
         this.form.businessEndDate = "";
-      }
-    },
-    changeAttachForever(value, form) {
-      if (value == 1) {
-        form.endDate = "";
       }
     },
     handleChange(value) {

@@ -162,9 +162,9 @@ public class DesignerAdapterUtil {
             if (nextNode.getType().equals("approver")) {
                 nextId = nextNode.getNodeId();
             } else if (nextNode.getType().equals("empty")) {
-                throw new ServiceException("json数据格式错误，父节点没有condition，这个不该是empty");
+                throw new ServiceException("流程条件设置不完整，请检查分支条件后重新保存。");
             } else {
-                throw new ServiceException("暂未实现");
+                throw new ServiceException("当前版本暂不支持该流程节点，请删除该节点或改为审批节点后重新保存。");
             }
         } else {
             // 既没有childNode，也没有conditionNode.跳转到外层
@@ -230,7 +230,7 @@ public class DesignerAdapterUtil {
 
     	//根节点可能是childNode,也可能是conditionNodes
         if (child.getType().equals("copy")) {
-            throw new ServiceException("抄送功能暂未实现，请不要选择抄送");
+            throw new ServiceException("当前版本暂不支持抄送节点，请先删除抄送节点后再保存流程。");
         }
         allChildNodes.add(child);
         child.setOuterNodeId(outerNodeId);

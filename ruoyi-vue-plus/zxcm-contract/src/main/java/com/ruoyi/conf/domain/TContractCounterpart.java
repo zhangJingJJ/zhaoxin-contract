@@ -133,13 +133,6 @@ public class TContractCounterpart extends BaseEntity {
     private String contacts;
 
     /**
-     * 资质信息 [{"uid":"1629772356679385090","name":"示例资质文件.docx","from":"template","type":"0","url":"/profile/upload/contract/example.docx"}]
-     */
-    @Size(min = 0, max = 4000, message = "资质信息过多，请不要填写过多的资质信息")
-    @Compare(value = "资质信息", showDetail = false)
-    private String attachments;
-
-    /**
      * 银行账号 数组[]，包含所属银行、开户行、账号 [{bankName:"中国银行",bankDeposit: "中国银行复兴路支行"cardNo: "122992929292"}]
      */
     @Size(min = 0, max = 4000, message = "银行信息过多，请不要填写过多的银行信息")

@@ -432,58 +432,10 @@
                           </el-select>
                         </el-form-item>
                       </td>
-                      <td class="tdLabel" style="width: 15%">资质信息</td>
-                      <td>
-                        <el-form-item
-                          label="申请资质明细"
-                          prop="qualifications"
-                        >
-                          <credential-select
-                            ref="credentialSelect"
-                            v-model="form.qualifications"
-                            button-type="input"
-                            title="申请资质明细"
-                            type="qualification"
-                          />
-                        </el-form-item>
-                      </td>
+                      <td class="tdLabel" style="width: 15%">&nbsp;</td>
+                      <td />
                     </tr>
                     <tr>
-                      <td class="tdLabel" style="width: 15%">所属项目</td>
-                      <td>
-                        <el-form-item label="所属项目" prop="projectName">
-                          <el-input
-                            v-model="form.projectName"
-                            placeholder="请输入所属项目"
-                            style="width: 100%"
-                            maxlength="50"
-                            clearable
-                          />
-                        </el-form-item>
-                      </td>
-                      <td class="tdLabel" style="width: 15%">项目编号</td>
-                      <td>
-                        <el-form-item label="项目编号" prop="projectCode">
-                          <el-input
-                            v-model="form.projectCode"
-                            placeholder="请输入项目编号"
-                            maxlength="30"
-                          />
-                        </el-form-item>
-                      </td>
-                    </tr>
-                    <tr>
-                      <!-- <td class="tdLabel" style="width: 15%">项目经理</td>
-                      <td>
-                        <el-form-item label="项目经理" prop="projectManager">
-                          <el-input
-                            v-model="form.projectManager"
-                            placeholder="请输入项目经理"
-                            maxlength="30"
-                          />
-                        </el-form-item>
-                      </td> -->
-
                       <td class="tdLabel">
                         <span style="color: #ff6060">*</span>&nbsp;合同摘要
                       </td>
@@ -519,7 +471,7 @@
                         >&nbsp;是否为公司模板
                       </td>
                       <td>
-                        <el-form-item label="项目编号" prop="isTemplate">
+                        <el-form-item label="是否为公司模板" prop="isTemplate">
                           <el-radio-group v-model="form.isTemplate">
                             <el-radio
                               v-for="dict in dict.type.sys_yes_no"
@@ -579,7 +531,10 @@
                         <el-form-item label="申请部门" prop="applyDept">
                           <el-select
                             v-model="form.applyDept"
-                            placeholder="请选择部门"
+                            :placeholder="applyDeptPlaceholder"
+                            :disabled="myDepts.length === 0"
+                            no-data-text="不归属部门"
+                            @change="handleApplyDeptChange"
                           >
                             <el-option
                               v-for="item in myDepts"
@@ -660,8 +615,6 @@ import { getContractDraft } from "@/api/contract/contractDraft";
 import { mapGetters } from "vuex";
 import { firstErrorFocus } from "@/utils/validate";
 import selectContractDialog from "@/views/components/BizDialog/SelectContractDialog";
-import CredentialTransfer from "@/components/CredentialTransfer";
-import CredentialSelect from "@/components/CredentialSelect";
 import {
   highPrecisionAdd,
   highPrecisionReduce,
@@ -679,8 +632,6 @@ export default {
     selectContractDialog,
     merchant,
     contractInfo,
-    CredentialTransfer,
-    CredentialSelect,
     flowShow,
   },
   dicts: [
@@ -690,7 +641,6 @@ export default {
     "CONTRACT_STAMP_ORDER",
     "INVOICE_TYPE",
     "sys_yes_no",
-    "CERTIFICATE_TYPE",
     "relate_type",
     "end_time_type",
   ],
@@ -725,8 +675,8 @@ export default {
       partnerOptions: [],
       isSubmit: false,
       myDepts: [],
+      myDeptsLoaded: false,
       fileEdit: true,
-      hasExt: false,
       // 表单参数
       form: {
         contractId: undefined,
@@ -738,10 +688,8 @@ export default {
         applyUserName: undefined,
         applyDeptName: undefined,
         stampTypeArray: [],
-        certificateType: [],
         subjectsArray: [],
         partnersArray: [],
-        certificateTypeArray: [],
         uploadFileArray: [],
         contractName: undefined,
         amount: 0,
@@ -759,17 +707,12 @@ export default {
         stampOrder: "0",
         invoiceType: "special",
         remarks: "",
-        projectId: "",
-        projectName: "",
-        projectCode: "",
         isTemplate: "N",
         renewal: undefined,
         renewalText: undefined,
-        projectManager: undefined,
         moneyPeriod: "",
         merchant: "",
         amountCN: "",
-        qualifications: [],
         endTimeType: "fixed",
       },
       // 表单校验
@@ -807,6 +750,9 @@ export default {
         ],
         instanceDefKey: [
           { required: true, message: "审批流程不能为空", trigger: "change" },
+        ],
+        applyDept: [
+          { validator: this.checkApplyDept, trigger: "change" },
         ],
         tax: [
           { required: true, message: "税率不能为空", trigger: "blur" },
@@ -862,6 +808,9 @@ export default {
     chinese() {
       return getAmountChinese(this.form.amount);
     },
+    applyDeptPlaceholder() {
+      return this.myDepts.length > 0 ? "请选择部门" : "不归属部门";
+    },
   },
   mounted() {},
   methods: {
@@ -870,40 +819,31 @@ export default {
       this.pageLoading = true;
       this.form.applyUserId = this.userInfo.userId;
       this.form.applyUserName = this.userInfo.nickName;
-      this.form.applyDept = "" + this.userInfo.deptIds[0];
-      this.form.applyDeptName = this.userInfo.deptNames[0];
+      this.clearApplyDept();
+      this.myDeptsLoaded = false;
 
-      // 将deptIds和deptNames组成一个数组对象
       getMyDept()
         .then((res) => {
-          this.myDepts = [];
-          if (res.data.length > 0) {
-            this.form.applyDept = "" + res.data[0].deptId;
-            this.form.applyDeptName = res.data[0].deptName;
-          }
-          for (var i = 0; i < res.data.length; i++) {
-            this.myDepts.push({
-              value: "" + res.data[i].deptId,
-              label: "" + res.data[i].deptName,
-            });
-          }
+          this.myDepts = (res.data || [])
+            .filter((dept) => dept.deptType === "dept")
+            .map((dept) => ({
+              value: "" + dept.deptId,
+              label: "" + dept.deptName,
+            }));
+          this.myDeptsLoaded = true;
+          this.resolveApplyDeptFromOptions();
         })
-        .catch((err) => {});
+        .catch((err) => {
+          this.myDepts = [];
+          this.myDeptsLoaded = true;
+          this.resolveApplyDeptFromOptions();
+        });
 
       this.form.contractId = contractId;
 
       getContractDraft(contractId).then((response) => {
         response.data.fileGroupJson = JSON.parse(response.data.fileGroup);
         this.contractInfo = response.data;
-        if (
-          this.contractInfo.auditForm != null &&
-          this.contractInfo.auditForm.qualificationsArray != null &&
-          this.contractInfo.auditForm.qualificationsArray.length > 0
-        ) {
-          this.form.qualifications = JSON.parse(
-            this.contractInfo.auditForm.qualificationsArray
-          );
-        }
         const code = response.data.form.instanceDefKey;
         if (code != null) {
           this.getWorkflowName(code);
@@ -916,22 +856,17 @@ export default {
           this.form.endTime = this.contractInfo.auditForm.endTime;
           this.form.endTimeType = this.contractInfo.auditForm.endTimeType;
           this.form.contractType = this.contractInfo.auditForm.contractType;
-          this.form.projectId = this.contractInfo.auditForm.projectId;
-          this.form.projectName = this.contractInfo.auditForm.projectName;
-          this.form.projectCode = this.contractInfo.auditForm.projectCode;
-          this.form.projectManager = this.contractInfo.auditForm.projectManager;
           this.form.effectiveTime = this.contractInfo.auditForm.effectiveTime;
           this.form.isTemplate = this.contractInfo.auditForm.isTemplate;
           this.form.moneyPeriod = this.contractInfo.auditForm.moneyPeriod;
           this.form.renewalText = this.contractInfo.auditForm.renewalText;
           this.form.renewal = this.contractInfo.auditForm.renewal;
-          this.form.certificateTypeArray = JSON.parse(
-            this.contractInfo.auditForm.certificateType
-          );
 
           if (this.contractInfo.auditForm.applyDept) {
-            this.form.applyDept = this.contractInfo.auditForm.applyDept;
-            this.form.applyDeptName = this.contractInfo.auditForm.applyDeptName;
+            this.setApplyDept(
+              this.contractInfo.auditForm.applyDept,
+              this.contractInfo.auditForm.applyDeptName
+            );
           }
 
           // 初始化合作方和签约主体
@@ -971,9 +906,6 @@ export default {
           this.form.stampTypeArray = JSON.parse(
             this.contractInfo.auditForm.stampType
           );
-          this.form.certificateType = JSON.parse(
-            this.contractInfo.auditForm.certificateType
-          );
           this.form.tax = this.contractInfo.auditForm.tax;
           this.form.taxAmount = this.contractInfo.auditForm.taxAmount;
           this.form.invoiceType = this.contractInfo.auditForm.invoiceType;
@@ -998,14 +930,6 @@ export default {
         this.$refs.moneyInput.init(this.form.amount);
         this.$refs.moneyInput2.init(this.form.excludeTaxAmount);
 
-        // 解析是否显示扩展字段
-        if (
-          this.contractInfo.form.jsonArray &&
-          this.contractInfo.form.jsonArray.length > 0
-        ) {
-          this.hasExt = true;
-        }
-
         if (this.contractInfo.merchant) {
           this.$refs.merchant.setValue(JSON.parse(this.contractInfo.merchant));
         }
@@ -1021,8 +945,74 @@ export default {
 
         // 拉取临时保存的数据
         this.browserGet();
+        this.resolveApplyDeptFromOptions();
       });
       this.searchTask();
+    },
+    checkApplyDept(rule, value, callback) {
+      if (this.contractInfo.contractStock === "1") {
+        return callback();
+      }
+      if (!this.myDeptsLoaded) {
+        return callback(new Error("申请部门加载中，请稍后"));
+      }
+      if (this.myDepts.length === 0) {
+        return callback(new Error("当前账号不归属部门"));
+      }
+      if (!value) {
+        return callback(new Error("请选择申请部门"));
+      }
+      callback();
+    },
+    normalizeApplyDept() {
+      if (this.form.applyDept !== undefined && this.form.applyDept !== null) {
+        this.form.applyDept = "" + this.form.applyDept;
+      }
+    },
+    clearApplyDept() {
+      this.form.applyDept = undefined;
+      this.form.applyDeptName = undefined;
+    },
+    resolveApplyDeptFromOptions() {
+      if (!this.myDeptsLoaded) {
+        return;
+      }
+      this.normalizeApplyDept();
+      const selectedDept = this.myDepts.find(
+        (item) => item.value === this.form.applyDept
+      );
+      if (selectedDept) {
+        this.form.applyDeptName = selectedDept.label;
+        return;
+      }
+      if (this.myDepts.length > 0) {
+        this.setApplyDept(this.myDepts[0].value, this.myDepts[0].label);
+      } else {
+        this.clearApplyDept();
+      }
+    },
+    syncApplyDeptName() {
+      this.normalizeApplyDept();
+      const dept = this.myDepts.find(
+        (item) => item.value === this.form.applyDept
+      );
+      if (dept) {
+        this.form.applyDeptName = dept.label;
+      } else {
+        this.resolveApplyDeptFromOptions();
+      }
+    },
+    setApplyDept(deptId, deptName) {
+      this.form.applyDept =
+        deptId === undefined || deptId === null ? undefined : "" + deptId;
+      if (deptName !== undefined && deptName !== null) {
+        this.form.applyDeptName = deptName;
+      } else {
+        this.syncApplyDeptName();
+      }
+    },
+    handleApplyDeptChange(value) {
+      this.setApplyDept(value);
     },
     // 验证结束时间
     checkEndTime(rule, value, callback) {
@@ -1130,6 +1120,7 @@ export default {
           this.$refs.merchant.setValue(JSON.parse(contract.merchant));
         }
         this.form = contract;
+        this.resolveApplyDeptFromOptions();
         if (this.$refs.moneyInput) this.$refs.moneyInput.init(this.form.amount);
         if (this.$refs.moneyInput2) {
           this.$refs.moneyInput2.init(this.form.excludeTaxAmount);
@@ -1169,6 +1160,8 @@ export default {
         return;
       }
 
+      this.resolveApplyDeptFromOptions();
+
       this.$refs["form"].validate((valid) => {
         if (valid) {
           const that = this;
@@ -1178,12 +1171,6 @@ export default {
           that.form.subjects = JSON.stringify(that.form.subjectsArray);
           that.form.partners = JSON.stringify(that.form.partnersArray);
           that.form.stampType = JSON.stringify(that.form.stampTypeArray);
-          that.form.certificateType = JSON.stringify(
-            that.form.certificateTypeArray
-          );
-          that.form.qualificationsArray = JSON.stringify(
-            that.form.qualifications
-          );
           that.form.uploadFile = JSON.stringify(that.form.uploadFileArray);
 
           // 提交数据

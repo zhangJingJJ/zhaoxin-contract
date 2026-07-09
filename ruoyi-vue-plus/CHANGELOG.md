@@ -7,12 +7,13 @@
 
 ## [Unreleased]
 
-### 移除 / Removed
-- 移除已无后端实现的钉钉登录与钉钉组织同步（后端 `zxcm-syncData` 早已删除，前端为调用死接口 `/syncData/**` 的孤儿）：
-  删除登录页钉钉登录入口、用户管理"同步钉钉"按钮、`api/syncData/syncData.js`、钉钉 logo 资源、
-  settings store 中 `dingEnabled` 装配，以及根 `pom.xml` 中悬空的 `dingtalk` 依赖声明与版本属性
+### 新增 / Added
+- 恢复钉钉组织与用户同步能力：重新接入 `zxcm-third/zxcm-syncData` 后端模块、`/syncData/user/synDingDeptToSys`
+  接口、用户管理页"同步钉钉"按钮和 `dingEnabled` 前端配置装配。
 
 ### 修复 / Fixed
+- 修复钉钉同步旧逻辑的可用性问题：异步任务补齐租户上下文、同步锁前置防止重复触发、配置缺失时给出明确错误；
+  同步用户时保留已有角色，部门 / 用户 / 负责人映射增加空值保护与自愈处理，默认未开启钉钉时不影响系统启动。
 - 修复登录报错 `Unknown column 'u.reset_password_time'`：`zxcm_init.sql` 的 `sys_user`
   建表语句缺少 `RESET_PASSWORD_TIME` 列（实体 `SysUser`、`SysUserMapper.xml`、`SysLoginService`
   密码有效期校验均依赖该列）。已补列定义并对齐 `INSERT` 值；存量库需执行
@@ -51,7 +52,7 @@
 - 移除泄露第三方付费 API 凭据的孤立页面
 - 移除已无后端实现的文档比对功能（前端 compare / pdfCompare 页面、相关菜单与映射）
 - 移除系统授权（license）与代码加密/混淆（Allatori）相关模块与构建步骤
-- 清理 31 个指向不存在前端页面的死菜单（用印/复核/变更/资质/报表等商业版功能）及其权限、角色/模块映射；同步清理 25 个孤立前端 API 桩与 4 个孤立死组件
+- 清理 31 个指向不存在前端页面的死菜单（用印/复核/变更/报表等商业版功能）及其权限、角色/模块映射；同步清理 25 个孤立前端 API 桩与 4 个孤立死组件
 
 ### 测试 / Tests
 - 新增合同字段变更追踪（`CompareUtils`）单元测试（9 个用例）

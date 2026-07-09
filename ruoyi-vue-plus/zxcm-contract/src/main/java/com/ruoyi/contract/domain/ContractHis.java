@@ -292,15 +292,6 @@ public class ContractHis extends BaseEntity {
      */
     private String inouttype;
     /**
-     * 扩展表单配置
-     */
-    private String extForm;
-    /**
-     * 扩展表单字段
-     */
-    private String extData;
-
-    /**
      * 变更单id
      */
     private Long changeId;
@@ -349,10 +340,6 @@ public class ContractHis extends BaseEntity {
      * 账期
      */
     private String moneyPeriod; 
-    /**
-     * 公司资质
-     */
-    private String certificateType;
     /**
      * 是否续约
      */

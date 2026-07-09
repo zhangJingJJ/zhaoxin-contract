@@ -81,12 +81,6 @@ public class TContractCounterpartVo {
     private String contacts;
 
     /**
-     * 资质信息
-     */
-    @ApiModelProperty(value = "资质信息")
-    private String attachments;
-
-    /**
      * 银行信息
      */
     @ApiModelProperty(value = "银行信息")

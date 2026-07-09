@@ -93,16 +93,6 @@
             </el-form-item>
           </el-col>
           <el-col :span="6">
-            <el-form-item label="所属项目" prop="projectName">
-              <el-input
-                v-model="queryParams.projectName"
-                placeholder="请输入所属项目"
-                clearable
-                @keyup.enter.native="handleQuery"
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="6">
             <el-form-item label="生效时间" prop="effectiveTime">
               <el-date-picker
                 v-model="queryParams.effectiveTime"
@@ -161,26 +151,6 @@
               <el-input
                 v-model="queryParams.remarks"
                 placeholder="请输入备注"
-                clearable
-                @keyup.enter.native="handleQuery"
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="6">
-            <el-form-item label="扩展表单配置" prop="extForm">
-              <el-input
-                v-model="queryParams.extForm"
-                placeholder="请输入扩展表单配置"
-                clearable
-                @keyup.enter.native="handleQuery"
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="6">
-            <el-form-item label="扩展表单字段" prop="extData">
-              <el-input
-                v-model="queryParams.extData"
-                placeholder="请输入扩展表单字段"
                 clearable
                 @keyup.enter.native="handleQuery"
               />
@@ -304,7 +274,6 @@
               />
             </template>
           </el-table-column>
-          <el-table-column label="所属项目" align="center" prop="projectName" />
           <el-table-column
             label="生效时间"
             align="center"
@@ -344,8 +313,6 @@
             </template>
           </el-table-column>
           <el-table-column label="备注" align="center" prop="remarks" />
-          <el-table-column label="扩展表单配置" align="center" prop="extForm" />
-          <el-table-column label="扩展表单字段" align="center" prop="extData" />
           <el-table-column label="申请人" align="center" prop="applyUserId" />
           <el-table-column label="申请部门" align="center" prop="applyDept" />
           <el-table-column label="租户id" align="center" prop="tenantId" />
@@ -447,13 +414,6 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="所属项目" prop="projectName">
-          <el-input
-            v-model="form.projectName"
-            placeholder="请输入所属项目"
-            show-word-limit
-          />
-        </el-form-item>
         <el-form-item label="生效时间" prop="effectiveTime">
           <el-date-picker
             v-model="form.effectiveTime"
@@ -496,20 +456,6 @@
             v-model="form.remarks"
             type="textarea"
             placeholder="请输入内容"
-            show-word-limit
-          />
-        </el-form-item>
-        <el-form-item label="扩展表单配置" prop="extForm">
-          <el-input
-            v-model="form.extForm"
-            placeholder="请输入扩展表单配置"
-            show-word-limit
-          />
-        </el-form-item>
-        <el-form-item label="扩展表单字段" prop="extData">
-          <el-input
-            v-model="form.extData"
-            placeholder="请输入扩展表单字段"
             show-word-limit
           />
         </el-form-item>
@@ -588,14 +534,11 @@ export default {
         currencyName: undefined,
         amount: undefined,
         inouttype: undefined,
-        projectName: undefined,
         effectiveTime: undefined,
         endTime: undefined,
         stampOrder: undefined,
         stampType: undefined,
         remarks: undefined,
-        extForm: undefined,
-        extData: undefined,
         applyUserId: undefined,
         applyDept: undefined,
         tenantId: undefined
@@ -636,12 +579,6 @@ export default {
           { required: true, message: '印章类型不能为空', trigger: 'change' }
         ],
         remarks: [{ required: true, message: '备注不能为空', trigger: 'blur' }],
-        extForm: [
-          { required: true, message: '扩展表单配置不能为空', trigger: 'blur' }
-        ],
-        extData: [
-          { required: true, message: '扩展表单字段不能为空', trigger: 'blur' }
-        ],
         applyUserId: [
           { required: true, message: '申请人不能为空', trigger: 'blur' }
         ],
@@ -690,14 +627,11 @@ export default {
         currencyName: undefined,
         amount: undefined,
         inouttype: undefined,
-        projectName: undefined,
         effectiveTime: undefined,
         endTime: undefined,
         stampOrder: '0',
         stampType: undefined,
         remarks: undefined,
-        extForm: undefined,
-        extData: undefined,
         applyUserId: undefined,
         applyDept: undefined,
         createBy: undefined,
