@@ -57,7 +57,6 @@
 
 <script>
 import request from "@/utils/request";
-import { getContractDraft } from "@/api/contract/contractDraft";
 export default {
   props: {
     width: {
@@ -91,23 +90,6 @@ export default {
       });
       this.ids = [];
       this.dialogVisible = true;
-    },
-    changeFileShow(changeId, contractName) {
-      this.contractName = contractName;
-      this.getChangeFile(changeId);
-      this.ids = [];
-      this.dialogVisible = true;
-    },
-    getChangeFile(changeId) {
-      this.loading = true;
-      request({
-        url: "/contract/contractDetail/changeFiles",
-        method: "get",
-        params: { changeId: changeId },
-      }).then((response) => {
-        this.docsList = JSON.parse(response.data.files);
-        this.loading = false;
-      });
     },
     getList(param) {
       this.loading = true;

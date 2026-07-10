@@ -132,8 +132,6 @@ So in order to run the tests against the built-in methods, invalidate that file 
     and attempts to set "value" properties will fail
     silently on non-DOM objects.
 
-    https://github.com/kriskowal/es5-shim/issues#issue/5
-
 * /!\ Object.defineProperties
 
     This uses the Object.defineProperty shim

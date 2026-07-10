@@ -18,20 +18,21 @@
 --   本脚本不清空流程引擎设计表 act_designer 以及 sys_* 系统配置表（除 sys_dept）。
 -- =============================================================================
 
+SET FOREIGN_KEY_CHECKS = 0;
+
 -- 业务数据表（合同、配置、表单、通知、同步等）
 truncate table conf_archives;
 truncate table conf_bill_rule_ext;
 truncate table conf_contract_counterpart;
-truncate table conf_counterpart_evaluate;
-truncate table conf_document;
 truncate table conf_file;
 truncate table conf_fulfil_template;
-truncate table conf_seal;
 truncate table conf_signing_subject;
 truncate table contract_archives_file;
+truncate table contract_audit_form;
 truncate table contract_borrow;
 truncate table contract_change_form;
 truncate table contract_collab;
+truncate table contract_collab_checker;
 truncate table contract_collab_record;
 truncate table contract_collab_users;
 truncate table contract_dispute_node;
@@ -47,8 +48,6 @@ truncate table contract_remarks;
 truncate table contract_review;
 truncate table contract_seal;
 truncate table contract_seal_notes;
-truncate table form_field;
-truncate table form_table_field;
 truncate table notify_announcement;
 truncate table notify_announcement_send;
 truncate table notify_log;
@@ -58,3 +57,5 @@ truncate table sync_user;
 #初始一条数据的表
 truncate table sys_dept;
 INSERT INTO `sys_dept`(`DEPT_ID`, `TENANT_ID`, `PARENT_ID`, `ANCESTORS`, `DEPT_NAME`, `ORDER_NUM`, `LEADER`, `PHONE`, `EMAIL`, `STATUS`, `DEL_FLAG`, `CREATE_BY`, `CREATE_TIME`, `UPDATE_BY`, `UPDATE_TIME`, `DEPT_CODE`, `DEPT_TYPE`, `LEADER_NAME`, `ASSISTANT`, `ASSISTANT_NAME`) VALUES (100, '00000000', 0, '0', '总公司', 0, '1', '', '', '0', '0', 'admin', '2022-07-07 19:54:31', 'zxcmAdmin', '2024-08-12 18:24:09', 'CODE_1', 'company', '超级管理员', NULL, NULL);
+
+SET FOREIGN_KEY_CHECKS = 1;

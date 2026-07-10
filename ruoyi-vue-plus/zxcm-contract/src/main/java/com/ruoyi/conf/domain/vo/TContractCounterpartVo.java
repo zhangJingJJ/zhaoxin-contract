@@ -155,15 +155,6 @@ public class TContractCounterpartVo {
      */
     private Integer collTimes = 0;
     /**
-     * 最后一次信用查询时间
-     */
-    private Date lastCredit;
-    /**
-     * 信用状态
-     */
-    private String creditStatus;
-
-    /**
      * 相对方负责人
      */
     private String contractCounterpartHead;
@@ -187,11 +178,6 @@ public class TContractCounterpartVo {
      * 纠纷状态
      */
     private String disputeStatus;
-
-    /**
-     * 信用查询结果
-     */
-    private String tycResult;
 
     /**
      * 是否被拉黑

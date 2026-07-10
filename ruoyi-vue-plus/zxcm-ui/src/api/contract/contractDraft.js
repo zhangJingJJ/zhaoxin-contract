@@ -1,14 +1,5 @@
 import request from "@/utils/request";
 
-// 合同任务
-export function myContractList(query) {
-  return request({
-    url: "/contract/contractDraft/myContractList",
-    method: "get",
-    params: query,
-  });
-}
-
 // 查询关联合同列表
 export function relatedContractList(query) {
   return request({
@@ -79,28 +70,6 @@ export function delContractDraft(id) {
   });
 }
 
-// 添加协同人
-export function addContractCollaborators(data) {
-  return request({
-    url: "/contract/contractDraft/addContractCollaborators",
-    method: "put",
-    data: data,
-  });
-}
-
-// 协同状态修改
-export function changeCoordinationStatus(id, coordinationStatus) {
-  const data = {
-    id,
-    coordinationStatus,
-  };
-  return request({
-    url: "/contract/contractDraft/changeStatus",
-    method: "put",
-    data: data,
-  });
-}
-
 // 增加新版本
 export function addNewVersion(data) {
   return request({
@@ -116,12 +85,5 @@ export function contractFilesList(contractId) {
     url: "/contract/contractDetail/contractFilesList",
     method: "get",
     params: { contractId: contractId },
-  });
-}
-// 查询部门下人拉树结构
-export function deptTreeSelect() {
-  return request({
-    url: "/conf/treeSelect/userSelect",
-    method: "get",
   });
 }

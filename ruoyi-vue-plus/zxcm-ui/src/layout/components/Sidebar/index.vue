@@ -230,46 +230,15 @@ export default {
             if (citem.meta) {
               citem.meta.showNum = undefined;
               citem.meta.isTop = false;
-              //我修订的合同
-              if (citem.path === "revise") {
-                citem.meta.showNum = this.tipCount.myEditCount;
-                total = total + this.tipCount.myEditCount;
-              }
               //双章提醒
               if (citem.path === "contractAudit") {
                 citem.meta.showNum = this.tipCount.uploadSealCount;
                 total = total + this.tipCount.uploadSealCount;
               }
-              //到期提醒
-              if (citem.path === "contractRemind") {
-                citem.meta.showNum = this.tipCount.remindCount;
-                total = total + this.tipCount.remindCount;
-              }
-              //协同提醒
-              if (citem.path === "draftCoordination") {
-                citem.meta.showNum = this.tipCount.coorCount;
-                citem.meta.isTop = true;
-                total = total + this.tipCount.coorCount;
-              }
-              //用印提醒
-              if (citem.path === "seal" && item.path == "/auditFlow") {
-                citem.meta.showNum = this.tipCount.sealCount;
-                total = total + this.tipCount.sealCount;
-              }
-              //复核提醒
-              if (citem.path === "review") {
-                citem.meta.showNum = this.tipCount.toReviewCount;
-                total = total + this.tipCount.toReviewCount;
-              }
               //待我审批提醒
               if (citem.path === "contractAuditForm") {
                 citem.meta.showNum = this.tipCount.myAuditCount;
                 total = total + this.tipCount.myAuditCount;
-              }
-              //待办任务
-              if (citem.path === "fulfilTask") {
-                citem.meta.showNum = this.tipCount.todoTaskCount;
-                total = total + this.tipCount.todoTaskCount;
               }
 
               if (citem.meta.showNum || citem.meta.showNum === 0) {

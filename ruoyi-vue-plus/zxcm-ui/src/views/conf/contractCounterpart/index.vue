@@ -235,35 +235,6 @@
             </template>
           </el-table-column>
           <el-table-column
-            v-if="tianyanchaEnable == 'true'"
-            property="lastCredit"
-            align="center"
-            width="150px"
-            label="最近一次信用查询时间"
-          />
-
-          <el-table-column
-            v-if="tianyanchaEnable == 'true'"
-            property="creditStatus"
-            align="center"
-            label="信用状态"
-            width="150px"
-          >
-            <template slot-scope="scope">
-              <el-tag
-                v-if="scope.row.creditStatus"
-                :type="
-                  scope.row.creditStatus === 'normal' ? 'success' : 'danger'
-                "
-                disable-transitions
-              >
-                {{ scope.row.creditStatus === "normal" ? "正常" : "" }}
-                {{ scope.row.creditStatus === "bzx" ? "被执行" : "" }}
-                {{ scope.row.creditStatus === "zdwf" ? "重大违法" : "" }}
-              </el-tag>
-            </template>
-          </el-table-column>
-          <el-table-column
             property="disputeStatus"
             align="center"
             label="纠纷状态"
@@ -294,14 +265,6 @@
             fixed="right"
           >
             <template slot-scope="scope"> 
-              <el-button
-                v-if="tianyanchaEnable == 'true'"
-                v-hasPermi="['conf:contractCounterpart:query']"
-                size="mini"
-                type="text"
-                icon="el-icon-search"
-                @click.stop="onZnQcc(scope.row)"
-              >信用查询</el-button>
               <el-button
                 v-hasPermi="['conf:contractCounterpart:query']"
                 size="mini"
@@ -393,7 +356,6 @@
         <el-button @click="upload.open = false">取 消</el-button>
       </div>
     </el-dialog>
-    <ZnQcc ref="ZnQcc" />
     <edit ref="edit" @getList="getList" />
   </div>
 </template>
@@ -401,23 +363,18 @@
 <script>
 import {
   listContractCounterpart,
-  getContractCounterpart,
   delContractCounterpart,
-  addContractCounterpart,
   updateContractCounterpart,
-  changeStatus,
-  deptTreeSelect
+  changeStatus
 } from '@/api/conf/contractCounterpart'
 import { getToken } from '@/utils/auth'
-import ZnQcc from '@/components/ZnQcc'
-import orgSelect from '@/components/OrgSelect'
 import { mapGetters } from 'vuex'
 import edit from './edit'
 
 export default {
   name: 'ContractCounterpart',
   dicts: ['BUSINESS_STATUS', 'sys_yes_no', 'PARTNER_TYPE'],
-  components: { orgSelect, ZnQcc, edit },
+  components: { edit },
   data() {
     return {
       // 选中数组
@@ -469,9 +426,6 @@ export default {
     }
   },
   computed: {
-    tianyanchaEnable() {
-      return this.$store.state.settings.tianyanchaEnable
-    },
     ...mapGetters(['userInfo'])
   },
   created() {
@@ -673,10 +627,6 @@ export default {
     // 提交上传文件
     submitFileForm() {
       this.$refs.upload.submit()
-    },
-
-    onZnQcc(data) {
-      this.$refs.ZnQcc.open(data.contractCounterpartName)
     }
   }
 }

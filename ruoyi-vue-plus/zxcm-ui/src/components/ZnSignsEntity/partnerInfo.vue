@@ -27,22 +27,6 @@
             </td>
           </tr>
           <tr>
-            <td class="tdLabel" width="15%">
-              <el-form-item>信用状态</el-form-item>
-            </td>
-            <td width="35%">
-              <el-form-item>
-                <el-tag
-                  v-if="info.creditStatus"
-                  :type="info.creditStatus === 'normal' ? 'success' : 'danger'"
-                  disable-transitions
-                >
-                  {{ info.creditStatus === "normal" ? "正常" : "" }}
-                  {{ info.creditStatus === "bzx" ? "被执行" : "" }}
-                  {{ info.creditStatus === "zdwf" ? "重大违法" : "" }}
-                </el-tag>
-              </el-form-item>
-            </td>
             <td class="tdLabel" width="15%">拉黑状态</td>
             <td width="35%">
               <el-tag
@@ -54,6 +38,8 @@
                 {{ info.ban === "1" ? "已拉黑" : "" }}
               </el-tag>
             </td>
+            <td class="tdLabel" width="15%" />
+            <td width="35%" />
           </tr>
           <tr>
             <td class="tdLabel" width="15%">
@@ -74,25 +60,6 @@
             <td class="tdLabel" width="15%">评价均分</td>
             <td width="35%">
               {{ info.averageScore }}
-            </td>
-          </tr>
-          <tr v-if="tianyanchaEnable == 'true'">
-            <td class="tdLabel" width="15%">
-              <el-form-item>信用查询时间</el-form-item>
-            </td>
-            <td width="35%">
-              <el-form-item>
-                {{ info.lastCredit }}
-              </el-form-item>
-            </td>
-            <td class="tdLabel" width="15%">信用查询</td>
-            <td width="35%">
-              <el-button
-                size="mini"
-                icon="el-icon-search"
-                type="text"
-                @click.stop="onZnQcc(info)"
-              >查询信用</el-button>
             </td>
           </tr>
         </table>
@@ -141,14 +108,11 @@
           </tr>
         </table>
       </div>
-      <ZnQcc ref="ZnQcc" />
     </el-form>
   </el-dialog>
 </template>
 <script>
-import ZnQcc from '../ZnQcc/index.vue'
 export default {
-  components: { ZnQcc },
   dicts: ['BUSINESS_STATUS', 'sys_yes_no', 'PARTNER_TYPE'],
   data() {
     return {
@@ -156,11 +120,6 @@ export default {
       info: {},
       bankInfo: {},
       userInfo: {}
-    }
-  },
-  computed: {
-    tianyanchaEnable() {
-      return this.$store.state.settings.tianyanchaEnable
     }
   },
   methods: {
@@ -176,9 +135,6 @@ export default {
         this.bankInfo = data.bankJson[0]
       }
       this.handleOpen()
-    },
-    onZnQcc({ contractCounterpartName }) {
-      this.$refs.ZnQcc.open(contractCounterpartName)
     }
   }
 }

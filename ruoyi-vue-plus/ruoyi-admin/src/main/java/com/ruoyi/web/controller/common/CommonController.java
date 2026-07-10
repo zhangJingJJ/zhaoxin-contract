@@ -79,9 +79,6 @@ public class CommonController
     	String companyName = sysConfigService.selectConfigByKey("company.name");
     	String copyright = sysConfigService.selectConfigByKey("company.copyright");
     	String systemName = sysConfigService.selectConfigByKey("company.systemName");
-    	String tianyanchaEnable = sysConfigService.selectConfigByKey("sys.tianyancha.enable");
-    	String usccEnable = sysConfigService.selectConfigByKey("sys.tianyancha.usccEnable");
-    	
     	String reviseEnable = sysConfigService.selectConfigByKey("sys.revise.enable");
     	String templateMergeEnable = sysConfigService.selectConfigByKey("sys.templateMerge.enable");
     	String drafterTask = sysConfigService.selectConfigByKey("sys.workflow.drafterTask");
@@ -89,8 +86,6 @@ public class CommonController
     	map.put("companyName", companyName);
     	map.put("copyright", copyright);
     	map.put("systemName", systemName);
-    	map.put("tianyanchaEnable", tianyanchaEnable);
-    	map.put("usccEnable", usccEnable);
     	map.put("reviseEnable", reviseEnable);
     	map.put("templateMergeEnable", templateMergeEnable);
     	map.put("drafterTask", drafterTask);

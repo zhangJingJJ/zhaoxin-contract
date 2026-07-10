@@ -5,20 +5,13 @@
 **Zhaoxin Contract Management System — Open Source Edition**
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/zhaoxinms/zxcm-contract/actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
-[![CodeQL](https://github.com/zhaoxinms/zxcm-contract/actions/workflows/codeql.yml/badge.svg)](../../actions/workflows/codeql.yml)
 [![Java](https://img.shields.io/badge/Java-11-orange.svg)](https://www.oracle.com/java/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.6.x-brightgreen.svg)](https://spring.io/projects/spring-boot)
 [![Vue](https://img.shields.io/badge/Vue-2.6-42b883.svg)](https://v2.vuejs.org/)
 [![Activiti](https://img.shields.io/badge/Activiti-6.x-005571.svg)](https://www.activiti.org/)
 
-[![Stars](https://img.shields.io/github/stars/zhaoxinms/zxcm-contract?style=social)](../../stargazers)
-[![Issues](https://img.shields.io/github/issues/zhaoxinms/zxcm-contract.svg)](../../issues)
-[![Last Commit](https://img.shields.io/github/last-commit/zhaoxinms/zxcm-contract.svg)](../../commits)
-
 由 **山西肇新科技有限公司** 出品 · 官网 [zhaoxinms.com](http://zhaoxinms.com)
 
-🏢 **商用级合同管理系统 · 已交付数十家企业客户的生产验证之作**
 
 [功能截图](#-功能截图) · [在线体验](#-在线体验) · [快速开始](#快速开始) · [文档](#-文档)
 
@@ -26,43 +19,39 @@
 
 ---
 
-> 📌 **仓库地址中的 `zhaoxinms/zxcm-contract` 为占位**，请在正式发布后替换为真实的 GitHub 组织/仓库名（涉及徽章与链接）。
-
----
-
 ## 项目简介
 
-肇新合同管理系统是一套面向企业的**商用级**合同全生命周期管理平台，覆盖合同起草、模板管理、审批流转等核心环节。该系统经过真实生产环境打磨，**已交付数十家企业客户**稳定使用，并非演示或脚手架项目。
+肇新合同管理开源版，是一套面向企业的合同管理平台，覆盖合同起草、模板管理、审批流转等核心环节。
 
-山西肇新科技有限公司成立于 2021 年，专注合同系统领域。本仓库开源的是经过商用验证的产品 **早期版本（0.9）的核心模块**，源自实际交付的商业系统，可作为企业级合同管理的技术参考与二次开发基础。
+本仓库开源的是商用产品的部分功能， **早期版本（0.9）的核心模块**，源自实际交付的商业系统，可作为企业级合同管理的技术参考与二次开发基础。
 
-> ⚠️ **版本说明**
-> - 本仓库对应 **2021—2022 年** 的版本，仅包含当时的**核心模块**。
 > - 公司最新版本（2026 年）已迭代至 **2.x**，内核已全面采用最新技术重写，并集成 AI 能力（详见下文）。最新版与本开源版本在架构和功能上存在较大差异。
 
 ## 🖼 功能截图
 
-> 📸 截图待补充。发布前建议将截图放入 `docs/images/` 目录，并按下表文件名更新为真实图片。
+以下均为开源版实际界面，点击图片可查看原图。
 
-| 截图 | 建议文件名 |
+| 登录页面 | 系统首页与任务工作台 |
 |---|---|
-| 合同起草 | `screenshot-draft.png` |
-| 流程设计器 | `screenshot-workflow.png` |
-| 在线编辑（OnlyOffice） | `screenshot-editor.png` |
-| 合同台账与看板 | `screenshot-dashboard.png` |
-| 合同模板管理 | `screenshot-template.png` |
-| 合同审批 | `screenshot-approval.png` |
+| [![登录页面](docs/images/login.png)](docs/images/login.png) | [![系统首页与任务工作台](docs/images/index.png)](docs/images/index.png) |
+
+| 合同起草 | 审批流程设计器 |
+|---|---|
+| [![合同起草](docs/images/draft.png)](docs/images/draft.png) | [![审批流程设计器](docs/images/workflow.png)](docs/images/workflow.png) |
+
+| OnlyOffice 在线编辑 | 合同审批 |
+|---|---|
+| [![OnlyOffice 在线编辑](docs/images/editor.png)](docs/images/editor.png) | [![合同审批](docs/images/approval.png)](docs/images/approval.png) |
 
 ## 🌐 在线体验
 
-> 🔧 在线 Demo 建设中。
+> 本开源版暂未单独部署在线演示环境。以下地址展示的是其他商业版本，界面与功能和本仓库存在差异，仅供产品体验参考。
 
-- 演示地址：_建设中_
-- 演示账号：_建设中_
+- 演示地址：[zhaoxinms.com/demo](https://zhaoxinms.com/demo)
 
 > 演示环境仅供功能预览，数据会定期重置，请勿录入真实数据。
 
-## 技术栈（开源版 0.9）
+## 技术栈
 
 | 分类 | 技术选型 | 说明 |
 |---|---|---|
@@ -80,7 +69,13 @@
 
 > 本系统基于优秀的开源框架 [RuoYi-Vue-Plus](https://gitee.com/JavaLionLi/RuoYi-Vue-Plus)（MIT 协议）二次开发，在此致谢。
 
-## ✨ 核心优势
+## 🏗 系统架构
+
+[![肇新合同管理系统开源版总体架构](docs/images/architecture.svg)](docs/images/architecture.svg)
+
+架构图覆盖合同生命周期、核心业务模块、平台支撑、数据运行环境及可选外部集成。开发者可进一步查看 [架构说明](ARCHITECTURE.md)。
+
+## ✨ 核心功能
 
 本系统相较于通用后台脚手架，重点沉淀了合同领域的专业能力：
 
@@ -90,21 +85,15 @@
 
 - **🧩 合同模板管理（上传式）**
   支持合同模板的上传、使用范围与版本（发布/停用）管理，按合同类型组织模板库，起草时一键引用。
-  > ℹ️ 说明：商业版还包含条款库、要素库与模板在线设计/文档合成等"拼装式"起草能力；**开源版聚焦上传式模板管理**，在线设计与合成功能未包含在本仓库。
 
-- **🔄 合同全生命周期流程（基于 Activiti 工作流）**
-  内置自研流程引擎与设计器，支持起草 → 审批 → 用印（盖章/上传双章）→ 履行的完整闭环流转，并通过领域事件（`ContractEvent`）驱动状态扭转、记录全程节点日志。
-  > ℹ️ 说明：商业版还包含复核、变更、履约、合同借阅归档、历史合同导入、合同交接等扩展环节；**开源版聚焦"起草 → 审批 → 用印 → 履行"核心闭环**，上述扩展环节的前后端未包含在本仓库。
+- **🔄 合同审批流程（基于 Activiti 工作流）**
+  内置自研流程引擎与设计器，支持起草 → 审批 → 用印（盖章/上传双章）的核心流转，并通过领域事件（`ContractEvent`）驱动状态扭转、记录全程节点日志。履行状态与统计仍保留在后端领域模型中，开源版不提供独立履约任务页面。
 
 - **🔢 合同编号规则引擎**
   可视化配置编号规则（前缀、日期、按主体/类型/年月维度的独立流水、自动重置），规则解释执行 + 同步事务保证并发下编号唯一，业务零代码适配任意编号规范。
 
-- **🛡️ 相对方资信核查（天眼查集成）**
-  对接天眼查开放接口，录入合同相对方时一键自动带出工商基本信息（统一社会信用代码、法人、注册资本、经营状态等），并按需拉取股东、主要人员、经营异常、被执行人、失信、违法、动产抵押等风险信息，自动给相对方打上「正常 / 被执行 / 重大违法」信用标记，把风险核查前置到合同起草环节。
-  > ℹ️ 说明：该能力默认关闭，需在「系统设置 - 参数设置」中启用并填写自己的天眼查 token；内置 `demoMode` 演示数据开关，未购买接口时也可预览效果。
-
 - **📊 看板与台账**
-  合同统计看板（`DashboardController`），按草拟 / 审批 / 履行 / 完结多维度掌握合同执行情况。
+  合同统计看板（`DashboardController`）与合同台账，提供草拟、审批及合同状态等维度的统计和查询。
 
 - **📄 文档处理能力**
   集成 docx4j、iText、POI 等，支持 Word/Excel/PDF 解析、文档合并（`DocMergeUtil`）、模板渲染与导出。
@@ -115,35 +104,15 @@
 - **🏢 钉钉组织与用户同步**
   保留 `zxcm-third/zxcm-syncData` 模块，支持从钉钉通讯录同步部门、用户和第三方账号映射到系统用户；用户管理页在开启钉钉配置后显示"同步钉钉"入口，可选配钉钉 OAuth 登录与消息推送。
 
-## 🚀 最新版本（2.x）架构 —— 全新 AI 解决方案
+## 🚀 商业版 2.0：AI 驱动合同全生命周期协同
 
-公司最新的 **2.x 版本采用最新技术架构，是一套以 AI 为核心的合同解决方案**。除合同全生命周期管理外，重点能力包括：
+肇新合同管理系统 2.0 是面向企业的全新一代商业版本。系统以合同全生命周期平台为基础，将 AI 融入起草、审查、审批、签署、履约和经营分析等关键环节，使智能能力直接参与业务协同，而不是作为独立的附加工具。
 
-- **🤖 AI 智能合同**：聊天助手、合同智能预审、履约任务自动生成、基于 RAG 的知识库问答。
-- **📑 合同智能比对**：版本差异比对、条款变更追踪，快速定位风险点。
-- **🏢 企业级集成**：企业微信 / 钉钉 / 飞书 三端打通。
+- **智能业务助手**：支持自然语言查询合同与待办、合同起草与信息提取、规则化风险预审、履约任务生成、工作报表及企业知识库问答。
+- **合同业务闭环**：覆盖起草、审批、用印与电子签、归档、履约、变更、借阅、中止及作废，并通过统一任务中心持续跟踪办理过程。
+- **企业级支撑**：提供动态表单、可视化流程、数据权限、在线文档与多渠道通知，支持企业微信、钉钉、飞书及私有化部署。
 
-最新版本（2.x）技术方案：
-
-| 分类 | 技术选型 | 版本 | 说明 |
-|---|---|---|---|
-| 前端框架 | Vue 3 + Vite | 3.x / 5.x | 组合式 API，`<script setup>` |
-| UI 组件库 | Element Plus | 2.x | 主题色 `#4361ee` |
-| 状态管理 | Vuex 4.x | | |
-| 路由 | Vue Router | 4.x | |
-| 后端框架 | Spring Boot | 3.2.x | Java 17 |
-| 权限认证 | Sa-Token + JWT | | 无状态 Token，登录鉴权 |
-| 数据库 | MySQL | 8.x | |
-| 缓存 | Redis | 6.x | 会话、分布式锁、限流 |
-| ORM | MyBatis-Plus | 3.x | 分页、Lambda 查询 |
-| 工作流 | Flowable | 6.x | 合同审批 / 变更 / 用印流程 |
-| 文件存储 | 本地文件系统 | | 上传文件落盘，支持配置存储路径 |
-| 在线编辑 | OnlyOffice | | 合同文档在线编辑 |
-| AI 能力 | OpenAI 兼容接口 | | 聊天助手、预审、履约任务、RAG 知识库 |
-| 企业通讯 | 企业微信 / 钉钉 / 飞书 | | OAuth 登录、组织架构同步、消息推送 |
-| 部署 | Docker + Compose | | 容器化一键部署 |
-
-> 如需了解或试用最新 2.x 版本，欢迎访问官网 [zhaoxinms.com](http://zhaoxinms.com)。
+2.0 商业版不包含在本开源仓库中。更多说明见 [肇新合同管理系统 2.0](docs/肇新合同管理系统2.0.md)，如需了解或试用可访问 [zhaoxinms.com](http://zhaoxinms.com)。
 
 ## 模块结构
 
@@ -201,6 +170,7 @@ ruoyi-vue-plus (root)
 
 | 文档 | 内容 |
 |---|---|
+| [商业版 2.0 产品介绍](docs/肇新合同管理系统2.0.md) | AI 协同、合同全生命周期与企业级支撑能力概览 |
 | [架构说明](ARCHITECTURE.md) | 模块结构、依赖、关键设计、请求链路（开发者 / AI 友好概览） |
 | [核心实现逻辑](docs/核心实现.md) | 智能比对、事件驱动生命周期、工作流联动、编号引擎的实现剖析 |
 | [技术文档（架构）](docs/技术文档.md) | 技术栈、模块结构、模块依赖、关键设计 |
@@ -265,7 +235,7 @@ npm install
 npm run dev
 ```
 
-前端默认端口 80，默认账号 `zxcmAdmin` / `admin123`（首次登录请立即修改）。
+前端默认端口 80，默认账号 `zxcmAdmin` / `123456`（首次登录请立即修改）。
 
 ### 系统初始化
 

@@ -55,6 +55,12 @@ public class ContractDraftBo extends BaseEntity {
     @ApiModelProperty(value = "发起审批时间范围", required = true)
     private List<Long> createTimeRange;
 
+    @ApiModelProperty(value = "生效时间范围")
+    private List<Long> effectiveTimeRange;
+
+    @ApiModelProperty(value = "截止时间范围")
+    private List<Long> endTimeRange;
+
     /**
      * 合同名称
      */
@@ -201,6 +207,12 @@ public class ContractDraftBo extends BaseEntity {
      */
     @ApiModelProperty(value = "合同状态")
     private String contractStatus;
+
+    /**
+     * 合同状态筛选
+     */
+    @ApiModelProperty(value = "合同状态筛选")
+    private List<String> contractStatusArray;
 
     /**
      * 纠纷原因

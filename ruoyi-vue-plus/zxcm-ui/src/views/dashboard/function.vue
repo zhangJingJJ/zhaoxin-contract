@@ -113,7 +113,7 @@ export default {
         },
         {
           key: 'audit',
-          title: '合同审签跟踪',
+          title: '我的合同',
           to: '/contract/contractAudit',
           permission: 'contract:contractDraft:list'
         },
@@ -144,7 +144,7 @@ export default {
       ],
       defaultList: [
         { key: 'draft', title: '合同创建', to: '/contract/contractDraft' },
-        { key: 'audit', title: '合同审签跟踪', to: '/contract/contractAudit' },
+        { key: 'audit', title: '我的合同', to: '/contract/contractAudit' },
         { key: 'auditManage', title: '审批管理', to: '/auditFlow/contractAuditForm' },
         { key: 'partner', title: '合作方管理', to: '/partner/contractCounterpart' }
       ],

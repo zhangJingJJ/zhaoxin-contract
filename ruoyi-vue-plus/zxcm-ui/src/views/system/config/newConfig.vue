@@ -76,17 +76,6 @@
                 />
               </el-form-item>
               <el-form-item
-                label="自动发起盖章"
-                prop="emailSsl"
-                label-width="120px"
-              >
-                <el-switch
-                  v-model="baseForm.emailSsl"
-                  :active-value="1"
-                  :inactive-value="0"
-                />
-              </el-form-item>
-              <el-form-item
                 label="自动确认签署"
                 prop="emailSsl"
                 label-width="120px"
@@ -95,25 +84,6 @@
                   v-model="baseForm.emailSsl"
                   :active-value="1"
                   :inactive-value="0"
-                />
-              </el-form-item>
-              <el-divider content-position="left">天眼查设置</el-divider>
-              <el-form-item label="启用天眼查" prop="enable">
-                <el-switch
-                  v-model="baseForm.tianyancha.enable"
-                  :active-value="1"
-                  :inactive-value="0"
-                />
-              </el-form-item>
-              <el-form-item
-                label="天眼查token"
-                prop="tianyancha.token"
-                label-width="120px"
-              >
-                <el-input
-                  v-model="baseForm.tianyancha.token"
-                  clearable
-                  style="width: 250px"
                 />
               </el-form-item>
               <el-form-item>
@@ -348,10 +318,7 @@ export default {
           accessKeyId: '',
           accessKeySecret: ''
         },
-        onlyoffice: {},
-        tianyancha: {
-          token: ''
-        }
+        onlyoffice: {}
       }
     }
   },

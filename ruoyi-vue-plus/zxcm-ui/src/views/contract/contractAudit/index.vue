@@ -5,7 +5,7 @@
       v-model="activeName"
       style="padding-left: 15px; padding-right: 15px; background-color: white"
     >
-      <el-tab-pane label="合同审签跟踪" name="auditList" />
+      <el-tab-pane label="我的合同" name="auditList" />
     </el-tabs>
     <auditList v-show="activeName == 'auditList'" ref="auditList" @hideTab="hideTab" @showTab="showTab" />
   </div>

@@ -107,15 +107,16 @@ public interface IContractAuditService {
 
     /**
      * 发起用印（盖章）。
-     * 审批通过后，合同进入“待签署/盖章中”状态，等待上传双章合同。
+     * 兼容旧流程保留，新流程审批通过后直接上传双章合同。
      *
      * @param contractId 合同id
      */
+    @Deprecated
     void applyStamp(String contractId);
 
     /**
      * 上传双章合同。
-     * 盖章完成后上传带双章的正式合同文件，合同直接进入“履行中”状态，完成全生命周期闭环。
+     * 审批通过后上传带双章的正式合同文件，自动完成用印与复核，合同直接进入“履行中”状态。
      *
      * @param bo 双章合同信息
      */

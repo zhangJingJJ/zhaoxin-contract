@@ -97,9 +97,9 @@ public class ContractAuditController extends BaseController {
     private final IContractRemarksService iContractRemarksService;
 
     /**
-     * 查询合同审批列表
+     * 查询我的合同列表
      */
-    @ApiOperation("查询合同审批列表")
+    @ApiOperation("查询我的合同列表")
     @GetMapping("/list")
     public TableDataInfo<ContractDraftVo> list(ContractDraftBo bo, PageQuery pageQuery) {
 
@@ -233,9 +233,11 @@ public class ContractAuditController extends BaseController {
     }
 
     /**
-     * 发起用印（盖章）
+     * 发起用印（盖章）。
+     * 兼容旧流程保留，新流程审批通过后直接上传双章合同。
      */
-    @ApiOperation("发起用印")
+    @Deprecated
+    @ApiOperation("发起用印（旧流程兼容）")
     @SaCheckPermission("contract:contractDraft:add")
     @Log(title = "发起用印", businessType = BusinessType.INSERT)
     @RepeatSubmit()
@@ -247,9 +249,11 @@ public class ContractAuditController extends BaseController {
     }
 
     /**
-     * 查询用印明细（开源版精简了用印登记，返回空列表，仅用于发起盖章确认）
+     * 查询用印明细。
+     * 兼容旧流程保留，新流程不再展示用印明细确认。
      */
-    @ApiOperation("查询用印明细")
+    @Deprecated
+    @ApiOperation("查询用印明细（旧流程兼容）")
     @SaCheckPermission("contract:contractDraft:add")
     @GetMapping("/getSeal/{id}")
     public R<List<Object>> getSeal(@PathVariable("id") String id) {

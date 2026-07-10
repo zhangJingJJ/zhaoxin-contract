@@ -9,14 +9,6 @@ export function listContractAudit(query) {
   });
 }
 
-// 查询合同审批单详细
-export function getcontractAudit(id) {
-  return request({
-    url: "/contract/contractAudit/" + id,
-    method: "get",
-  });
-}
-
 // 查询合作方
 export function searchPartner(data) {
   return request({
@@ -89,28 +81,11 @@ export function backToDraft(data) {
   });
 }
 
-// 查询用章明细
-export function getSeal(id) {
-  return request({
-    url: "/contract/contractAudit/getSeal/" + id,
-    method: "get",
-  });
-}
-
 // 查询备注明细
 export function getRemarks(id) {
   return request({
     url: "/contract/contractAudit/getRemarks/" + id,
     method: "get",
-  });
-}
-
-// 提交用印申请
-export function applyStamp(data) {
-  return request({
-    url: "/contract/contractAudit/applyStamp",
-    method: "post",
-    data: data,
   });
 }
 

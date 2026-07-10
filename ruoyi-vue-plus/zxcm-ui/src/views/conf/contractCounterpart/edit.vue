@@ -35,11 +35,6 @@
       </el-row>
       <div class="dialog-card-header">
         <span class="dialog-card-title">基本信息</span>
-        <span style="width: 100px; float: right" v-if="usccEnable=='true'">
-          <el-button size="mini" type="primary" @click="tycSearch"
-            >自动录入信息</el-button
-          >
-        </span>
       </div>
       <el-row :gutter="20">
         <el-col :span="12">
@@ -469,17 +464,13 @@
 </template>
 <script>
 import {
-  listContractCounterpart,
   getContractCounterpart,
-  delContractCounterpart,
   addContractCounterpart,
   updateContractCounterpart,
-  changeStatus,
   deptTreeSelect,
 } from "@/api/conf/contractCounterpart";
 import orgSelect from "@/components/OrgSelect";
 import { mapGetters } from "vuex";
-import { searchCompany } from "@/api/tianyan";
 
 export default {
   dicts: ["BUSINESS_STATUS", "sys_yes_no", "PARTNER_TYPE"],
@@ -587,31 +578,8 @@ export default {
   },
   computed: {
     ...mapGetters(["userInfo"]),
-    usccEnable() {
-      return this.$store.state.settings.usccEnable;
-    },
   },
   methods: {
-    //通过天眼查接口自动输入合作方的信息
-    tycSearch() {
-      if (!this.form.contractCounterpartName) {
-        this.$message.error("请先输入合作方名称");
-        return;
-      }
-      searchCompany({ keyword: this.form.contractCounterpartName }).then(
-        (res) => {
-          this.form.uscc = res.data.creditCode;
-          this.form.legalPersonName = res.data.legalPersonName;
-          this.form.address = res.data.base;
-          this.form.businessStatus = res.data.regStatus;
-          if(res.data.estiblishTime != '-') {
-            this.form.businessStartDate = res.data.estiblishTime;
-          }
-          this.form.registeredCapital = res.data.regCapital;
-          this.$message.success("查询成功");
-        }
-      );
-    },
     showAddMode() {
       this.reset();
       this.getTreeselect();

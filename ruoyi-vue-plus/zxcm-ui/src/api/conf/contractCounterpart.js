@@ -64,20 +64,3 @@ export function deptTreeSelect() {
   });
 }
 
-export function hideCC(query) {
-  return request({
-    url: "/conf/contractCounterpart/hide",
-    method: "get",
-    params: query,
-  });
-}
-
-export function showCC(query) {
-  return request({
-    url: "/conf/contractCounterpart/show",
-    method: "get",
-    params: query,
-  });
-}
-
-

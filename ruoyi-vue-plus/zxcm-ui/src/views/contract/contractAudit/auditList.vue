@@ -1,13 +1,13 @@
 <template>
   <div class="Jcommon-layout-center">
-    <el-row class="Jcommon-search-box" :gutter="16">
+    <el-row v-show="!editFormVisible" class="Jcommon-search-box" :gutter="16">
       <el-form
         v-show="showSearch"
         ref="queryForm"
         :model="queryParams"
         size="small"
         :inline="true"
-        label-width="68px"
+        label-width="86px"
       >
         <el-col :span="6" style="height: 48px">
           <el-form-item label="合同编号" prop="contractCode">
@@ -32,6 +32,76 @@
           </el-form-item>
         </el-col>
         <el-col :span="6" style="height: 48px">
+          <el-form-item label="合同类型" prop="contractTypeArray">
+            <el-cascader
+              v-model="queryParams.contractTypeArray"
+              :options="contractTypeOptions"
+              :props="contractTypeProps"
+              placeholder="请选择合同类型"
+              clearable
+              @change="handleQuery"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6" style="height: 48px">
+          <el-form-item label="合同状态" prop="contractStatusArray">
+            <el-select
+              v-model="queryParams.contractStatusArray"
+              placeholder="请选择合同状态"
+              multiple
+              clearable
+              collapse-tags
+              @change="handleQuery"
+            >
+              <el-option
+                v-for="dict in myContractStatusOptions"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="6" style="height: 48px">
+          <el-form-item label="签约主体" prop="subjectNames">
+            <el-input
+              v-model="queryParams.subjectNames"
+              placeholder="请输入签约主体"
+              maxlength="40"
+              clearable
+              @keyup.enter.native="handleQuery"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6" style="height: 48px">
+          <el-form-item label="合作方" prop="partnerNames">
+            <el-input
+              v-model="queryParams.partnerNames"
+              placeholder="请输入合作方名"
+              maxlength="40"
+              clearable
+              @keyup.enter.native="handleQuery"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6" style="height: 48px">
+          <el-form-item label="收支类型" prop="inouttype">
+            <el-select
+              v-model="queryParams.inouttype"
+              placeholder="请选择收支类型"
+              clearable
+              @change="handleQuery"
+            >
+              <el-option
+                v-for="dict in dict.type.CONTRACT_IN_OUT_CASH"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="6" style="height: 48px">
           <el-form-item
             label="发起审批时间"
             prop="createTimeRange"
@@ -51,40 +121,32 @@
           </el-form-item>
         </el-col>
         <el-col :span="6" style="height: 48px">
-          <el-form-item label="合同类型" prop="contractType">
-            <el-cascader
-              v-model="queryParams.contractTypeArray"
-              :options="contractTypeOptions"
-              :props="{
-                children: 'children',
-                value: 'id',
-                label: 'name',
-                checkStrictly: false,
-              }"
-              placeholder="请选择合同类型"
+          <el-form-item label="生效时间" prop="effectiveTimeRange">
+            <el-date-picker
+              v-model="queryParams.effectiveTimeRange"
+              type="daterange"
+              range-separator="至"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              value-format="timestamp"
+              :default-time="['00:00:00', '23:59:59']"
+              clearable
               @change="handleQuery"
             />
           </el-form-item>
         </el-col>
         <el-col :span="6" style="height: 48px">
-          <el-form-item label="合作方" prop="partnerNames">
-            <el-input
-              v-model="queryParams.partnerNames"
-              placeholder="请输入合作方名"
-              maxlength="40"
-              @keyup.enter.native="handleQuery"
+          <el-form-item label="截止时间" prop="endTimeRange">
+            <el-date-picker
+              v-model="queryParams.endTimeRange"
+              type="daterange"
+              range-separator="至"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              value-format="timestamp"
+              :default-time="['00:00:00', '23:59:59']"
               clearable
-            />
-          </el-form-item>
-        </el-col>
-        <el-col :span="6" style="height: 48px">
-          <el-form-item label="草拟人" prop="drafterName">
-            <el-input
-              v-model="queryParams.drafterName"
-              placeholder="请输入草拟人"
-              maxlength="40"
-              @keyup.enter.native="handleQuery"
-              clearable
+              @change="handleQuery"
             />
           </el-form-item>
         </el-col>
@@ -105,14 +167,14 @@
         </el-col>
       </el-form>
     </el-row>
-    <div class="Jcommon-layout-main Jflex-main">
+    <div v-show="!editFormVisible" class="Jcommon-layout-main Jflex-main">
       <JTable
         v-loading="loading"
         :has-c="false"
         :has-n-o="true"
         :data="contractAuditList"
         @selection-change="handleSelectionChange"
-        :row-class-name="tableRowClassName"
+        @sort-change="handleSortChange"
       >
         <el-table-column v-if="false" label="主键" align="center" prop="id" />
         <el-table-column
@@ -120,10 +182,21 @@
           align="center"
           prop="contractName"
           min-width="180px"
-          class-name="warn-text"
+          sortable="custom"
+          :sort-orders="['descending', 'ascending']"
+          show-overflow-tooltip
         >
           <template slot-scope="scope">
-            {{scope.row.contractName}}
+            <span>{{ scope.row.contractName }}</span>
+            <el-tag
+              v-if="pendingActionText(scope.row)"
+              type="warning"
+              size="mini"
+              effect="plain"
+              class="pending-action-tag"
+            >
+              {{ pendingActionText(scope.row) }}
+            </el-tag>
           </template>
         </el-table-column>
         <el-table-column
@@ -131,6 +204,9 @@
           align="center"
           prop="contractCode"
           min-width="180px"
+          sortable="custom"
+          :sort-orders="['descending', 'ascending']"
+          show-overflow-tooltip
         >
            <template slot-scope="scope">
               <span v-if="!scope.row.contractCode" style="color:#ccc">合同审批通过后生成</span>
@@ -138,18 +214,39 @@
             </template>
         </el-table-column>
         <el-table-column
+          label="签约主体"
+          align="center"
+          prop="subjectNames"
+          min-width="180px"
+          sortable="custom"
+          :sort-orders="['descending', 'ascending']"
+          show-overflow-tooltip
+        />
+        <el-table-column
           label="合作方"
           align="center"
           prop="partnerNames"
           min-width="200px"
+          sortable="custom"
+          :sort-orders="['descending', 'ascending']"
+          show-overflow-tooltip
         />
         <el-table-column
           label="合同类型"
           align="center"
           prop="contractTypeName"
           min-width="120px"
+          sortable="custom"
+          :sort-orders="['descending', 'ascending']"
         />
-        <el-table-column label="合同状态" align="center" prop="contractStatus">
+        <el-table-column
+          label="合同状态"
+          align="center"
+          prop="contractStatus"
+          width="120"
+          sortable="custom"
+          :sort-orders="['descending', 'ascending']"
+        >
           <template slot-scope="scope">
             <el-tag
               type="primary"
@@ -158,17 +255,55 @@
             </el-tag>
           </template>
         </el-table-column>
+        <el-table-column
+          label="收支类型"
+          align="center"
+          prop="inouttype"
+          width="110"
+          sortable="custom"
+          :sort-orders="['descending', 'ascending']"
+        >
+          <template slot-scope="scope">
+            <dict-tag :options="dict.type.CONTRACT_IN_OUT_CASH" :value="scope.row.inouttype" />
+          </template>
+        </el-table-column>
         <el-table-column label="草拟人" align="center" prop="drafterName" />
         <el-table-column
           label="发起审批时间"
           align="center"
-          prop="createTime"
+          prop="auditCreateTime"
           width="180"
+          sortable="custom"
+          :sort-orders="['descending', 'ascending']"
         >
           <template slot-scope="scope">
             <span>{{
               parseTime(scope.row.auditForm.createTime, "{y}-{m}-{d}")
             }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column
+          label="生效时间"
+          align="center"
+          prop="effectiveTime"
+          width="120"
+          sortable="custom"
+          :sort-orders="['descending', 'ascending']"
+        >
+          <template slot-scope="scope">
+            <span>{{ parseTime(scope.row.effectiveTime, "{y}-{m}-{d}") }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column
+          label="截止时间"
+          align="center"
+          prop="endTime"
+          width="120"
+          sortable="custom"
+          :sort-orders="['descending', 'ascending']"
+        >
+          <template slot-scope="scope">
+            <span>{{ parseTime(scope.row.endTime, "{y}-{m}-{d}") }}</span>
           </template>
         </el-table-column>
         <el-table-column label="审批环节" align="center" prop="">
@@ -246,11 +381,19 @@
             >
               <!--审批通过-->
               <el-button
+                v-hasPermi="['contract:contractDraft:edit']"
                 size="mini"
                 type="text"
-                icon="el-icon-s-check"
-                @click="handleSeal(scope.row)"
-              >发起盖章</el-button>
+                icon="el-icon-download"
+                @click="handleDownload(scope.row)"
+              >下载文档</el-button>
+              <el-button
+                v-hasPermi="['contract:contractDraft:uploadStampedContract']"
+                size="mini"
+                type="text"
+                icon="el-icon-upload"
+                @click="uploadSealContract(scope.row)"
+              >上传双章合同</el-button>
             </template>
             <template
               v-if="
@@ -266,6 +409,13 @@
                 icon="el-icon-download"
                 @click="handleDownload(scope.row)"
               >下载文档</el-button>
+              <el-button
+                v-hasPermi="['contract:contractDraft:uploadStampedContract']"
+                size="mini"
+                type="text"
+                icon="el-icon-upload"
+                @click="uploadSealContract(scope.row)"
+              >上传双章合同</el-button>
             </template>
             <template
               v-if="
@@ -365,6 +515,13 @@
       />
     </div>
 
+    <contract-edit
+      v-if="editFormVisible"
+      ref="contractEdit"
+      @close="closeEditForm(false)"
+      @refresh="closeEditForm(true)"
+    />
+
     <contractInfo-dialog ref="triggerContractDialog" />
 
     <el-dialog
@@ -415,71 +572,6 @@
         <el-button @click="remarkCancel">取 消</el-button>
       </div>
     </el-dialog>
-    <el-dialog
-      :title="title"
-      :visible.sync="sealOpen"
-      width="1000px"
-      height="500px"
-      append-to-body
-      :close-on-click-modal="false"
-      class="Jdialog Jdialog_center"
-    >
-      <!-- <JTable v-loading="loading" :hasC="false" :hasNo="false" :data="sealList" lenght="500px"> -->
-      <div class="form-header-custom">
-        <span class="form-header-title">用印信息</span>
-      </div>
-      <el-table :data="sealList" border style="width: 100%">
-        <el-table-column
-          label="公司名称"
-          align="center"
-          prop="signingSubjectName"
-          width="280"
-        />
-        <el-table-column label="印章信息">
-          <template slot-scope="scope">
-            <el-table border :data="scope.row.sealList">
-              <el-table-column
-                label="印章类型"
-                align="center"
-                prop="sealType"
-                width="100px"
-              >
-                <template slot-scope="scope">
-                  <dict-tag
-                    :options="dict.type.SEAL_TYPE"
-                    :value="scope.row.sealType"
-                  />
-                </template>
-              </el-table-column>
-              <!-- <el-table-column
-                label="印章名称"
-                align="center"
-                prop="sealName"
-              /> -->
-              <el-table-column
-                label="盖章部门"
-                align="center"
-                prop="custodyDepartmentName"
-              />
-              <el-table-column
-                label="盖章人"
-                align="center"
-                prop="stampedByName"
-              />
-            </el-table>
-          </template>
-        </el-table-column>
-      </el-table>
-      <div slot="footer" class="dialog-footer">
-        <el-button
-          :loading="buttonLoading"
-          type="primary"
-          @click="applyStamp"
-        >确 定</el-button>
-        <el-button @click="applyStampCancel">取 消</el-button>
-      </div>
-    </el-dialog>
-    
     <doc-dialog ref="triggerDocDialog" />
     <trace ref="trace" />
     <contract-cancel ref="contractCancel" @refresh="refresh" />
@@ -498,8 +590,6 @@ import {
   auditSuccess,
   auditFail,
   backToDraft,
-  getSeal,
-  applyStamp,
   deptTreeSelect,
   uploadSealContract,
   getRemarks,
@@ -509,11 +599,12 @@ import {
 import { delContractDraft } from '@/api/contract/contractDraft'
 import contractInfoDialog from '@/views/components/BizDialog/ContractInfoDialog/index.vue'
 import contractCancel from '@/views/contract/contractAudit/contractCancel.vue'
+import contractEdit from '@/views/contract/contractDraft/edit.vue'
 import trace from './trace.vue'
 import uploadSealDialog from "@/views/contract/contractAudit/uploadSealFile";
 export default {
-  dicts: ['CONTRACT_REVIEW_STATUS', 'SEAL_TYPE'],
-  components: { orgSelect, contractInfoDialog, docDialog, trace, contractCancel, uploadSealDialog },
+  dicts: ['CONTRACT_REVIEW_STATUS', 'SEAL_TYPE', 'CONTRACT_STATUS', 'CONTRACT_IN_OUT_CASH'],
+  components: { orgSelect, contractInfoDialog, docDialog, trace, contractCancel, contractEdit, uploadSealDialog },
   data() {
     return {
       defaultProps: {
@@ -526,6 +617,12 @@ export default {
       contractCollaboratorsArray: [],
       // 合同类型
       contractTypeOptions: [],
+      contractTypeProps: {
+        children: 'children',
+        value: 'id',
+        label: 'name',
+        checkStrictly: false
+      },
       // 文件类型
       fileType: ['pdf'],
       contractType: [],
@@ -544,19 +641,16 @@ export default {
       showSearch: true,
       // 总条数
       total: 0,
-      // 合同草拟表格数据
+      // 我的合同表格数据
       contractAuditList: [],
       // 弹出层标题
       title: '',
       // 是否显示弹出层
       open: false,
-      // 是否显示弹出层
-      sealOpen: false,
       remarksOpen: false,
       sealContractOpen: false,
+      editFormVisible: false,
       openId: undefined,
-      auditId: undefined,
-      sealList: [],
       remarksList: [],
       // 查询参数
       queryParams: {
@@ -565,9 +659,17 @@ export default {
         contractCode: undefined,
         contractName: undefined,
         contractType: undefined,
+        contractTypeArray: undefined,
+        contractStatusArray: [],
         contractCollaborators: undefined,
-        partnerNames: undefined,
-        drafterName: undefined
+        subjectNames: undefined,
+        inouttype: undefined,
+        createTimeRange: [],
+        effectiveTimeRange: [],
+        endTimeRange: [],
+        orderByColumn: undefined,
+        isAsc: undefined,
+        partnerNames: undefined
       },
       remakForm: {},
       // 表单校验
@@ -589,6 +691,9 @@ export default {
   computed: {
     drafterTaskName() {
       return this.$store.state.settings.drafterTask
+    },
+    myContractStatusOptions() {
+      return (this.dict.type.CONTRACT_STATUS || []).filter((item) => item.value !== '0')
     }
   },
   created() {
@@ -598,17 +703,46 @@ export default {
     this.getContractType()
   },
   methods: {
-    toEditPage() {
-      this.$router.push({path:'/contract/revise'});
+    toEditPage(row) {
+      this.loading = true
+      request({
+        url: '/activiti/process/taskList',
+        method: 'get',
+        params: {
+          pageNum: 1,
+          pageSize: 1,
+          instanceId: row.auditForm.instanceId,
+          applyUserTask: true
+        }
+      }).then((response) => {
+        const task = response.rows && response.rows[0]
+        if (!task) {
+          this.$modal.msgError('未找到可处理的合同修订任务')
+          return
+        }
+        this.editFormVisible = true
+        this.$nextTick(() => {
+          this.$refs.contractEdit.init(row.id, task.taskId, task.instanceId)
+        })
+      }).finally(() => {
+        this.loading = false
+      })
     },
-    tableRowClassName({row, rowIndex}) {
-      if (row.contractStatus == '4' && row.contractStampedStatus == '2'){
-        return 'warning-row';
-      } else if (row.contractStatus == '5' && row.contractReviewStatus == '5') {
-        return 'warning-row';
-      } else {
-        return '';
+    closeEditForm(refresh) {
+      this.editFormVisible = false
+      if (refresh) {
+        this.getList()
       }
+    },
+    pendingActionText(row) {
+      if (row.contractStatus == '3' && row.contractApproveStatus == '2') {
+        return '待上传双章'
+      } else if (row.contractStatus == '4' && row.contractStampedStatus == '2'){
+        return '待上传双章'
+      } else if (row.contractStatus == '5' && row.contractReviewStatus == '5') {
+        return '需重新上传'
+      }
+      return ''
     },
     isEditNode(row){
       if (row.auditForm.currentTask == this.drafterTaskName) {
@@ -626,10 +760,10 @@ export default {
         this.contractTypeOptions = response.data
       })
     },
-    /** 查询合同草拟列表 */
+    /** 查询我的合同列表 */
     getList() {
       this.loading = true
-      listContractAudit(this.queryParams).then((response) => {
+      listContractAudit(this.buildQueryParams()).then((response) => {
         this.contractAuditList = response.rows
         this.total = response.total
         this.loading = false
@@ -642,7 +776,19 @@ export default {
             }
           });
         }
+      }).catch(() => {
+        this.loading = false
       })
+    },
+    buildQueryParams() {
+      const params = { ...this.queryParams }
+      params.contractType = params.contractTypeArray && params.contractTypeArray.length
+        ? JSON.stringify(params.contractTypeArray)
+        : undefined
+      params.contractStatusArray = params.contractStatusArray && params.contractStatusArray.length
+        ? params.contractStatusArray
+        : undefined
+      return params
     },
     auditSuccess(row) {
       auditSuccess({ id: row.id }).then((res) => {
@@ -762,9 +908,6 @@ export default {
     /** 搜索按钮操作 */
     handleQuery() {
       this.queryParams.pageNum = 1
-      this.queryParams.contractType = JSON.stringify(
-        this.queryParams.contractTypeArray
-      )
       this.getList()
     },
     /** 重置按钮操作 */
@@ -772,7 +915,18 @@ export default {
       this.resetForm('queryForm')
       this.queryParams.contractTypeArray = undefined
       this.queryParams.contractType = undefined
+      this.queryParams.contractStatusArray = []
+      this.queryParams.createTimeRange = []
+      this.queryParams.effectiveTimeRange = []
+      this.queryParams.endTimeRange = []
       this.handleQuery()
+    },
+    /** 排序触发事件 */
+    handleSortChange(column) {
+      this.queryParams.orderByColumn = column.prop
+      this.queryParams.isAsc = column.order
+      this.queryParams.pageNum = 1
+      this.getList()
     },
     // 多选框选中数据
     handleSelectionChange(selection) {
@@ -780,37 +934,8 @@ export default {
       this.single = selection.length !== 1
       this.multiple = !selection.length
     },
-    // 查询需要盖章的用印明细
-    handleSeal(row) {
-      const auditId = row.auditId
-      this.sealOpen = true
-      this.title = '用印申请详情'
-      this.auditId = row.auditId
-      this.openId = row.id
-      this.sealList = []
-      getSeal(auditId).then((response) => {
-        this.sealList = response.data
-      })
-    },
     updateRemarks(row) {
       this.$refs.trace.showRemarks(row.id, row.auditForm.instanceId)
-    },
-
-    // 用印申请
-    applyStamp() {
-      applyStamp({ contractId: this.openId, id: this.auditId }).then(
-        (response) => {
-          this.$modal.msgSuccess('提交成功')
-          this.sealOpen = false
-          this.openId = undefined
-          this.auditId = undefined
-          this.getList()
-        }
-      )
-    },
-    applyStampCancel() {
-      this.sealOpen = false
-      this.reset()
     },
     addRemark() {
       this.$refs['remakForm'].validate((valid) => {
@@ -821,9 +946,7 @@ export default {
             remarks: this.remakForm.remarks
           }).then((response) => {
             this.$modal.msgSuccess('提交成功')
-            this.sealOpen = false
             this.openId = undefined
-            this.auditId = undefined
             this.remarksOpen = false
             this.remakForm.remarks = undefined
             this.buttonLoading = false
@@ -915,13 +1038,9 @@ export default {
   }
 }
 </style>
-<style lang="scss">
-  .el-table .warning-row {
-    .warn-text{
-      .cell {
-      border-left: 3px solid rgb(252, 132, 82);
-      margin-left: 5px;
-      }
-    }
-  }
+<style lang="scss" scoped>
+.pending-action-tag {
+  margin-left: 6px;
+  vertical-align: middle;
+}
 </style>

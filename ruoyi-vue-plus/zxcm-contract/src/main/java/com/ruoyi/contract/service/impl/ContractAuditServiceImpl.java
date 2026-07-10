@@ -125,35 +125,87 @@ public class ContractAuditServiceImpl implements IContractAuditService {
     private final IContractDraftService contractDraftService;
 
     /**
-     * 查询我的审批中的合同
+     * 查询我的合同。
+     * 仅展示当前登录人提交后的全部状态合同；全局数据权限视角由合同台账承担。
      */
     @Override
     public TableDataInfo<ContractDraftVo> queryPageList(ContractDraftBo bo, PageQuery pageQuery) {
         QueryWrapper<ContractDraft> lqw = new QueryWrapper<ContractDraft>();
 
         lqw.like(StringUtils.isNotBlank(bo.getContractName()), "a.contract_name", bo.getContractName());
+        lqw.like(StringUtils.isNotBlank(bo.getSubjectNames()), "a.subject_names", bo.getSubjectNames());
         lqw.like(StringUtils.isNotBlank(bo.getPartnerNames()), "a.partner_names", bo.getPartnerNames());
         lqw.like(StringUtils.isNotBlank(bo.getContractCode()), "a.contract_code", bo.getContractCode());
         lqw.eq(StringUtils.isNotBlank(bo.getContractType()), "a.contract_type", bo.getContractType());
+        lqw.eq(StringUtils.isNotBlank(bo.getContractStatus()), "a.contract_status", bo.getContractStatus());
+        lqw.in(bo.getContractStatusArray() != null && !bo.getContractStatusArray().isEmpty(), "a.contract_status",
+            bo.getContractStatusArray());
+        lqw.eq(StringUtils.isNotBlank(bo.getInouttype()), "a.inouttype", bo.getInouttype());
         lqw.like(StringUtils.isNotEmpty(bo.getDrafterName()), "a.drafter_name", bo.getDrafterName());
-        if (bo.getCreateTimeRange() != null && bo.getCreateTimeRange().size() == 2) {
-            lqw.between("b.create_time", new Date(bo.getCreateTimeRange().get(0)),
-                new Date(bo.getCreateTimeRange().get(1)));
-        }
-
-        lqw.orderByDesc("b.create_time");
+        between(lqw, "b.create_time", bo.getCreateTimeRange());
+        between(lqw, "a.effective_time", bo.getEffectiveTimeRange());
+        between(lqw, "a.end_time", bo.getEndTimeRange());
+        applyMyContractOrder(lqw, pageQuery);
         lqw.orderByAsc("a.id");
 
-        List<String> status = new ArrayList<String>();
-        status.add(ContractEnums.ContractStatusEnums.audit.getIndex());
-        status.add(ContractEnums.ContractStatusEnums.signed.getIndex());
-        status.add(ContractEnums.ContractStatusEnums.signing.getIndex());
-
-        lqw.in("a.contract_status", status);
+        lqw.eq("a.drafter_id", LoginHelper.getUserId().toString());
+        lqw.ne("a.contract_status", ContractEnums.ContractStatusEnums.draft.getIndex());
         lqw.eq("a.del_flag", "0");
-        Page<ContractDraftVo> result = draftMapper.selectDraftAuditPage(pageQuery.build(), lqw);
+        Page<ContractDraft> page = pageQuery.build();
+        page.orders().clear();
+        Page<ContractDraftVo> result = draftMapper.selectDraftAuditPage(page, lqw);
 
         return TableDataInfo.build(result);
+    }
+
+    private void between(QueryWrapper<ContractDraft> lqw, String column, List<Long> range) {
+        if (range != null && range.size() == 2 && range.get(0) != null && range.get(1) != null) {
+            lqw.between(column, new Date(range.get(0)), new Date(range.get(1)));
+        }
+    }
+
+    private void applyMyContractOrder(QueryWrapper<ContractDraft> lqw, PageQuery pageQuery) {
+        String column = myContractOrderColumn(pageQuery.getOrderByColumn());
+        String order = pageQuery.getIsAsc();
+        if (column != null && ("ascending".equals(order) || "asc".equalsIgnoreCase(order))) {
+            lqw.orderByAsc(column);
+            return;
+        }
+        if (column != null && ("descending".equals(order) || "desc".equalsIgnoreCase(order))) {
+            lqw.orderByDesc(column);
+            return;
+        }
+        lqw.orderByDesc("b.create_time");
+    }
+
+    private String myContractOrderColumn(String prop) {
+        if (StringUtils.isBlank(prop)) {
+            return null;
+        }
+        switch (prop) {
+            case "contractName":
+                return "a.contract_name";
+            case "contractCode":
+                return "a.contract_code";
+            case "subjectNames":
+                return "a.subject_names";
+            case "partnerNames":
+                return "a.partner_names";
+            case "contractTypeName":
+                return "a.contract_type_name";
+            case "contractStatus":
+                return "a.contract_status";
+            case "inouttype":
+                return "a.inouttype";
+            case "auditCreateTime":
+                return "b.create_time";
+            case "effectiveTime":
+                return "a.effective_time";
+            case "endTime":
+                return "a.end_time";
+            default:
+                return null;
+        }
     }
     
     @Override
@@ -847,9 +899,9 @@ public class ContractAuditServiceImpl implements IContractAuditService {
     /**
      * 发起用印（盖章）。
      *
-     * <p>开源版精简流程：审批通过（合同状态=审批中、审批状态=通过）后，由经办人发起盖章，
-     * 合同进入“待签署(4)”状态、印章状态置为“签署中(1)”，等待线下盖章并上传双章合同。</p>
+     * <p>兼容旧流程保留。当前主流程审批通过后直接上传双章合同，不再需要单独发起盖章。</p>
      */
+    @Deprecated
     @Override
     @Transactional
     public void applyStamp(String contractId) {
@@ -884,9 +936,8 @@ public class ContractAuditServiceImpl implements IContractAuditService {
     /**
      * 上传双章合同。
      *
-     * <p>开源版精简流程（去除复核环节）：盖章完成后上传带双章的正式合同文件，作为合同最新版本；
-     * 同时回填合同负责人、生效/截止时间，合同直接进入“履行中(6)”状态、印章状态置为“签署完成(2)”，
-     * 完成“起草 → 审批 → 用印 → 履行”全生命周期闭环。</p>
+     * <p>开源版精简流程：审批通过后直接上传带双章的正式合同文件，作为合同最新版本；
+     * 同时回填合同负责人、生效/截止时间，自动完成用印与复核，合同直接进入“履行中(6)”状态。</p>
      */
     @Override
     @Transactional
@@ -899,8 +950,13 @@ public class ContractAuditServiceImpl implements IContractAuditService {
         if (contract == null) {
             throw new ServiceException("合同不存在");
         }
-        if (!contract.getContractStatus().equals(ContractEnums.ContractStatusEnums.signing.getIndex())) {
-            throw new ServiceException("当前合同不处于待签署/盖章中的状态");
+        boolean approved = ContractEnums.ContractStatusEnums.audit.getIndex().equals(contract.getContractStatus())
+            && ContractEnums.ApproveStatusEnums.pass.getIndex().equals(contract.getContractApproveStatus());
+        boolean signing = ContractEnums.ContractStatusEnums.signing.getIndex().equals(contract.getContractStatus());
+        boolean reviewFailed = ContractEnums.ContractStatusEnums.signed.getIndex().equals(contract.getContractStatus())
+            && ContractEnums.ReviewStatusEnums.fail.getIndex().equals(contract.getContractReviewStatus());
+        if (!approved && !signing && !reviewFailed) {
+            throw new ServiceException("当前合同未审批通过，不能上传双章合同");
         }
         if (bo.getContractEffectiveTime() == null) {
             throw new ServiceException("合同生效时间不能为空");
@@ -962,10 +1018,11 @@ public class ContractAuditServiceImpl implements IContractAuditService {
         contract.setEffectiveTime(bo.getContractEffectiveTime());
         contract.setEndTime(bo.getContractEndTime());
 
-        // 关联双章文件、盖章完成，合同进入履行中
+        // 关联双章文件、自动完成用印与复核，合同进入履行中
         contract.setSealFilesId(Long.valueOf(filesBo.getId()));
         contract.setContractStampedStatus(StampStatusEnums.pass.getIndex());
         contract.setContractStampedTime(new Date());
+        contract.setContractReviewStatus(ContractEnums.ReviewStatusEnums.success.getIndex());
         contract.setContractStatus(ContractEnums.ContractStatusEnums.fulfil.getIndex());
         contractDraftMapper.updateById(contract);
 
@@ -985,7 +1042,8 @@ public class ContractAuditServiceImpl implements IContractAuditService {
         map.put("objId", contract.getId());
         pushNotifyUtil.sendMessage("CONTRACT_USE_SEAL_FINISH", map, "" + contract.getDrafterId());
 
-        ContractEvent event = new ContractEvent(this, contract.getId(), ContractEventEnum.sealPass);
-        applicationEventPublisher.publishEvent(event);
+        applicationEventPublisher.publishEvent(new ContractEvent(this, contract.getId(), ContractEventEnum.uploadSeal));
+        applicationEventPublisher.publishEvent(new ContractEvent(this, contract.getId(), ContractEventEnum.sealPass));
+        applicationEventPublisher.publishEvent(new ContractEvent(this, contract.getId(), ContractEventEnum.reviewPass));
     }
 }

@@ -9,15 +9,6 @@ export function getBillCode(code, query) {
   });
 }
 
-// 删除编码缓存
-export function useBillCode(code, query) {
-  return request({
-    url: "/conf/billRule/useBillNumber" + code,
-    method: "get",
-    params: query,
-  });
-}
-
 // 查询编号规则列表
 export function listBillRule(query) {
   return request({

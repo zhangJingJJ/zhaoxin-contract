@@ -70,27 +70,6 @@
           />
         </template>
       </el-table-column>
-      <el-table-column
-        v-if="tianyanchaEnable == 'true'"
-        property="lastCredit"
-        align="center"
-        width="180px"
-        label="最近一次信用查询时间"
-      />
-
-      <el-table-column v-if="tianyanchaEnable == 'true'" property="creditStatus" align="center" label="信用状态">
-        <template slot-scope="scope">
-          <el-tag
-            v-if="scope.row.creditStatus"
-            :type="scope.row.creditStatus === 'normal' ? 'success' : 'danger'"
-            disable-transitions
-          >
-            {{ scope.row.creditStatus === "normal" ? "正常" : "" }}
-            {{ scope.row.creditStatus === "bzx" ? "被执行" : "" }}
-            {{ scope.row.creditStatus === "zdwf" ? "重大违法" : "" }}
-          </el-tag>
-        </template>
-      </el-table-column>
       <el-table-column property="ban" align="center" label="拉黑状态">
         <template slot-scope="scope">
           <el-tag
@@ -116,22 +95,6 @@
         </template>
       </el-table-column>
       <el-table-column property="averageScore" align="center" label="评价均分" />
-      <el-table-column
-        v-if="tianyanchaEnable == 'true'"
-        property="businessStatus"
-        align="center"
-        :width="100"
-        label="操作"
-      >
-        <template slot-scope="scope">
-          <el-button
-            size="mini"
-            icon="el-icon-search"
-            type="text"
-            @click.stop="onZnQcc(scope.row)"
-          >查询信用</el-button>
-        </template>
-      </el-table-column>
     </ZnTableRadio>
     <!-- <h3>联系人信息</h3>
     <ZnTableRadio
@@ -149,8 +112,6 @@
       <el-table-column property="bankName" label="开户行"> </el-table-column>
       <el-table-column property="cardNo" label="银行帐号"> </el-table-column>
     </ZnTableRadio> -->
-
-    <ZnQcc ref="ZnQcc" @handleClose="loadData()" />
     <partnerEdit ref="partnerEdit" @getList="handleQuery" />
   </div>
 </template>
@@ -158,11 +119,10 @@
 <script>
 import ZnTableRadio from '@/components/ZnTableRadio/ZnTableRadio.vue'
 import { listContractCounterpart } from '../../api/conf/contractCounterpart'
-import ZnQcc from '../ZnQcc/index.vue'
 import partnerEdit from '@/views/conf/contractCounterpart/edit.vue'
 
 export default {
-  components: { ZnTableRadio, ZnQcc, partnerEdit },
+  components: { ZnTableRadio, partnerEdit },
   dicts: ['BUSINESS_STATUS', 'sys_yes_no', 'PARTNER_TYPE'],
   props: {
     value: {
@@ -189,11 +149,6 @@ export default {
       contactsList: [],
       bankList: [],
       currentRow: null
-    }
-  },
-  computed: {
-    tianyanchaEnable() {
-      return this.$store.state.settings.tianyanchaEnable
     }
   },
   mounted() {
@@ -227,9 +182,6 @@ export default {
       this.query.contractCounterpartName = ''
       this.query.pageNum = 1
       this.LoadData()
-    },
-    onZnQcc({ contractCounterpartName }) {
-      this.$refs.ZnQcc.open(contractCounterpartName)
     },
     onTableRefresh(e) {
       this.LoadData()

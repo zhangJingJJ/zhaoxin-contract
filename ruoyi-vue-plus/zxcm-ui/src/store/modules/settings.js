@@ -18,8 +18,6 @@ const state = {
   companyName: Cookies.get("companyName"),
   copyright: Cookies.get("copyright"),
   systemName: Cookies.get("systemName"),
-  tianyanchaEnable: Cookies.get("tianyanchaEnable"),
-  usccEnable: Cookies.get("usccEnable"),
   reviseEnable: Cookies.get("reviseEnable"),
   templateMergeEnable: Cookies.get("templateMergeEnable"),
   drafterTask: Cookies.get("drafterTask"),
@@ -35,8 +33,6 @@ const mutations = {
     state['companyName'] = res.companyName;
     state['copyright'] = res.copyright;
     state['systemName'] = res.systemName;
-    state['tianyanchaEnable'] = res.tianyanchaEnable;
-    state['usccEnable'] = res.usccEnable;
     state['reviseEnable'] = res.reviseEnable;
     state['templateMergeEnable'] = res.templateMergeEnable;
     state['drafterTask'] = res.drafterTask? res.drafterTask: '';
@@ -44,8 +40,6 @@ const mutations = {
     Cookies.set("companyName", res.companyName);
     Cookies.set("copyright", res.copyright);
     Cookies.set("systemName", res.systemName);
-    Cookies.set("tianyanchaEnable", res.tianyanchaEnable);
-    Cookies.set("usccEnable", res.usccEnable);
     Cookies.set("reviseEnable", res.reviseEnable);
     Cookies.set("templateMergeEnable", res.templateMergeEnable);
     Cookies.set("drafterTask", res.drafterTask? res.drafterTask: '');

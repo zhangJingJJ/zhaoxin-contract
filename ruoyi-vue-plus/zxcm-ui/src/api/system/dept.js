@@ -76,14 +76,6 @@ export function deptTreeSelect() {
     })
 }
 
-export function deptTreeSelectWithoutUser(query) {
-  return request({
-    url: "/conf/treeSelect/deptSelect",
-    method: "get",
-    params: query,
-  });
-}
-
 export function getMyDept(query) {
   return request({
     url: "/conf/treeSelect/getMyDept",

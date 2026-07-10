@@ -53,7 +53,7 @@ ruoyi-vue-plus (root, pom)
 |---|---|
 | `contract` | 合同主体：草拟、审批、用印、借阅、归档、存量、台账、看板 |
 | `template` | 模板体系：合同模板、条款库、条款类型、要素、发布/停用、模板审批 |
-| `conf` | 配置域：相对方、签约主体、项目、编号规则、档案库、文件、工作交接、相对方资信核查（天眼查 `TycController`） |
+| `conf` | 配置域：相对方、签约主体、编号规则、档案库、文件、工作交接 |
 | `report` | 报表：审签情况、台账导出 |
 | `event` | 领域事件：`ContractEvent` + `ContractEventEnum` 驱动状态扭转 |
 | `util` | 工具：`compare`（@Compare 智能比对）、`WpsUtil`、文档处理 |
@@ -62,10 +62,9 @@ ruoyi-vue-plus (root, pom)
 
 - **合同智能比对**：`@Compare` 注解标注需追踪的字段，`CompareUtils` 反射比对新旧对象，只返回有变化的字段，用于变更单的条款差异定位。
 - **拼装式起草**：模板（`TemplateContract`）+ 条款库（`TemplateClause`）+ 要素（`TemplateElement`）组合生成合同。
-- **流程驱动**：基于 Activiti 6，`zxcm-workflow` 内含自研流程设计器（`engine/designer`、`engine/modeler`）、监听器（会签/或签/抄送）、自定义流程图生成。业务侧通过 `business/service` 与合同状态联动。
+- **流程驱动**：基于 Activiti 6，`zxcm-workflow` 内含自研流程设计器（`engine/designer`、`engine/modeler`）、会签/或签监听器和自定义流程图生成。业务侧通过 `business/service` 与合同状态联动；开源版暂不支持抄送节点，部署或保存时会拦截。
 - **事件驱动状态机**：合同状态变更通过 Spring 事件（`ContractEvent`）解耦发布/订阅。
 - **多租户**：`ruoyi-tenant` 提供租户隔离，计划任务按租户循环执行。
-- **相对方资信核查**：`TycController`（`/conf/tyc/*`）对接天眼查开放接口，录入相对方时自动带出工商基本信息并按需拉取风险信息（被执行/失信/违法等），落库缓存（10 天内复用，`forceUpdate` 可强刷）并给相对方打信用标记；默认关闭、token 占位、内置 `demoMode` 演示开关。
 - **钉钉组织与用户同步**：`zxcm-third/zxcm-syncData` 对接钉钉通讯录，同步部门、用户与第三方账号映射；用户管理页提供"同步钉钉"入口，定时任务 handler 为 `syncDing`。
 - **计划任务**：XXL-JOB 执行器（`XxlJobConfig`，`@ConditionalOnProperty xxl.job.enabled`），内置 `archiveReturnHandler`（档案归还）、`errorMsgScheduleHandler`（日志清理）。
 
@@ -87,7 +86,7 @@ ruoyi-vue-plus (root, pom)
 - 启动类：`ruoyi-admin/src/main/java/com/ruoyi/RuoYiApplication.java`
 - 主配置：`ruoyi-admin/src/main/resources/application.yml`（+ `application-dev.yml` / `application-prod.yml`）
 - 默认 Profile：`dev,workflow`（见根 `pom.xml` profiles）
-- 后端端口 8080，前端端口 80，默认账号 `zxcmAdmin` / `admin123`
+- 后端端口 8080，前端端口 80，默认账号 `zxcmAdmin` / `123456`
 
 ## 构建与运行
 

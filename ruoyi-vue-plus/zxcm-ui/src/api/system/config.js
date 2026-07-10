@@ -71,10 +71,3 @@ export function refreshCache() {
   });
 }
 
-// 刷新参数缓存
-export function emailValidate() {
-  return request({
-    url: "/system/config/emailValidate",
-    method: "get",
-  });
-}
