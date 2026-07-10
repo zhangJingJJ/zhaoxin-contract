@@ -191,7 +191,6 @@ ruoyi-vue-plus (root)
 | [贡献指南](CONTRIBUTING.md) | 如何提 Issue / PR、代码与提交规范 |
 | [行为准则](CODE_OF_CONDUCT.md) | 社区行为准则 |
 | [安全策略](SECURITY.md) | 如何报告安全漏洞 |
-| [更新日志](CHANGELOG.md) | 版本变更记录 |
 
 ## 快速开始
 

@@ -154,15 +154,9 @@
     <text x="1324" y="920" class="card-title" fill="#fff">Docker Compose</text><text x="1324" y="940" class="card-sub" fill="#bfdbfe">Nginx · Java 11 · 容器化部署</text>
   </g>
 
-  <g class="connector" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)">
-    <path d="M 1271 354 V 388 H 980 V 438"/>
-    <path d="M 319 654 V 690 H 211 V 740"/>
-    <path d="M 211 808 V 842 H 226 V 886"/>
-  </g>
-
   <g class="cn" font-size="11" fill="#64748b">
     <line x1="50" y1="1007" x2="78" y2="1007" stroke="#2563eb" stroke-width="2"/>
-    <text x="88" y="1011">实线：核心请求与依赖</text>
+    <text x="88" y="1011">实线：层内流程与协作</text>
     <line x1="250" y1="1007" x2="278" y2="1007" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 4"/>
     <text x="288" y="1011">虚线：可选外部集成</text>
   </g>

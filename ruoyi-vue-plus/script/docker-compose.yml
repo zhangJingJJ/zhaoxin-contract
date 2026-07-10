@@ -40,7 +40,6 @@ services:
     ports:
       - "80:80"
       - "443:443"
-      - "8082:8082"
     volumes:
       # 证书映射
       - /docker/nginx/cert:/etc/nginx/cert
@@ -86,18 +85,10 @@ services:
       # 配置文件
       - /docker/server1/logs/:/zxcm/server/logs/
       - /docker/server1/application.yml:/zxcm/server/application.yml
-      - /docker/server1/application-license.yml:/zxcm/server/application-license.yml
-      - /docker/server1/application-office.yml:/zxcm/server/application-office.yml
       - /docker/server1/application-prod.yml:/zxcm/server/application-prod.yml
       - /docker/server1/application-workflow.yml:/zxcm/server/application-workflow.yml
-      - /docker/server1/application-qywx.yml:/zxcm/server/application-qywx.yml
-      - /docker/server1/license.lic:/zxcm/server/license.lic
       - /docker/server1/uploadPath:/zxcm/server/uploadPath
-      - /docker/server1/zxcm-admin-runner.jar:/zxcm/server/app.jar
-      - /docker/server1/runner:/zxcm/server/runner
-      # 查看服务器信息
-      - /sbin/dmidecode:/sbin/dmidecode
-      - /dev/mem:/dev/mem
+      - /docker/server1/zxcm-admin.jar:/zxcm/server/app.jar
     privileged: true
     restart: always
     networks:
@@ -114,12 +105,10 @@ services:
   #     # 配置文件
   #     - /docker/server2/logs/:/zxcm/server/logs/
   #     - /docker/server2/application.yml:/zxcm/server/application.yml
-  #     - /docker/server2/application-license.yml:/zxcm/server/application-license.yml
-  #     - /docker/server2/application-office.yml:/zxcm/server/application-office.yml
   #     - /docker/server2/application-prod.yml:/zxcm/server/application-prod.yml
   #     - /docker/server2/application-workflow.yml:/zxcm/server/application-workflow.yml
-  #     - /docker/server2/license.lic:/zxcm/server/license.lic
   #     - /docker/server2/uploadPath:/zxcm/server/uploadPath
+  #     - /docker/server2/zxcm-admin.jar:/zxcm/server/app.jar
   #   privileged: true
   #   restart: always
   #   networks:

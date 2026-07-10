@@ -8,14 +8,13 @@
 script
 ├── docker-compose.yml              # Docker Compose 编排文件
 ├── docker-compose-linux-x86_64     # Linux x86_64 docker-compose 可执行文件
-├── setup                           # 历史部署备忘，包含 Docker/OnlyOffice 手工配置说明
+├── setup                           # Docker 部署命令速查
 ├── bin
 │   ├── package.bat                 # Windows 后端生产 Profile 打包脚本
 │   ├── clean.bat                   # 清理脚本
 │   └── config.xml                  # 历史打包/混淆配置
 └── sql
-    ├── zxcm_init.sql               # 数据库初始化脚本
-    └── zxcm_truncate.sql           # 业务数据清空脚本，执行前必须备份
+    └── zxcm_init.sql               # 唯一数据库初始化脚本
 ```
 
 ## 常用入口
