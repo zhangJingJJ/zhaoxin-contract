@@ -12,7 +12,7 @@
 | `workflow.png` | 审批流程设计器 | 已接入 |
 | `editor.png` | OnlyOffice 在线编辑 | 已接入 |
 | `approval.png` | 合同审批 | 已接入，建议替换顶部黑色区域异常的截图 |
-| `architecture.svg` | 开源版系统总体架构 | 已接入 README |
+| `architecture.png` | 开源版系统总体架构 | 已接入 README（由 `architecture.svg` 转换） |
 
 ## 建议后续补充
 

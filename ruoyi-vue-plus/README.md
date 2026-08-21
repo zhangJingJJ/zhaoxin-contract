@@ -71,7 +71,7 @@
 
 ## 🏗 系统架构
 
-[![肇新合同管理系统开源版总体架构](docs/images/architecture.svg)](docs/images/architecture.svg)
+[![肇新合同管理系统开源版总体架构](docs/images/architecture.png)](docs/images/architecture.png)
 
 架构图覆盖合同生命周期、核心业务模块、平台支撑、数据运行环境及可选外部集成。开发者可进一步查看 [架构说明](ARCHITECTURE.md)。
 
