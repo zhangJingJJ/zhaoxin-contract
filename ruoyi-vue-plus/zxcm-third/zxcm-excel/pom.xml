@@ -10,11 +10,11 @@
 	<artifactId>zxcm-excel</artifactId>
 	<properties>
 		<sub.version>4.4.0</sub.version>
-		<poi.version>4.1.1</poi.version>
-		<xerces.version>2.9.1</xerces.version>
-		<guava.version>16.0.1</guava.version>
-		<commons-lang.version>3.2.1</commons-lang.version>
-		<slf4j.version>1.6.1</slf4j.version>
+		<poi.version>5.5.1</poi.version>
+		<xerces.version>2.12.2</xerces.version>
+		<guava.version>23.0</guava.version>
+		<commons-lang.version>3.20.0</commons-lang.version>
+		<slf4j.version>2.0.18</slf4j.version>
 		<spring.version>5.1.7.RELEASE</spring.version>
 	</properties>
 	<dependencies>
@@ -56,7 +56,7 @@
 		<dependency>
 			<groupId>org.apache.xmlbeans</groupId>
 			<artifactId>xmlbeans</artifactId>
-			<version>3.1.0</version>
+			<version>5.3.0</version>
 			<optional>true</optional>
 		</dependency>
 		<!-- PDF -->
@@ -78,14 +78,14 @@
 			<groupId>com.github.vandeseer</groupId>
 			<artifactId>easytable</artifactId>
 			<optional>true</optional>
-			<version>0.8.5</version>
+			<version>1.0.2</version>
 		</dependency>
 		<!-- Excel -->
 		<dependency>
 			<groupId>org.jsoup</groupId>
 			<artifactId>jsoup</artifactId>
 			<optional>true</optional>
-			<version>1.8.3</version>
+			<version>1.23.1</version>
 		</dependency>
 		<!-- util -->
 		<dependency>
@@ -101,7 +101,7 @@
 		<dependency>
 			<groupId>ognl</groupId>
 			<artifactId>ognl</artifactId>
-			<version>3.2.6</version>
+			<version>3.4.11</version>
 		</dependency>
 		<!-- slf4j -->
 		<dependency>
@@ -112,18 +112,18 @@
 		<dependency>
 			<groupId>javax.validation</groupId>
 			<artifactId>validation-api</artifactId>
-			<version>1.1.0.Final</version>
+			<version>2.0.1.Final</version>
 		</dependency>
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
 			<scope>provided</scope>
-			<version>1.18.22</version>
+			<version>1.18.46</version>
 		</dependency>
 		<dependency>
 			<groupId>cn.afterturn</groupId>
 			<artifactId>easypoi-annotation</artifactId>
-			<version>4.3.0</version>
+			<version>4.5.0</version>
 		</dependency>
 	</dependencies>
 	<build>

@@ -30,18 +30,18 @@
 		<dependency>
 			<groupId>org.activiti</groupId>
 			<artifactId>activiti-spring-boot-starter-rest-api</artifactId>
-			<version>6.0.0.RC1</version>
+			<version>6.0.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.activiti</groupId>
 			<artifactId>activiti-bpmn-layout</artifactId>
-			<version>6.0.0.RC1</version>
+			<version>7.1.0.M6</version>
 		</dependency>
 		<!--activiti modeler start -->
 		<dependency>
 			<groupId>org.activiti</groupId>
 			<artifactId>activiti-json-converter</artifactId>
-			<version>6.0.0.RC1</version>
+			<version>7.1.0.M6</version>
 			<exclusions>
 				<exclusion>
 					<groupId>org.activiti</groupId>
@@ -53,29 +53,29 @@
 		<dependency>
 			<groupId>org.apache.xmlgraphics</groupId>
 			<artifactId>batik-codec</artifactId>
-			<version>1.7</version>
+			<version>1.19</version>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.xmlgraphics</groupId>
 			<artifactId>batik-css</artifactId>
-			<version> 1.7</version>
+			<version> 1.19</version>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.xmlgraphics</groupId>
 			<artifactId>batik-svg-dom</artifactId>
-			<version>1.7</version>
+			<version>1.19</version>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.xmlgraphics</groupId>
 			<artifactId>batik-svggen</artifactId>
-			<version>1.7</version>
+			<version>1.19</version>
 		</dependency>
 		<!-- xml解析依赖 -->
 		<!--activiti modeler end -->
 		<dependency>
 			<groupId>com.github.pagehelper</groupId>
 			<artifactId>pagehelper-spring-boot-starter</artifactId>
-			<version>1.4.1</version>
+			<version>4.1.1</version>
 		</dependency>
 	</dependencies>
 </project>
