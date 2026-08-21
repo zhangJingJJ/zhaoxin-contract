@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.template.mapper.TemplateClauseTypeMapper">
+
+    <resultMap type="com.ruoyi.template.domain.TemplateClauseType" id="TemplateClauseTypeResult">
+        <result property="id" column="id"/>
+        <result property="clauseTypeName" column="clause_type_name"/>
+        <result property="clauseTypeCode" column="clause_type_code"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="remarks" column="remarks"/>
+        <result property="tenantId" column="tenant_id"/>
+    </resultMap>
+
+
+</mapper>

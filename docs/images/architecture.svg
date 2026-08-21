@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" role="img" aria-labelledby="title desc">
+  <title id="title">肇新合同管理系统开源版总体架构</title>
+  <desc id="desc">展示合同生命周期、接入体验层、核心业务模块、外部集成、平台支撑、数据与运行环境。</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .cn { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+      .latin { font-family: Inter, Arial, sans-serif; }
+      .label { font-size: 13px; font-weight: 700; fill: #475569; letter-spacing: .4px; }
+      .card-title { font-size: 15px; font-weight: 700; }
+      .card-sub { font-size: 12px; font-weight: 500; }
+      .connector { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1040" fill="#f8fafc"/>
+
+  <g class="cn">
+    <text x="48" y="62" font-size="28" font-weight="800" fill="#0f172a">肇新合同管理系统 · 开源版总体架构</text>
+    <text x="50" y="90" font-size="14" fill="#64748b">面向企业的合同全生命周期管理平台</text>
+  </g>
+  <g class="latin">
+    <rect x="1324" y="42" width="220" height="36" rx="18" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="1434" y="65" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8" letter-spacing="1">OPEN SOURCE · v0.9</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="48" y="112" width="1496" height="112" rx="14" fill="#0f172a"/>
+  </g>
+  <text x="76" y="143" class="latin" font-size="11" font-weight="800" fill="#94a3b8" letter-spacing="1.2">CONTRACT LIFECYCLE</text>
+  <g class="cn" font-size="16" font-weight="700" fill="#fff">
+    <rect x="76" y="158" width="230" height="46" rx="9" fill="#1e293b" stroke="#334155"/>
+    <text x="191" y="187" text-anchor="middle"><tspan fill="#60a5fa">01</tspan><tspan dx="12">合同起草</tspan></text>
+    <rect x="364" y="158" width="230" height="46" rx="9" fill="#1e293b" stroke="#334155"/>
+    <text x="479" y="187" text-anchor="middle"><tspan fill="#60a5fa">02</tspan><tspan dx="12">审批流转</tspan></text>
+    <rect x="652" y="158" width="230" height="46" rx="9" fill="#1e293b" stroke="#334155"/>
+    <text x="767" y="187" text-anchor="middle"><tspan fill="#60a5fa">03</tspan><tspan dx="12">用印签署</tspan></text>
+    <rect x="940" y="158" width="230" height="46" rx="9" fill="#1e293b" stroke="#334155"/>
+    <text x="1055" y="187" text-anchor="middle"><tspan fill="#60a5fa">04</tspan><tspan dx="12">归档管理</tspan></text>
+    <rect x="1228" y="158" width="230" height="46" rx="9" fill="#1d4ed8" stroke="#3b82f6"/>
+    <text x="1343" y="187" text-anchor="middle"><tspan fill="#bfdbfe">05</tspan><tspan dx="12">台账分析</tspan></text>
+  </g>
+  <g class="connector" stroke="#60a5fa" stroke-width="2">
+    <path d="M 306 181 H 352" marker-end="url(#arrow-blue)"/>
+    <path d="M 594 181 H 640" marker-end="url(#arrow-blue)"/>
+    <path d="M 882 181 H 928" marker-end="url(#arrow-blue)"/>
+    <path d="M 1170 181 H 1216" marker-end="url(#arrow-blue)"/>
+  </g>
+
+  <g filter="url(#shadow)"><rect x="48" y="244" width="1496" height="134" rx="14" fill="#fff" stroke="#e2e8f0"/></g>
+  <text x="74" y="279" class="cn label">接入与体验层</text>
+  <g class="cn" text-anchor="middle">
+    <rect x="76" y="294" width="250" height="60" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="201" y="318" class="card-title" fill="#1e3a8a">企业员工 / 管理员</text><text x="201" y="339" class="card-sub" fill="#3b82f6">PC 浏览器</text>
+    <rect x="392" y="294" width="280" height="60" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <text x="532" y="318" class="card-title" fill="#065f46">Web 前端</text><text x="532" y="339" class="card-sub" fill="#059669">Vue 2 · Element UI</text>
+    <rect x="738" y="294" width="280" height="60" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <text x="878" y="318" class="card-title" fill="#5b21b6">统一入口</text><text x="878" y="339" class="card-sub" fill="#7c3aed">Nginx · REST API</text>
+    <rect x="1084" y="294" width="374" height="60" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="1271" y="318" class="card-title" fill="#9a3412">访问控制</text><text x="1271" y="339" class="card-sub" fill="#ea580c">Sa-Token · JWT · 数据权限</text>
+  </g>
+  <g class="connector" stroke="#94a3b8" stroke-width="2">
+    <path d="M 326 324 H 380" marker-end="url(#arrow-slate)"/>
+    <path d="M 672 324 H 726" marker-end="url(#arrow-slate)"/>
+    <path d="M 1018 324 H 1072" marker-end="url(#arrow-slate)"/>
+  </g>
+
+  <g filter="url(#shadow)"><rect x="48" y="398" width="1050" height="282" rx="14" fill="#fff" stroke="#bfdbfe"/></g>
+  <text x="74" y="433" class="cn" font-size="13" font-weight="700" fill="#1d4ed8">核心业务域 · Spring Boot 模块化单体</text>
+
+  <g class="cn">
+    <rect x="76" y="450" width="486" height="204" rx="12" fill="#2563eb"/>
+    <rect x="98" y="471" width="44" height="44" rx="12" fill="#fff" fill-opacity=".14"/>
+    <text x="120" y="499" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">C</text>
+    <text x="158" y="490" font-size="18" font-weight="800" fill="#fff">zxcm-contract</text>
+    <text x="158" y="511" font-size="13" font-weight="600" fill="#bfdbfe">合同核心业务</text>
+    <line x1="98" y1="530" x2="540" y2="530" stroke="#fff" stroke-opacity=".2"/>
+    <g font-size="13" font-weight="600" fill="#eff6ff">
+      <text x="102" y="559">起草与变更</text><text x="260" y="559">模板与条款</text><text x="418" y="559">编号规则</text>
+      <text x="102" y="588">在线编辑</text><text x="260" y="588">用印归档</text><text x="418" y="588">台账看板</text>
+    </g>
+    <rect x="98" y="611" width="442" height="25" rx="12.5" fill="#1d4ed8"/>
+    <text x="319" y="628" text-anchor="middle" font-size="11" font-weight="600" fill="#dbeafe">领域事件驱动合同状态流转</text>
+
+    <rect x="584" y="450" width="230" height="204" rx="12" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <circle cx="699" cy="486" r="20" fill="#8b5cf6"/>
+    <path d="M690 486h18m-9-9v18" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <text x="699" y="524" text-anchor="middle" class="card-title" fill="#5b21b6">zxcm-workflow</text>
+    <text x="699" y="547" text-anchor="middle" font-size="13" font-weight="600" fill="#7c3aed">Activiti 6</text>
+    <line x1="610" y1="566" x2="788" y2="566" stroke="#ddd6fe"/>
+    <text x="699" y="592" text-anchor="middle" font-size="12" fill="#6d28d9">可视化流程设计</text>
+    <text x="699" y="615" text-anchor="middle" font-size="12" fill="#6d28d9">会签 / 或签 / 审批联动</text>
+
+    <rect x="836" y="450" width="236" height="92" rx="12" fill="#ecfeff" stroke="#a5f3fc"/>
+    <text x="954" y="486" text-anchor="middle" class="card-title" fill="#155e75">zxcm-form</text>
+    <text x="954" y="512" text-anchor="middle" font-size="12" fill="#0891b2">动态表单 / 合同类型</text>
+    <rect x="836" y="562" width="236" height="92" rx="12" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="954" y="598" text-anchor="middle" class="card-title" fill="#9a3412">zxcm-notify</text>
+    <text x="954" y="624" text-anchor="middle" font-size="12" fill="#ea580c">邮件 / 短信 / 系统消息</text>
+  </g>
+  <g class="connector" stroke-width="2">
+    <path d="M 562 552 H 572" stroke="#8b5cf6" marker-end="url(#arrow-slate)"/>
+    <path d="M 814 496 H 824" stroke="#06b6d4" marker-end="url(#arrow-slate)"/>
+    <path d="M 814 608 H 824" stroke="#f59e0b" marker-end="url(#arrow-slate)"/>
+  </g>
+
+  <g filter="url(#shadow)"><rect x="1120" y="398" width="424" height="282" rx="14" fill="#fff" stroke="#e2e8f0"/></g>
+  <text x="1146" y="433" class="cn label">外部集成与调度</text>
+  <g class="cn" text-anchor="middle">
+    <rect x="1148" y="450" width="368" height="48" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="1332" y="470" class="card-title" fill="#1e40af">在线文档</text><text x="1332" y="488" class="card-sub" fill="#3b82f6">OnlyOffice · WPS（旧接口）</text>
+    <rect x="1148" y="514" width="368" height="48" rx="10" fill="#ecfeff" stroke="#a5f3fc"/>
+    <text x="1332" y="534" class="card-title" fill="#155e75">组织协同</text><text x="1332" y="552" class="card-sub" fill="#0891b2">钉钉通讯录 / OAuth / 消息</text>
+    <rect x="1148" y="578" width="176" height="64" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <text x="1236" y="604" class="card-title" fill="#065f46">数据交换</text><text x="1236" y="626" class="card-sub" fill="#059669">Excel / Word</text>
+    <rect x="1340" y="578" width="176" height="64" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="1428" y="604" class="card-title" fill="#9a3412">任务调度</text><text x="1428" y="626" class="card-sub" fill="#ea580c">XXL-JOB</text>
+  </g>
+  <path d="M 1072 475 H 1136" class="connector" stroke="#60a5fa" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-blue)"/>
+
+  <g filter="url(#shadow)"><rect x="48" y="700" width="1496" height="132" rx="14" fill="#fff" stroke="#e2e8f0"/></g>
+  <text x="74" y="735" class="cn label">平台支撑层</text>
+  <g class="cn" text-anchor="middle">
+    <rect x="76" y="750" width="270" height="58" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="211" y="774" class="card-title" fill="#334155">ruoyi-framework</text><text x="211" y="795" class="card-sub" fill="#64748b">配置 · AOP · 异步 · Redis</text>
+    <rect x="368" y="750" width="270" height="58" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="503" y="774" class="card-title" fill="#334155">ruoyi-system</text><text x="503" y="795" class="card-sub" fill="#64748b">用户 · 角色 · 菜单 · 字典</text>
+    <rect x="660" y="750" width="250" height="58" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="785" y="774" class="card-title" fill="#334155">ruoyi-tenant</text><text x="785" y="795" class="card-sub" fill="#64748b">多租户隔离</text>
+    <rect x="932" y="750" width="270" height="58" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="1067" y="774" class="card-title" fill="#334155">MyBatis-Plus</text><text x="1067" y="795" class="card-sub" fill="#64748b">事务 · Mapper · 多数据源</text>
+    <rect x="1224" y="750" width="292" height="58" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="1370" y="774" class="card-title" fill="#334155">ruoyi-common</text><text x="1370" y="795" class="card-sub" fill="#64748b">通用工具 · 异常 · 基础类</text>
+  </g>
+
+  <g filter="url(#shadow)"><rect x="48" y="852" width="1496" height="124" rx="14" fill="#0f172a"/></g>
+  <text x="74" y="883" class="latin" font-size="11" font-weight="800" fill="#94a3b8" letter-spacing="1.2">DATA &amp; RUNTIME</text>
+  <g class="cn" text-anchor="middle">
+    <rect x="76" y="896" width="300" height="56" rx="10" fill="#1e293b" stroke="#334155"/>
+    <text x="226" y="920" class="card-title" fill="#fff">MySQL 8</text><text x="226" y="940" class="card-sub" fill="#94a3b8">业务与流程数据</text>
+    <rect x="400" y="896" width="330" height="56" rx="10" fill="#1e293b" stroke="#334155"/>
+    <text x="565" y="920" class="card-title" fill="#fff">Redis</text><text x="565" y="940" class="card-sub" fill="#94a3b8">会话 · 缓存 · 锁 · 限流</text>
+    <rect x="754" y="896" width="354" height="56" rx="10" fill="#1e293b" stroke="#334155"/>
+    <text x="931" y="920" class="card-title" fill="#fff">文件存储</text><text x="931" y="940" class="card-sub" fill="#94a3b8">合同原件 · 附件 · 导出文件</text>
+    <rect x="1132" y="896" width="384" height="56" rx="10" fill="#1d4ed8" stroke="#3b82f6"/>
+    <text x="1324" y="920" class="card-title" fill="#fff">Docker Compose</text><text x="1324" y="940" class="card-sub" fill="#bfdbfe">Nginx · Java 11 · 容器化部署</text>
+  </g>
+
+  <g class="cn" font-size="11" fill="#64748b">
+    <line x1="50" y1="1007" x2="78" y2="1007" stroke="#2563eb" stroke-width="2"/>
+    <text x="88" y="1011">实线：层内流程与协作</text>
+    <line x1="250" y1="1007" x2="278" y2="1007" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="288" y="1011">虚线：可选外部集成</text>
+  </g>
+  <text x="1544" y="1011" text-anchor="end" class="latin" font-size="11" fill="#94a3b8">Zhaoxin Contract Management System · architecture overview</text>
+</svg>

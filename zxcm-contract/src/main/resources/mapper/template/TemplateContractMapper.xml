@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.template.mapper.TemplateContractMapper">
+
+    <resultMap type="com.ruoyi.template.domain.TemplateContract" id="TemplateContractResult">
+        <result property="id" column="id"/>
+        <result property="templateName" column="template_name"/>
+        <result property="templateCode" column="template_code"/>
+        <result property="contractType" column="contract_type"/>
+        <result property="linkTemplateType" column="link_template_type"/>
+        <result property="status" column="status"/>
+        <result property="published" column="published"/>
+        <result property="mainFileId" column="main_file_id"/>
+        <result property="mainFileFormat" column="main_file_format"/>
+        <result property="mainFileName" column="main_file_name"/>
+        <result property="createDeptId" column="create_dept_id"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="remarks" column="remarks"/>
+        <result property="tenantId" column="tenant_id"/>
+    </resultMap>
+
+    <select id="selectLinkTemplateName" parameterType="String" resultMap="TemplateContractResult">
+        SELECT
+            TEMPLATE_CONTRACT. ID,
+            TEMPLATE_CONTRACT.TEMPLATE_NAME,
+            TEMPLATE_CONTRACT.MAIN_FILE_NAME
+        FROM
+            TEMPLATE_CONTRACT
+        WHERE
+            TEMPLATE_CONTRACT.DEL_FLAG = 0
+          AND EXISTS (
+            SELECT
+                1
+            FROM
+                TEMPLATE_LINK_RELATION
+            WHERE
+                TEMPLATE_LINK_RELATION.DEL_FLAG = 0
+              AND TEMPLATE_LINK_RELATION.PARENT_ID = #{parentId}
+              AND TEMPLATE_LINK_RELATION.CHILD_ID = TEMPLATE_CONTRACT. ID
+            )
+    </select>
+</mapper>

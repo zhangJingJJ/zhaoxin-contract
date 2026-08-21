@@ -1,0 +1,133 @@
+import request from "@/utils/request";
+
+// 查询合同草拟列表
+export function listContractAudit(query) {
+  return request({
+    url: "/contract/contractAudit/list",
+    method: "get",
+    params: query,
+  });
+}
+
+// 查询合作方
+export function searchPartner(data) {
+  return request({
+    url: "/contract/contractAudit/searchPartner",
+    method: "post",
+    data: data,
+  });
+}
+
+// 查询签约主体
+export function searchSubject(data) {
+  return request({
+    url: "/contract/contractAudit/searchSubject",
+    method: "post",
+    data: data,
+  });
+}
+
+// 通过id查询合作方和签约主体
+export function searchMerchantById(data) {
+  return request({
+    url: "/contract/contractAudit/searchMerchantById",
+    method: "post",
+    data: data,
+  });
+}
+
+// 新增合同审批单
+export function addContractAudit(data) {
+  return request({
+    url: "/contract/contractAudit",
+    method: "post",
+    data: data,
+  });
+}
+
+// 发起审批
+export function beginAudit(data) {
+  return request({
+    url: "/contract/contractAudit/beginAudit",
+    method: "post",
+    data: data,
+  });
+}
+
+// 审批通过
+export function auditSuccess(data) {
+  return request({
+    url: "/contract/contractAudit/auditSuccess",
+    method: "post",
+    data: data,
+  });
+}
+
+// 审批失败
+export function auditFail(data) {
+  return request({
+    url: "/contract/contractAudit/auditFail",
+    method: "post",
+    data: data,
+  });
+}
+
+// backToDraft
+export function backToDraft(data) {
+  return request({
+    url: "/contract/contractAudit/backToDraft",
+    method: "post",
+    data: data,
+  });
+}
+
+// 查询备注明细
+export function getRemarks(id) {
+  return request({
+    url: "/contract/contractAudit/getRemarks/" + id,
+    method: "get",
+  });
+}
+
+// 提交备注
+export function addRemark(data) {
+  return request({
+    url: "/contract/remarks",
+    method: "post",
+    data: data,
+  });
+}
+
+// 提交作废备注
+export function addCancelRemark(data) {
+  return request({
+    url: "/contract/contractAudit/cancelContract",
+    method: "post",
+    data: data,
+  });
+}
+
+// 删除备注
+export function deleteRemark(id) {
+  return request({
+    url: "/contract/remarks/" + id,
+    method: "delete",
+  });
+}
+
+// 查询部门下人拉树结构
+export function deptTreeSelect() {
+  return request({
+    url: "/conf/treeSelect/userSelect",
+    method: "get",
+  });
+}
+
+// 上传双章合同
+export function uploadSealContract(data) {
+  return request({
+    url: "/contract/contractAudit/uploadSealContract",
+    method: "post",
+    data: data,
+  });
+}

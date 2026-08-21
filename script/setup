@@ -1,0 +1,49 @@
+# 肇新合同管理系统部署速查
+#
+# 完整步骤、配置文件准备及安全说明：docs/服务器部署文档.md
+# 以下命令默认在项目根目录 ruoyi-vue-plus 下执行，并使用 Docker Compose v2。
+
+# 1. 安装 Docker（CentOS/RHEL 示例）
+yum install -y yum-utils device-mapper-persistent-data lvm2
+yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+yum install -y docker-ce docker-compose-plugin
+systemctl enable --now docker
+docker version
+docker compose version
+
+# 2. 构建后端与 Web 前端
+mvn clean package -DskipTests -P prod
+cd zxcm-ui
+npm install
+npm run build:prod
+cd ..
+
+# 3. 准备部署文件
+# 部署前先修改 script/docker-compose.yml 中的 MySQL 与 OnlyOffice 密钥占位值，
+# 并按 docs/服务器部署文档.md 准备 application*.yml、Redis 和 Nginx 配置。
+mkdir -p /docker/server1 /docker/nginx/html /docker/sql
+cp ruoyi-admin/target/zxcm-admin.jar /docker/server1/zxcm-admin.jar
+cp -r zxcm-ui/dist/. /docker/nginx/html/
+cp script/sql/zxcm_init.sql /docker/sql/zxcm_init.sql
+cp script/docker-compose.yml /docker/docker-compose.yml
+
+# 4. 启动基础服务
+cd /docker
+docker compose up -d mysql redis nginx-web
+
+# 5. 初始化数据库（先把占位内容替换为 docker-compose.yml 中设置的密码）
+docker exec -i mysql mysql -uroot -p'<MySQL root 密码>' zxcm < /docker/sql/zxcm_init.sql
+
+# 6. 启动后端；XXL-JOB 与 OnlyOffice 按需启动
+docker compose up -d zxcm-server1
+docker compose up -d zxcm-xxl-job-admin
+docker compose up -d docServer
+
+# 7. 访问与默认账号
+# Web：http://<服务器IP>/
+#   账号：zxcmAdmin
+#   密码：123456
+# XXL-JOB：http://<服务器IP>:19100/xxl-job-admin
+#   账号：admin
+#   密码：123456
+# 首次登录后请立即修改默认密码，生产环境不要继续使用任何默认凭据。

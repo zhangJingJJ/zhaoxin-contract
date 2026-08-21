@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.template.mapper.TemplateScopeMapper">
+
+    <resultMap type="com.ruoyi.template.domain.TemplateScope" id="TemplateScopeResult">
+        <result property="id" column="id"/>
+        <result property="templateId" column="template_id"/>
+        <result property="deptId" column="dept_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="nickName" column="nick_name"/>
+        <result property="deptName" column="dept_name"/>
+        <result property="scopeType" column="scope_type"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="remarks" column="remarks"/>
+        <result property="tenantId" column="tenant_id"/>
+    </resultMap>
+
+    <select id="selectScopeList" parameterType="String" resultMap="TemplateScopeResult">
+        SELECT
+            TEMPLATE_SCOPE. ID,
+            TEMPLATE_SCOPE.TEMPLATE_ID,
+            TEMPLATE_SCOPE.SCOPE_TYPE,
+            TEMPLATE_SCOPE.USER_ID,
+            TEMPLATE_SCOPE.DEPT_ID,
+            SYS_USER.NICK_NAME,
+            SYS_DEPT.DEPT_NAME
+        FROM
+            TEMPLATE_SCOPE
+                LEFT JOIN SYS_USER ON TEMPLATE_SCOPE.USER_ID = SYS_USER.USER_ID
+                LEFT JOIN SYS_DEPT ON TEMPLATE_SCOPE.DEPT_ID = SYS_DEPT.dept_id
+        WHERE
+            TEMPLATE_SCOPE.DEL_FLAG = 0
+          AND TEMPLATE_SCOPE.TEMPLATE_ID = #{templateId}
+    </select>
+
+</mapper>
